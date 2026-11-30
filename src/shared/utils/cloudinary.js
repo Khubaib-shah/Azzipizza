@@ -33,8 +33,8 @@ export const getOptimizedImageUrl = (url, width = 500) => {
 
   // Inject highly optimized parameters:
   // f_auto: automatic format (AVIF/WebP/etc)
-  // q_auto: automatic compression quality
-  // w_width: dynamic resizing
-  // c_scale: scale smoothly to fit width
-  return `${before}/upload/f_auto,q_auto,w_${width},c_scale/${cleanAfter}`;
+  // q_auto:eco / q_auto:good: aggressive compression for fast load
+  // w_width,c_limit: resize down without upscaling
+  const quality = width <= 400 ? "q_auto:eco" : "q_auto:good";
+  return `${before}/upload/f_auto,${quality},w_${width},c_limit/${cleanAfter}`;
 };

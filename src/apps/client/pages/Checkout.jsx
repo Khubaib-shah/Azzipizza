@@ -219,15 +219,15 @@ export default function Checkout() {
       deliveryAddress:
         orderType === "takeaway"
           ? {
-              street: "Takeaway (Via Frassinago 16b)",
-              city: "Bologna",
-              zipCode: "40123",
-            }
+            street: "Takeaway (Via Frassinago 16b)",
+            city: "Bologna",
+            zipCode: "40123",
+          }
           : {
-              street: formData.street,
-              city: formData.city,
-              zipCode: formData.zipCode,
-            },
+            street: formData.street,
+            city: formData.city,
+            zipCode: formData.zipCode,
+          },
       doorbellName: orderType === "takeaway" ? "Takeaway" : formData.doorbellName,
       deliveryTime: finalDeliveryTime,
       paymentMethod,
@@ -322,11 +322,11 @@ export default function Checkout() {
   }
 
   return (
-    <div className="min-h-screen bg-[var(--color-background)] py-2 sm:py-8 lg:py-10">
-      <div className="mx-auto w-full max-w-6xl px-2 sm:px-6">
+    <div className="min-h-screen bg-[#FFFBF5] py-4 sm:py-8 lg:py-10">
+      <div className="mx-auto w-full max-w-6xl px-3 sm:px-6">
         {/* Closed kitchen alert */}
         {!restaurantOpen && (
-          <div className="mb-5 rounded-2xl border border-amber-200 bg-amber-50/90 p-3.5 text-xs text-amber-900 flex items-center gap-3">
+          <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 flex items-center gap-3">
             <ChefHat size={18} className="shrink-0 text-amber-700" />
             <span>
               The oven is currently taking a break. You can still schedule your order for our next opening!
@@ -334,44 +334,28 @@ export default function Checkout() {
           </div>
         )}
 
-        {/* Top Back Link */}
-        <div className="mb-4">
-          <Link
-            to="/cart"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-[var(--color-primary)] transition-colors"
-          >
-            <ArrowLeft size={14} /> Back to cart
-          </Link>
-        </div>
-
         {/* Master 2-Column Checkout Layout */}
         <form onSubmit={handleOrderSubmit} className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-          {/* ================= LEFT COLUMN: Compact Details Form ================= */}
-          <div className="space-y-4 lg:col-span-7">
-            <div className="rounded-3xl border border-amber-100/90 bg-white p-5 sm:p-7 shadow-sm">
-              {/* Header */}
-              <div className="mb-5 border-b border-slate-100 pb-4">
-                <p className="text-[10px] font-black uppercase tracking-[0.18em] text-[var(--color-accent-dark)]">
-                  Secure Checkout
-                </p>
-                <h1 className="!m-0 font-serif text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                  {orderType === "takeaway" ? "Takeaway details" : "Delivery details"}
-                </h1>
-                <p className="text-xs text-slate-500 mt-1">
-                  {orderType === "takeaway"
-                    ? "Place your order now and pick it up fresh at our pizzeria."
-                    : "Add your details and choose how you’d like to pay."}
-                </p>
+          {/* ================= LEFT COLUMN: Clean Details Form ================= */}
+          <div className="lg:col-span-7">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 shadow-xs">
+              {/* Header + Centered 50-50 Delivery/Takeaway Toggle */}
+              <div className="mb-6 border-b border-slate-100 pb-5 space-y-4">
+                <div className="text-center sm:text-left">
+                  <h1 className="!m-0 text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                    Checkout
+                  </h1>
+                </div>
 
-                {/* Order Type Toggle: Delivery vs Takeaway */}
-                <div className="mt-4 flex rounded-xl bg-slate-100/80 p-1 border border-slate-200/80 max-w-sm">
+                {/* Order Type Toggle: Delivery vs Takeaway (50-50 centered) */}
+                <div className="w-full max-w-xs mx-auto flex rounded-xl bg-slate-100 p-1 border border-slate-200/80">
                   <button
                     type="button"
                     onClick={() => setOrderType("delivery")}
-                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-1.5 px-3 text-xs font-bold transition-all cursor-pointer ${
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-2 px-3 text-xs font-semibold transition-colors cursor-pointer ${
                       orderType === "delivery"
-                        ? "bg-[var(--color-primary)] text-white shadow-xs"
-                        : "text-slate-600 hover:text-black"
+                        ? "bg-red-600 text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     <Truck size={14} />
@@ -380,417 +364,419 @@ export default function Checkout() {
                   <button
                     type="button"
                     onClick={() => setOrderType("takeaway")}
-                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-1.5 px-3 text-xs font-bold transition-all cursor-pointer ${
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-2 px-3 text-xs font-semibold transition-colors cursor-pointer ${
                       orderType === "takeaway"
-                        ? "bg-[var(--color-primary)] text-white shadow-xs"
-                        : "text-slate-600 hover:text-black"
+                        ? "bg-red-600 text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
                     }`}
                   >
                     <Store size={14} />
                     <span>Takeaway</span>
                   </button>
                 </div>
+            </div>
+
+            {/* Contact */}
+            <div className="mb-5">
+              <div className="mb-2.5 flex items-center justify-between">
+                <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                  Your Details
+                </p>
+                <span className="text-[10px] font-bold uppercase tracking-wider text-red-600">
+                  *Required
+                </span>
               </div>
-
-              {/* SECTION 1: Contact Information */}
-              <div className="mb-5 rounded-2xl bg-slate-50/60 p-4 border border-slate-100">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-red-100 text-[var(--color-primary)]">
-                    <User size={13} />
-                  </span>
-                  <h3 className="font-serif text-sm font-bold text-slate-800">
-                    Contact information
-                  </h3>
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <InputRow
-                    icon={User}
-                    name="name"
-                    placeholder="e.g. Mario Rossi"
-                    value={formData.name}
-                    onChange={handleChange}
-                    error={formErrors.name}
-                  />
-                  <InputRow
-                    icon={Phone}
-                    name="phoneNumber"
-                    placeholder="Your contact number"
-                    value={formData.phoneNumber}
-                    onChange={handleChange}
-                    error={formErrors.phoneNumber}
-                  />
-                </div>
-              </div>
-
-              {/* SECTION 2: Delivery Address OR Pickup Location */}
-              {orderType === "takeaway" ? (
-                <div className="mb-5 rounded-2xl bg-amber-50/60 p-4 border border-amber-200/70">
-                  <div className="mb-2 flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-amber-700">
-                      <Store size={13} />
-                    </span>
-                    <h3 className="font-serif text-sm font-bold text-slate-800">
-                      Pickup location
-                    </h3>
-                  </div>
-                  <p className="text-xs sm:text-sm font-semibold text-slate-900">
-                    Azzipizza · Via Frassinago 16b, 40123 Bologna
-                  </p>
-                  <p className="text-xs text-slate-600 mt-1">
-                    No delivery address needed. Come directly to our counter when your order is ready.
-                  </p>
-                </div>
-              ) : (
-                <div className="mb-5 rounded-2xl bg-slate-50/60 p-4 border border-slate-100">
-                  <div className="mb-3 flex items-center gap-2">
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-amber-700">
-                      <MapPin size={13} />
-                    </span>
-                    <h3 className="font-serif text-sm font-bold text-slate-800">
-                      Delivery address
-                    </h3>
-                  </div>
-                  <div className="space-y-3">
-                    <InputRow
-                      icon={MapPin}
-                      name="street"
-                      placeholder="Street and house number"
-                      value={formData.street}
-                      onChange={handleChange}
-                      error={formErrors.street}
-                    />
-                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                      <InputRow
-                        icon={Building}
-                        name="city"
-                        placeholder="City"
-                        value={formData.city}
-                        onChange={handleChange}
-                        error={formErrors.city}
-                      />
-                      <InputRow
-                        icon={MapPin}
-                        name="zipCode"
-                        placeholder="Postcode"
-                        value={formData.zipCode}
-                        onChange={handleChange}
-                        error={formErrors.zipCode}
-                      />
-                    </div>
-                    <InputRow
-                      icon={Bell}
-                      name="doorbellName"
-                      placeholder="Name shown on the bell"
-                      value={formData.doorbellName}
-                      onChange={handleChange}
-                      error={formErrors.doorbellName}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* SECTION 3: Delivery/Pickup time & notes */}
-              <div className="rounded-2xl bg-slate-50/60 p-4 border border-slate-100">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100 text-blue-700">
-                    <Clock size={13} />
-                  </span>
-                  <h3 className="font-serif text-sm font-bold text-slate-800">
-                    {orderType === "takeaway" ? "Pickup time & notes" : "Delivery time & notes"}
-                  </h3>
-                </div>
-
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 mb-3">
-                  {/* ASAP vs Scheduled mini toggle */}
-                  <div className="flex rounded-xl bg-white p-1 border border-slate-200/80">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setFormData((prev) => ({ ...prev, deliveryTimeType: "asap" }))
-                      }
-                      className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all ${formData.deliveryTimeType === "asap"
-                        ? "bg-[var(--color-primary)] text-white shadow-xs"
-                        : "text-slate-600 hover:text-black"
-                        }`}
-                    >
-                      {orderType === "takeaway" ? "ASAP (~15-25m)" : "ASAP (~35-45m)"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setFormData((prev) => ({ ...prev, deliveryTimeType: "scheduled" }))
-                      }
-                      className={`flex-1 rounded-lg py-1.5 text-xs font-bold transition-all ${formData.deliveryTimeType === "scheduled"
-                        ? "bg-[var(--color-primary)] text-white shadow-xs"
-                        : "text-slate-600 hover:text-black"
-                        }`}
-                    >
-                      Schedule
-                    </button>
-                  </div>
-
-                  <div className={formData.deliveryTimeType === "scheduled" ? "block" : "hidden"}>
-                    <input
-                      type="time"
-                      name="deliveryTime"
-                      value={formData.deliveryTime}
-                      onChange={handleChange}
-                      className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 text-xs font-bold text-slate-800 shadow-xs focus:border-[var(--color-primary)] focus:outline-none"
-                    />
-                    {formErrors.deliveryTime && (
-                      <p className="mt-1 text-[11px] font-medium text-red-600">
-                        {formErrors.deliveryTime}
-                      </p>
-                    )}
-                  </div>
-                  <div
-                    className={
-                      formData.deliveryTimeType === "scheduled"
-                        ? "hidden"
-                        : "flex items-center text-xs text-slate-500 font-medium px-2"
-                    }
-                  >
-                    <Flame size={14} className="text-amber-500 mr-1.5 shrink-0" />
-                    <span>Baked fresh straight from wood oven</span>
-                  </div>
-                </div>
-
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <InputRow
-                  icon={FileText}
-                  name="customizations"
-                  placeholder="Notes for kitchen or rider (optional: allergies, gate code...)"
-                  value={formData.customizations}
+                  icon={User}
+                  name="name"
+                  placeholder="Full Name (e.g. Mario Rossi)"
+                  value={formData.name}
                   onChange={handleChange}
+                  error={formErrors.name}
+                />
+                <InputRow
+                  icon={Phone}
+                  name="phoneNumber"
+                  placeholder="Mobile Number"
+                  value={formData.phoneNumber}
+                  onChange={handleChange}
+                  error={formErrors.phoneNumber}
                 />
               </div>
             </div>
-          </div>
 
-          {/* ================= RIGHT COLUMN: Sticky Summary & Payment ================= */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 lg:self-start z-20">
-            <div className="rounded-3xl border border-amber-100/90 bg-white p-5 sm:p-6 shadow-lg shadow-amber-950/5 max-h-[calc(100vh-7rem)] overflow-y-auto custom-scrollbar">
-              {/* Summary Header */}
-              <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
-                <div className="flex items-center gap-2">
-                  <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-red-50 text-[var(--color-primary)]">
-                    <ShoppingBag size={15} />
-                  </span>
-                  <h3 className="font-serif text-lg font-bold text-slate-900">
-                    Summary
-                  </h3>
-                </div>
-                <Link
-                  to="/cart"
-                  className="text-xs font-bold text-[var(--color-primary)] hover:underline"
-                >
-                  Edit cart
-                </Link>
-              </div>
-
-              {/* Items List (Compact) */}
-              <div className="max-h-44 overflow-y-auto divide-y divide-slate-100 pr-1 space-y-2 custom-scrollbar mb-4">
-                {cartItems.map((item, idx) => (
-                  <div key={idx} className="pt-2 first:pt-0 flex items-start justify-between gap-2.5 text-xs">
-                    <div className="flex items-start gap-2">
-                      <span className="font-black text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded text-[10px] shrink-0">
-                        {item.quantity}×
-                      </span>
-                      <div>
-                        <p className="font-bold text-slate-900 leading-snug">
-                          {item.name}
-                        </p>
-                        {item.selectedIngredients?.length > 0 && (
-                          <div className="mt-0.5 space-y-0.5">
-                            {item.selectedIngredients.map((ing, i) => (
-                              <p key={i} className="text-[10px] text-slate-400">
-                                + {ing.name} (€{Number(ing.price).toFixed(2)})
-                              </p>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-                    <span className="font-bold text-slate-900 shrink-0">
-                      €{(Number(item.price) * item.quantity).toFixed(2)}
-                    </span>
+            {/* Delivery Address OR Pickup Location */}
+            {orderType === "takeaway" ? (
+              <div className="mb-5 rounded-xl bg-amber-50/70 p-4 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <div className="mb-1 flex items-center gap-1.5">
+                    <Store size={14} className="text-amber-700" />
+                    <p className="text-xs font-bold uppercase tracking-wider text-slate-800">
+                      Pickup Location
+                    </p>
                   </div>
-                ))}
-              </div>
-
-              {/* Calculation Breakdown */}
-              <div className="space-y-2 border-t border-dashed border-slate-200 py-3 text-xs text-slate-600 font-medium">
-                <div className="flex justify-between">
-                  <span>Products · {totalItemCount} items</span>
-                  <span className="font-semibold text-slate-900">
-                    €{pricing.productSubtotal.toFixed(2)}
-                  </span>
-                </div>
-
-                {pricing.extrasTotal > 0 && (
-                  <div className="flex justify-between">
-                    <span>Extras</span>
-                    <span className="font-semibold text-slate-900">
-                      €{pricing.extrasTotal.toFixed(2)}
-                    </span>
-                  </div>
-                )}
-
-                {pricing.discount > 0 && (
-                  <div className="flex justify-between text-emerald-600 font-bold">
-                    <span>Offers</span>
-                    <span>-€{pricing.discount.toFixed(2)}</span>
-                  </div>
-                )}
-
-                <div className="flex justify-between items-center">
-                  <span>Delivery</span>
-                  <span className="font-bold text-emerald-600">Free</span>
-                </div>
-
-                {/* Grand Total */}
-                <div className="border-t border-slate-100 pt-2.5 flex items-baseline justify-between">
-                  <span className="font-bold text-slate-900 text-sm">Total</span>
-                  <span className="font-serif text-2xl font-black text-[var(--color-primary)]">
-                    €{pricing.total.toFixed(2)}
-                  </span>
-                </div>
-              </div>
-
-              {/* Payment Method Section right in the summary panel */}
-              <div className="mt-3 pt-3 border-t border-slate-100">
-                <div className="mb-2">
-                  <h4 className="font-serif text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                    <CreditCard size={13} className="text-red-500" /> Payment method
-                  </h4>
-                  <p className="text-[10px] text-slate-400">
-                    Choose your preferred way to pay.
+                  <p className="text-sm font-semibold text-slate-900">
+                    Azzipizza · Via Frassinago 16b, 40123 Bologna
                   </p>
                 </div>
+                <a
+                  href="https://www.google.com/maps/place/Pizzeria+AZZIPIZZA+mica+pizza+e+fichi/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:border-red-400 hover:text-red-600 transition-colors shrink-0"
+                >
+                  <MapPin size={14} className="text-red-600" />
+                  View on Map
+                </a>
+              </div>
+            ) : (
+              <div className="mb-5">
+                <div className="mb-2.5 flex items-center justify-between">
+                  <p className="text-xs font-bold uppercase tracking-wider text-slate-700">
+                    Address
+                  </p>
+                  <span className="text-[10px] font-bold uppercase tracking-wider text-red-600">
+                    *Required
+                  </span>
+                </div>
+                <div className="space-y-3">
+                  <InputRow
+                    icon={MapPin}
+                    name="street"
+                    placeholder="Complete Street & House Number"
+                    value={formData.street}
+                    onChange={handleChange}
+                    error={formErrors.street}
+                  />
+                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <InputRow
+                      icon={Building}
+                      name="city"
+                      placeholder="City"
+                      value={formData.city}
+                      onChange={handleChange}
+                      error={formErrors.city}
+                    />
+                    <InputRow
+                      icon={MapPin}
+                      name="zipCode"
+                      placeholder="Postcode"
+                      value={formData.zipCode}
+                      onChange={handleChange}
+                      error={formErrors.zipCode}
+                    />
+                  </div>
+                  <InputRow
+                    icon={Bell}
+                    name="doorbellName"
+                    placeholder="Name on Doorbell"
+                    value={formData.doorbellName}
+                    onChange={handleChange}
+                    error={formErrors.doorbellName}
+                  />
+                </div>
+              </div>
+            )}
 
-                {/* 2x2 Compact Payment Tiles */}
-                <div className="grid grid-cols-2 gap-2">
-                  {paymentOptions.map((opt) => {
-                    const Icon = opt.icon;
-                    const isSelected = paymentMethod === opt.id;
+            {/* Delivery/Pickup time & notes */}
+            <div>
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-700 mb-2.5">
+                {orderType === "takeaway" ? "Pickup Time" : "Delivery Time"}
+              </p>
 
-                    return (
-                      <button
-                        key={opt.id}
-                        type="button"
-                        onClick={() => {
-                          setPaymentMethod(opt.id);
-                          if (opt.id === "scan") {
-                            setShowSatispayQR(true);
-                          }
-                        }}
-                        className={`flex flex-col justify-between rounded-xl border p-2.5 text-left transition-all cursor-pointer ${isSelected
-                          ? "border-[var(--color-primary)] bg-red-50/50 shadow-xs ring-1 ring-[var(--color-primary)]/10"
-                          : "border-slate-200/80 bg-white hover:border-amber-300 hover:bg-amber-50/20"
-                          }`}
-                      >
-                        <div className="flex items-center justify-between mb-1">
-                          <Icon size={16} className={isSelected ? "text-[var(--color-primary)]" : "text-slate-500"} />
-                          <span
-                            className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border ${isSelected
-                              ? "border-[var(--color-primary)] bg-[var(--color-primary)]"
-                              : "border-slate-300 bg-white"
-                              }`}
-                          >
-                            {isSelected && <span className="h-1 w-1 rounded-full bg-white" />}
-                          </span>
-                        </div>
-                        <div>
-                          <span className="block text-[11px] font-bold text-slate-900 leading-tight">
-                            {opt.label}
-                          </span>
-                          <span className="block text-[9px] text-slate-400 leading-tight truncate mt-0.5">
-                            {opt.description}
-                          </span>
-                        </div>
-                      </button>
-                    );
-                  })}
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 mb-3">
+                <div className="flex rounded-xl bg-slate-100 p-1 border border-slate-200/80">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFormData((prev) => ({ ...prev, deliveryTimeType: "asap" }))
+                    }
+                    className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors cursor-pointer ${formData.deliveryTimeType === "asap"
+                      ? "bg-red-600 text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                      }`}
+                  >
+                    {orderType === "takeaway" ? "ASAP (~15-25m)" : "ASAP (~35-45m)"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setFormData((prev) => ({ ...prev, deliveryTimeType: "scheduled" }))
+                    }
+                    className={`flex-1 rounded-lg py-1.5 text-xs font-semibold transition-colors cursor-pointer ${formData.deliveryTimeType === "scheduled"
+                      ? "bg-red-600 text-white shadow-xs"
+                      : "text-slate-600 hover:text-slate-900"
+                      }`}
+                  >
+                    Schedule
+                  </button>
                 </div>
 
-                {/* Satispay QR popup trigger */}
-                {paymentMethod === "scan" && (
-                  <div className="mt-2 text-center">
-                    <button
-                      type="button"
-                      onClick={() => setShowSatispayQR(true)}
-                      className="text-[11px] font-bold text-[var(--color-primary)] underline cursor-pointer"
-                    >
-                      View Satispay QR code
-                    </button>
-                  </div>
-                )}
+                <div className={formData.deliveryTimeType === "scheduled" ? "block" : "hidden"}>
+                  <input
+                    type="time"
+                    name="deliveryTime"
+                    value={formData.deliveryTime}
+                    onChange={handleChange}
+                    className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 text-xs font-bold text-slate-800 shadow-xs focus:border-[var(--color-primary)] focus:outline-none"
+                  />
+                  {formErrors.deliveryTime && (
+                    <p className="mt-1 text-[11px] font-medium text-red-600">
+                      {formErrors.deliveryTime}
+                    </p>
+                  )}
+                </div>
+                <div
+                  className={
+                    formData.deliveryTimeType === "scheduled"
+                      ? "hidden"
+                      : "flex items-center text-xs text-slate-500 font-medium px-2"
+                  }
+                >
+                  <Flame size={14} className="text-amber-500 mr-1.5 shrink-0" />
+                  <span>Baked fresh straight from wood oven</span>
+                </div>
               </div>
 
-              {/* Place Order CTA Button */}
-              <Button
-                type="submit"
-                disabled={isSubmitting}
-                className="btn-primary w-full h-11 rounded-xl text-xs sm:text-sm font-bold shadow-md shadow-red-600/15 hover:shadow-red-600/25 transition-all flex items-center justify-center gap-1.5 cursor-pointer mt-4"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-1.5">
-                    <svg className="h-4 w-4 animate-spin text-white" viewBox="0 0 24 24" fill="none">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                    </svg>
-                    Processing order...
-                  </span>
-                ) : (
-                  <>
-                    <span>Place order · €{pricing.total.toFixed(2)}</span>
-                    <ArrowRight size={15} />
-                  </>
-                )}
-              </Button>
-
-              {/* Trust Badge */}
-              <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-slate-400 text-center">
-                <Lock size={11} className="text-slate-400" />
-                <span>256-Bit SSL Encrypted & Protected</span>
-              </div>
+              <InputRow
+                icon={FileText}
+                name="customizations"
+                placeholder="Notes for kitchen or rider (optional: allergies, gate code...)"
+                value={formData.customizations}
+                onChange={handleChange}
+              />
             </div>
           </div>
-        </form>
       </div>
 
-      {/* Satispay QR Popup Modal */}
-      <Modal
-        isOpen={showSatispayQR}
-        onClose={() => setShowSatispayQR(false)}
-        className="max-w-sm"
-      >
-        <div className="p-6 sm:p-8 text-center">
-          <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-[var(--color-primary)]">
-            <Smartphone size={22} />
+      {/* ================= RIGHT COLUMN: Sticky Summary & Payment ================= */}
+      <div className="lg:col-span-5 lg:sticky lg:top-6 lg:self-start z-20">
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-xs">
+          {/* Summary Header */}
+          <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-800">
+              Order Summary
+            </p>
+            <Link
+              to="/cart"
+              className="text-xs font-semibold text-red-600 hover:underline"
+            >
+              Edit cart
+            </Link>
           </div>
-          <h3 className="font-serif text-xl font-bold text-slate-900">
-            Pay with Satispay
-          </h3>
-          <p className="mt-1 text-xs text-slate-500">
-            Scan the QR code below with your Satispay app to complete the payment of{" "}
-            <span className="font-bold text-slate-800">€{pricing.total.toFixed(2)}</span>.
-          </p>
-          <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
-            <img
-              src="/QrCode.jpeg"
-              alt="Satispay QR Code"
-              className="mx-auto w-52 max-w-full rounded-xl shadow-xs"
-            />
+
+          {/* Items List (Compact) */}
+          <div className="max-h-44 overflow-y-auto divide-y divide-slate-100 pr-1 space-y-2 custom-scrollbar mb-4">
+            {cartItems.map((item, idx) => (
+              <div key={idx} className="pt-2 first:pt-0 flex items-start justify-between gap-2.5 text-xs">
+                <div className="flex items-start gap-2">
+                  <span className="font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded text-[11px] shrink-0 tabular-nums">
+                    {item.quantity}x
+                  </span>
+                  <div>
+                    <p className="font-semibold text-slate-900 leading-snug capitalize">
+                      {item.name}
+                    </p>
+                    {item.selectedIngredients?.length > 0 && (
+                      <div className="mt-0.5 space-y-0.5">
+                        {item.selectedIngredients.map((ing, i) => (
+                          <p key={i} className="text-[10px] text-slate-400">
+                            + {ing.name} (€{Number(ing.price).toFixed(2)})
+                          </p>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </div>
+                <span className="font-semibold text-slate-900 shrink-0 tabular-nums">
+                  €{(Number(item.price) * item.quantity).toFixed(2)}
+                </span>
+              </div>
+            ))}
           </div>
-          <button
-            type="button"
-            onClick={() => setShowSatispayQR(false)}
-            className="mt-5 w-full h-11 rounded-xl bg-gradient-to-br from-red-600 to-red-800 hover:from-red-700 hover:to-red-900 text-white text-xs sm:text-sm font-bold shadow-md shadow-red-600/20 transition-all cursor-pointer"
+
+          {/* Calculation Breakdown */}
+          <div className="rounded-xl bg-slate-50 border border-slate-100 p-4 space-y-2.5 text-xs text-slate-600 font-medium">
+            <div className="flex justify-between tabular-nums">
+              <span>Products · {totalItemCount} items</span>
+              <span className="font-semibold text-slate-900">
+                €{pricing.productSubtotal.toFixed(2)}
+              </span>
+            </div>
+
+            {pricing.extrasTotal > 0 && (
+              <div className="flex justify-between tabular-nums">
+                <span>Extras</span>
+                <span className="font-semibold text-slate-900">
+                  €{pricing.extrasTotal.toFixed(2)}
+                </span>
+              </div>
+            )}
+
+            {pricing.discount > 0 && (
+              <div className="flex justify-between text-emerald-600 font-semibold tabular-nums">
+                <span>Discount</span>
+                <span>-€{pricing.discount.toFixed(2)}</span>
+              </div>
+            )}
+
+            <div className="flex justify-between items-center">
+              <span>Delivery Fee</span>
+              <span className="font-semibold text-emerald-600">Free</span>
+            </div>
+
+            {/* Grand Total */}
+            <div className="border-t border-slate-200/80 pt-2.5 flex items-baseline justify-between">
+              <span className="font-bold text-slate-900 text-sm">Grand Total</span>
+              <span className="text-xl font-bold text-red-600 tabular-nums">
+                €{pricing.total.toFixed(2)}
+              </span>
+            </div>
+          </div>
+
+          {pricing.discount > 0 && (
+            <div className="mt-3 rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-center text-xs font-semibold text-emerald-700 tabular-nums">
+              You saved €{pricing.discount.toFixed(2)} on this order
+            </div>
+          )}
+
+          {/* Payment Method Section right in the summary panel */}
+          <div className="mt-4 pt-4 border-t border-slate-100">
+            <div className="mb-2.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-800 flex items-center gap-1.5">
+                <CreditCard size={13} className="text-red-600" /> Payment method
+              </p>
+            </div>
+
+            {/* 2x2 Compact Payment Tiles */}
+            <div className="grid grid-cols-2 gap-2.5">
+              {paymentOptions.map((opt) => {
+                const Icon = opt.icon;
+                const isSelected = paymentMethod === opt.id;
+
+                return (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() => {
+                      setPaymentMethod(opt.id);
+                      if (opt.id === "scan") {
+                        setShowSatispayQR(true);
+                      }
+                    }}
+                    className={`flex items-center justify-between gap-2 rounded-xl border px-3 py-2.5 text-left transition-colors cursor-pointer ${isSelected
+                      ? "border-[var(--color-primary)] bg-red-50/50 ring-1 ring-[var(--color-primary)]/15"
+                      : "border-slate-200 bg-white hover:border-slate-300"
+                      }`}
+                  >
+                    <div className="flex items-center gap-2 min-w-0">
+                      <Icon size={16} className={`shrink-0 ${isSelected ? "text-[var(--color-primary)]" : "text-slate-500"}`} />
+                      <span className="text-xs font-semibold text-slate-900 truncate">
+                        {opt.label}
+                      </span>
+                    </div>
+                    <span
+                      className={`flex h-3.5 w-3.5 shrink-0 items-center justify-center rounded-full border ${isSelected
+                        ? "border-[var(--color-primary)] bg-[var(--color-primary)]"
+                        : "border-slate-300 bg-white"
+                        }`}
+                    >
+                      {isSelected && <span className="h-1 w-1 rounded-full bg-white" />}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Satispay QR popup trigger */}
+            {paymentMethod === "scan" && (
+              <div className="mt-2 text-center">
+                <button
+                  type="button"
+                  onClick={() => setShowSatispayQR(true)}
+                  className="text-[11px] font-bold text-[var(--color-primary)] underline cursor-pointer"
+                >
+                  View Satispay QR code
+                </button>
+              </div>
+            )}
+          </div>
+
+          {/* Place Order CTA Button */}
+          <Button
+            type="submit"
+            disabled={isSubmitting}
+            className="btn-primary w-full h-11 rounded-xl text-sm font-semibold active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer mt-4"
           >
-            Done
-          </button>
+            {isSubmitting ? (
+              <span className="flex items-center gap-1.5">
+                <svg className="h-4 w-4 animate-spin text-white" viewBox="0 0 24 24" fill="none">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                </svg>
+                Processing order...
+              </span>
+            ) : (
+              <>
+                <span>Place Order · €{pricing.total.toFixed(2)}</span>
+                <ArrowRight size={15} />
+              </>
+            )}
+          </Button>
+
+          <Link
+            to="/#full-menu"
+            className="mt-4 py-1.5 flex items-center justify-center gap-1.5 text-xs font-medium text-slate-600 hover:text-red-600 transition-colors"
+          >
+            <ArrowLeft size={13} />
+            continue to add more items
+          </Link>
+
+          {/* Trust Badge */}
+          <div className="mt-3 flex items-center justify-center gap-1.5 text-[10px] text-slate-400 text-center">
+            <Lock size={11} className="text-slate-400" />
+            <span>256-Bit SSL Encrypted & Protected</span>
+          </div>
         </div>
-      </Modal>
+      </div>
+    </form>
+          </div >
+
+    {/* Satispay QR Popup Modal */ }
+    < Modal
+  isOpen = { showSatispayQR }
+  onClose = {() => setShowSatispayQR(false)
+}
+className = "max-w-sm"
+  >
+  <div className="p-6 sm:p-8 text-center">
+    <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-2xl bg-red-50 text-[var(--color-primary)]">
+      <Smartphone size={22} />
     </div>
-  );
+    <h3 className="font-serif text-xl font-bold text-slate-900">
+      Pay with Satispay
+    </h3>
+    <p className="mt-1 text-xs text-slate-500">
+      Scan the QR code below with your Satispay app to complete the payment of{" "}
+      <span className="font-bold text-slate-800">€{pricing.total.toFixed(2)}</span>.
+    </p>
+    <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50/60 p-4">
+      <img
+        src="/QrCode.jpeg"
+        alt="Satispay QR Code"
+        className="mx-auto w-52 max-w-full rounded-xl shadow-xs"
+      />
+    </div>
+    <button
+      type="button"
+      onClick={() => setShowSatispayQR(false)}
+      className="mt-5 w-full h-11 rounded-xl bg-gradient-to-br from-red-600 to-red-800 hover:from-red-700 hover:to-red-900 text-white text-xs sm:text-sm font-bold shadow-md shadow-red-600/20 transition-all cursor-pointer"
+    >
+      Done
+    </button>
+  </div>
+          </Modal >
+      </div >
+      );
 }

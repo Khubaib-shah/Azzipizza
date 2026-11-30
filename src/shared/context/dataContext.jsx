@@ -40,8 +40,12 @@ export const ContextProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(
     JSON.parse(localStorage.getItem("cartItems")) || []
   );
+  const [isCartDrawerOpen, setIsCartDrawerOpen] = useState(false);
   const [isLoading, setIsLoading] = useState(initialItems.length === 0);
   const [error, setError] = useState(null);
+
+  const openCartDrawer = useCallback(() => setIsCartDrawerOpen(true), []);
+  const closeCartDrawer = useCallback(() => setIsCartDrawerOpen(false), []);
 
   const fetchMenu = useCallback(async () => {
     // Only show loading if we don't have items yet to prevent flickering
@@ -228,6 +232,10 @@ export const ContextProvider = ({ children }) => {
     () => ({
       items,
       cartItems,
+      isCartDrawerOpen,
+      setIsCartDrawerOpen,
+      openCartDrawer,
+      closeCartDrawer,
       isLoading,
       error,
       addToCart,
@@ -241,6 +249,9 @@ export const ContextProvider = ({ children }) => {
     [
       items,
       cartItems,
+      isCartDrawerOpen,
+      openCartDrawer,
+      closeCartDrawer,
       isLoading,
       error,
       addToCart,

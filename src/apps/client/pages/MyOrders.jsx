@@ -47,7 +47,7 @@ const MyOrders = () => {
                         filteredOrders.map((order) => (
                             <>
                              <header className="mb-4 sm:mb-10 text-center sm:text-left">
-                    <h1 className="text-4xl font-bold font-['Playfair_Display'] text-gray-900 mb-2 !text-black">My Orders</h1>
+                    <h1 className="text-3xl font-bold text-slate-900 mb-1.5">My Orders</h1>
                     <p className="text-gray-500">Track current deliveries and view your pizza history.</p>
                 </header>
 

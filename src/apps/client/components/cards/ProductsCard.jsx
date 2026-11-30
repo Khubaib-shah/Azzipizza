@@ -1,7 +1,6 @@
 import { FaPlus, FaStar } from "react-icons/fa";
 import { Minus, Plus } from "lucide-react";
 import { lazy, Suspense, useContext, useMemo, useState, memo } from "react";
-import { motion } from "framer-motion";
 import Context from "@shared/context/dataContext";
 import { toast } from "react-toastify";
 import { getOptimizedImageUrl } from "@shared/utils/cloudinary";
@@ -11,14 +10,24 @@ import {
   calculateUnitPrice,
   normalizeDiscountPercent,
 } from "@shared/utils/pricing";
-const Modal = lazy(() => import("../Modal/Modal"));
+const Modal = lazy(() => import("@shared/components/ui/Modal"));
 
 const ProductCard = memo(({ product }) => {
   const { addToCart } = useContext(Context);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [modalImageLoaded, setModalImageLoaded] = useState(false);
   const [selectedToppings, setSelectedToppings] = useState([]);
   const [itemNote, setItemNote] = useState("");
   const [quantity, setQuantity] = useState(1);
+
+  const thumbUrl = useMemo(() => getOptimizedImageUrl(product.image, 400), [product.image]);
+  const modalUrl = useMemo(() => getOptimizedImageUrl(product.image, 600), [product.image]);
+
+  const preloadModalImage = () => {
+    if (!modalUrl) return;
+    const img = new Image();
+    img.src = modalUrl;
+  };
 
   const discount = normalizeDiscountPercent(product.discount);
   const basePrice = Number(product.price);
@@ -62,6 +71,7 @@ const ProductCard = memo(({ product }) => {
   };
   const closeProductModal = () => {
     setIsModalOpen(false);
+    setModalImageLoaded(false);
     setSelectedToppings([]);
     setItemNote("");
     setQuantity(1);
@@ -93,101 +103,74 @@ const ProductCard = memo(({ product }) => {
 
   return (
     <>
-      {/* Scroll-animated Entrance Wrapper */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "0px 0px -50px 0px" }}
-        transition={{ duration: 0.4, ease: "easeOut" }}
-        className="h-full"
+      <article
+        className="group relative bg-white rounded-2xl border border-amber-200/70 shadow-xs transition-colors duration-200 cursor-pointer overflow-hidden flex flex-col h-full active:scale-[0.99]"
+        onMouseEnter={preloadModalImage}
+        onTouchStart={preloadModalImage}
+        onClick={() => setIsModalOpen(true)}
       >
-        {/* Compact Card */}
-        <div
-          className="group relative md:bg-white rounded-sm md:rounded-2xl shadow-sm lg:hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden border border-gray-100 flex flex-col h-full transform-gpu lg:hover:-translate-y-1 active:scale-95 will-change-transform"
-          onClick={() => setIsModalOpen(true)}
-          style={{ contain: "layout" }}
-        >
-          {/* Badges */}
-          <div className="absolute top-2 left-2 z-10 flex flex-col gap-1.5">
-            {discount > 0 && (
-              <span className="bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm">
-                -{discount}%
-              </span>
-            )}
-            {isChefSpecial && (
-              <span className="bg-amber-400 text-black text-[10px] font-bold px-2 py-0.5 rounded-full shadow-sm flex items-center gap-1">
-                <FaStar size={8} /> Special
-              </span>
-            )}
-          </div>
+        {/* Badges */}
+        <div className="absolute top-2.5 left-2.5 z-10 flex flex-col gap-1.5">
+          {discount > 0 && (
+            <span className="bg-red-600 text-white text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs tabular-nums">
+              -{discount}%
+            </span>
+          )}
+          {isChefSpecial && (
+            <span className="bg-amber-400 text-slate-900 text-[10px] font-bold px-2 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+              <FaStar size={8} /> Special
+            </span>
+          )}
+        </div>
 
-          {/* Image Container */}
-          <div className="relative aspect-[4/3] overflow-hidden bg-gray-50">
-            <img
-              loading="lazy"
-              decoding="async"
-              src={getOptimizedImageUrl(product.image, 400)}
-              alt={product.name}
-              className="w-full h-full object-cover transition-transform duration-500 lg:group-hover:scale-110"
-            />
+        {/* Image Container */}
+        <div className="relative aspect-[4/3] overflow-hidden bg-amber-50/40">
+          <img
+            loading="lazy"
+            decoding="async"
+            src={thumbUrl}
+            alt={product.name}
+            className="w-full h-full object-cover transition-transform duration-200 ease-out md:group-hover:scale-[1.03]"
+          />
+        </div>
 
-            {/* Quick View Overlay (Desktop only) */}
-            <div className="absolute inset-0 bg-black/20 opacity-0 lg:group-hover:opacity-100 transition-opacity duration-300 hidden lg:flex items-end justify-center pb-4">
-              <Button
-                className="bg-white text-gray-800 text-xs font-bold px-4 py-2 rounded-full shadow-lg transform translate-y-4 lg:group-hover:translate-y-0 transition-transform duration-300 hover:bg-[var(--color-primary)] hover:text-white border-none"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setIsModalOpen(true);
-                }}
-              >
-                Quick View
-              </Button>
-            </div>
-          </div>
+        {/* Content */}
+        <div className="p-3 sm:p-4 flex flex-col flex-grow">
+          <h3 className="font-bold text-slate-900 text-sm sm:text-base leading-snug line-clamp-2 break-words mb-1.5 capitalize">
+            {product.name}
+          </h3>
+          {product.description && (
+            <p className="text-[11px] sm:text-xs text-slate-500 line-clamp-2 leading-relaxed mb-3">
+              {product.description}
+            </p>
+          )}
 
-          {/* Content */}
-          <div className="p-2 sm:p-4 flex flex-col flex-grow">
-            <div className="flex justify-between items-start mb-2 gap-2">
-              <h3 className="!font-bold text-gray-900 !text-sm sm:text-xl font-['Playfair_Display'] leading-tight line-clamp-2 break-words lg:group-hover:text-[var(--color-primary)] transition-colors">
-                {product.name}
-              </h3>
-              <div className="hidden md:flex shrink-0 items-center gap-1 text-[10px] sm:text-xs text-gray-600 bg-gray-50 px-1.5 sm:px-2 py-0.5 sm:py-1 rounded-md border border-gray-100 mt-0.5">
-                <FaStar className="text-amber-400" size={10} />
-                <span className="font-medium">{rating}</span>
-              </div>
-            </div>
-
-            {/* <p className="text-[11px] sm:text-sm text-gray-500 line-clamp-2 mb-3 sm:mb-4 leading-relaxed flex-grow">
-            {product.description}
-          </p> */}
-
-            <div className="mt-auto flex flex-col gap-2 border-t border-gray-50 border-dashed pt-2 sm:flex-row sm:items-end sm:justify-between sm:gap-2 sm:pt-4">
-              <div className="flex flex-col">
-                {discount > 0 && (
-                  <span className="text-[10px] sm:text-xs text-gray-400 line-through mb-0.5">
-                    €{basePrice.toFixed(2)}
-                  </span>
-                )}
-                <span className="font-bold text-sm sm:text-xl text-[var(--color-primary)] leading-none">
-                  €{discountedPrice.toFixed(2)}
+          <div className="mt-auto flex items-center justify-between gap-2 border-t border-slate-100 pt-2.5 sm:pt-3">
+            <div className="flex flex-col tabular-nums">
+              {discount > 0 && (
+                <span className="text-[10px] sm:text-xs text-slate-400 line-through leading-none mb-0.5">
+                  €{basePrice.toFixed(2)}
                 </span>
-              </div>
-
-              <Button
-                className="bg-[var(--color-primary)] text-white h-9 w-full px-3 rounded-full flex shrink-0 items-center justify-center gap-2 hover:bg-black transition-colors shadow-sm border-none cursor-pointer sm:h-10 sm:w-auto"
-                onClick={(e) => {
-                  e.preventDefault();
-                  setIsModalOpen(true);
-                }}
-                aria-label={`Choose ${product.name} options`}
-              >
-                <FaPlus size={14} />
-                <span className="text-xs font-semibold">Choose</span>
-              </Button>
+              )}
+              <span className="font-bold text-sm sm:text-lg text-[var(--color-primary)] leading-none">
+                €{discountedPrice.toFixed(2)}
+              </span>
             </div>
+
+            <Button
+              className="bg-[var(--color-primary)] text-white h-8 sm:h-9 px-3 rounded-full flex shrink-0 items-center justify-center gap-1.5 hover:bg-red-700 active:scale-[0.97] transition-[background-color,transform] duration-150 border-none cursor-pointer"
+              onClick={(e) => {
+                e.stopPropagation();
+                setIsModalOpen(true);
+              }}
+              aria-label={`Choose ${product.name} options`}
+            >
+              <FaPlus size={11} />
+              <span className="text-xs font-semibold">Choose</span>
+            </Button>
           </div>
         </div>
-      </motion.div>
+      </article>
 
       {/* Detail Modal (Lazy Loaded) */}
       {isModalOpen && (
@@ -197,18 +180,25 @@ const ProductCard = memo(({ product }) => {
             onClose={closeProductModal}
             className="!max-w-4xl !overflow-hidden"
           >
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              transition={{ duration: 0.5 }}
-              className="max-w-4xl w-full bg-white rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] shadow-2xl"
-            >
+            <div className="max-w-4xl w-full bg-white rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] shadow-2xl">
               {/* Image Side */}
-              <div className="w-full md:w-1/2 h-56 sm:h-64 md:h-auto md:min-h-[540px] relative bg-slate-900 shrink-0 overflow-hidden">
+              <div className="w-full md:w-1/2 h-56 sm:h-64 md:h-auto md:min-h-[540px] relative bg-amber-950/20 shrink-0 overflow-hidden">
+                {/* Instant cached 400px base image */}
                 <img
-                  src={getOptimizedImageUrl(product.image, 800)}
+                  src={thumbUrl}
+                  alt=""
+                  aria-hidden="true"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+                {/* Crisp 600px image fades in once loaded */}
+                <img
+                  src={modalUrl}
                   alt={product.name}
-                  className="w-full h-full object-cover"
+                  decoding="async"
+                  onLoad={() => setModalImageLoaded(true)}
+                  className={`relative w-full h-full object-cover transition-opacity duration-200 ${
+                    modalImageLoaded ? "opacity-100" : "opacity-0"
+                  }`}
                 />
 
                 {/* Top Left Discount Ribbon */}
@@ -232,7 +222,7 @@ const ProductCard = memo(({ product }) => {
                   <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-amber-300">
                     Freshly made for you
                   </p>
-                  <h2 className="!text-2xl sm:!text-3xl font-bold font-['Playfair_Display'] !text-white leading-tight">
+                  <h2 className="!text-2xl sm:!text-3xl font-bold !text-white leading-tight capitalize">
                     {product.name}
                   </h2>
                   {product.description && (
@@ -358,7 +348,7 @@ const ProductCard = memo(({ product }) => {
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </Modal>
         </Suspense>
       )}

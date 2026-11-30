@@ -30,7 +30,7 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="break-words font-['Playfair_Display'] !text-base font-bold leading-tight text-[var(--color-text)] sm:!text-lg">
+            <h3 className="break-words !text-base font-bold leading-tight text-[var(--color-text)] sm:!text-lg capitalize">
               {item.name}
             </h3>
             {discount > 0 && hasOriginalPrice ? (
@@ -51,7 +51,7 @@ const CartItem = ({ item, onQuantityChange, onRemove }) => {
             <p className="text-[10px] font-medium uppercase tracking-wide text-[var(--color-text-lighter)] sm:text-xs">
               Item total
             </p>
-            <p className="font-['Playfair_Display'] text-base font-bold text-[var(--color-primary)] sm:text-lg">
+            <p className="text-base font-bold tabular-nums text-[var(--color-primary)] sm:text-lg">
               €{itemTotal.toFixed(2)}
             </p>
           </div>

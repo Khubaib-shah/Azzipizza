@@ -14,7 +14,7 @@ const PaymentError = () => {
           <XCircle size={40} />
         </div>
 
-        <h1 className="text-3xl font-bold text-gray-800 mb-2 font-['Playfair_Display']">
+        <h1 className="text-3xl font-bold text-slate-900 mb-2">
           Payment Failed
         </h1>
         <p className="text-gray-500 mb-8">

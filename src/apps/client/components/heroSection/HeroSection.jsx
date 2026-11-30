@@ -30,21 +30,16 @@ function HeroSection() {
       {/* Premium Gradient Overlay */}
       <div className="absolute inset-0 bg-black/50"></div>
 
-      {/* Decorative Elements */}
-      <div className="absolute top-10 left-10 w-20 h-20 border-4 border-amber-400/30 rounded-full animate-float"></div>
-      <div
-        className="absolute bottom-20 right-20 w-16 h-16 border-4 border-red-400/30 rounded-full animate-float"
-        style={{ animationDelay: "1s" }}
-      ></div>
+      {/* Subtle Vignette Overlay */}
 
       {/* Content */}
       <div className="md:top-0 relative z-10 flex flex-col items-center justify-center h-full px-4 text-center">
         {/* Main Heading */}
         <div className="animate-slide-down">
-          <h1 className="!text-white text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold drop-shadow-2xl leading-tight max-w-4xl md:mb-4">
-            Azzipizza<span className="block text-2xl sm:text-3xl font-serif mt-2">La Tua Pizzeria a Bologna</span>
+          <h1 className="!text-white text-3xl sm:text-5xl md:text-6xl font-bold drop-shadow-xl leading-tight max-w-3xl md:mb-3">
+            Azzipizza<span className="block text-xl sm:text-2xl font-medium text-amber-100 mt-1.5">La Tua Pizzeria a Bologna</span>
           </h1>
-          <h2 className="text-amber-300 text-xl sm:text-2xl md:text-3xl font-serif italic mb-2">
+          <h2 className="text-amber-300 text-lg sm:text-xl md:text-2xl italic mb-2">
             Mica Pizza e Fichi
           </h2>
         </div>
@@ -64,13 +59,13 @@ function HeroSection() {
         >
           <button
             onClick={() => (window.location.href = "/#full-menu")}
-            className="btn-primary !text-sm md:!text-lg !px-5 !py-3 md:!px-8 md:!py-4 transform hover:scale-105 transition-all duration-300 cursor-pointer"
+            className="btn-primary !text-sm md:!text-base !px-5 !py-3 md:!px-7 md:!py-3.5 active:scale-[0.97] cursor-pointer"
           >
             Order Now
           </button>
           <button
             onClick={() => (window.location.href = "/about")}
-            className="bg-white/10 backdrop-blur-md text-white border-2 border-white/30 !px-3 !py-3 md:!px-8 md:!py-4 rounded-lg font-medium !text-sm md:!text-lg hover:bg-white/20 transition-all duration-300 cursor-pointer"
+            className="bg-white/10 backdrop-blur-md text-white border border-white/30 !px-4 !py-3 md:!px-7 md:!py-3.5 rounded-lg font-medium !text-sm md:!text-base hover:bg-white/20 active:scale-[0.97] transition-[background-color,transform] duration-150 cursor-pointer"
           >
             Our Story
           </button>

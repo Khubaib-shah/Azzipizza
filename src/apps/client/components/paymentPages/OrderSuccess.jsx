@@ -58,7 +58,7 @@ const OrderSuccess = () => {
               <Check size={40} strokeWidth={3} />
             </div>
 
-            <h1 className="text-3xl font-bold text-gray-800 mb-2 font-['Playfair_Display']">
+            <h1 className="text-3xl font-bold text-slate-900 mb-2">
               Order Confirmed!
             </h1>
             <p className="text-xl font-semibold text-[var(--color-primary)] mb-2 capitalize">

@@ -205,7 +205,7 @@ const Dashboard = () => {
         {/* Header */}
         <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h1 className="!font-sans text-xl sm:text-2xl font-semibold !text-slate-900 tracking-tight">
+            <h1 className="text-xl sm:text-2xl font-semibold text-slate-900 tracking-tight">
               Dashboard
             </h1>
             <p className="text-xs sm:text-sm text-slate-500 mt-0.5">
@@ -370,7 +370,7 @@ const Dashboard = () => {
           <Card className="lg:col-span-2 border border-slate-200/80 shadow-xs rounded-xl bg-white overflow-hidden">
             <CardHeader className="border-b border-slate-100 py-4 px-5 flex flex-row items-center justify-between">
               <div>
-                <CardTitle className="!font-sans text-sm font-semibold text-slate-900">
+                <CardTitle className="text-sm font-semibold text-slate-900">
                   Sales Trend
                 </CardTitle>
                 <p className="text-xs text-slate-500 mt-0.5">
@@ -397,7 +397,7 @@ const Dashboard = () => {
 
           <Card className="border border-slate-200/80 shadow-xs rounded-xl bg-white overflow-hidden">
             <CardHeader className="border-b border-slate-100 py-4 px-5">
-              <CardTitle className="!font-sans text-sm font-semibold text-slate-900">
+              <CardTitle className="text-sm font-semibold text-slate-900">
                 Top Categories
               </CardTitle>
               <p className="text-xs text-slate-500 mt-0.5">Menu distribution</p>
@@ -428,7 +428,7 @@ const Dashboard = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <Card className="border border-slate-200/80 shadow-xs rounded-xl bg-white overflow-hidden">
             <CardHeader className="border-b border-slate-100 py-4 px-5">
-              <CardTitle className="!font-sans text-sm font-semibold text-slate-900">
+              <CardTitle className="text-sm font-semibold text-slate-900">
                 Peak Hours
               </CardTitle>
               <p className="text-xs text-slate-500 mt-0.5">Order volume by hour</p>
@@ -450,7 +450,7 @@ const Dashboard = () => {
           <Card className="border border-slate-200/80 shadow-xs rounded-xl bg-white overflow-hidden">
             <CardHeader className="border-b border-slate-100 py-4 px-5 flex flex-row items-center justify-between">
               <div>
-                <CardTitle className="!font-sans text-sm font-semibold text-slate-900">
+                <CardTitle className="text-sm font-semibold text-slate-900">
                   Top Selling Items
                 </CardTitle>
                 <p className="text-xs text-slate-500 mt-0.5">
