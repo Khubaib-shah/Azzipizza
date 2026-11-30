@@ -229,13 +229,26 @@ const OrderSideBar = React.memo(
                           <MapPin className="size-5" />
                         </div>
                         <div className="flex-1">
-                          <p className="text-[11px] font-bold text-slate-900 leading-relaxed">
-                            {selectedOrder.deliveryAddress.street},{" "}
-                            {selectedOrder.deliveryAddress.city}
-                          </p>
-                          <p className="text-[10px] text-slate-500 font-medium">
-                            {selectedOrder.deliveryAddress.zipCode}
-                          </p>
+                          {selectedOrder.orderType === "takeaway" ? (
+                            <>
+                              <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 text-amber-800 border border-amber-200">
+                                Takeaway (Pickup)
+                              </span>
+                              <p className="text-[10px] text-slate-500 font-medium mt-1">
+                                Customer will pick up at Via Frassinago 16b
+                              </p>
+                            </>
+                          ) : (
+                            <>
+                              <p className="text-[11px] font-bold text-slate-900 leading-relaxed">
+                                {selectedOrder.deliveryAddress?.street},{" "}
+                                {selectedOrder.deliveryAddress?.city}
+                              </p>
+                              <p className="text-[10px] text-slate-500 font-medium">
+                                {selectedOrder.deliveryAddress?.zipCode}
+                              </p>
+                            </>
+                          )}
                         </div>
                       </div>
 

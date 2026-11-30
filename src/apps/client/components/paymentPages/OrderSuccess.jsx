@@ -11,6 +11,7 @@ const OrderSuccess = () => {
   const [loading, setLoading] = useState(true);
   const [cleared, setCleared] = useState(false);
   const [customerName, setCustomerName] = useState("");
+  const [orderType, setOrderType] = useState("delivery");
 
   useEffect(() => {
     if (orderId) {
@@ -18,6 +19,9 @@ const OrderSuccess = () => {
         try {
           const res = await baseUri.get(`/api/orders/${orderId}`);
           setCustomerName(res.data.name);
+          if (res.data.orderType) {
+            setOrderType(res.data.orderType);
+          }
         } catch (error) {
           console.error("Error fetching order:", error);
         }
@@ -70,8 +74,21 @@ const OrderSuccess = () => {
               <div className="my-3 border-t border-dashed border-gray-200"></div>
               <p className="text-sm text-gray-600 flex items-center justify-center gap-2">
                 <ShoppingBag size={14} className="text-[var(--color-primary)]" />
-                Estimated Delivery: <span className="font-bold text-gray-800">35-40 mins</span>
+                {orderType === "takeaway" ? (
+                  <>
+                    Ready for Pickup: <span className="font-bold text-gray-800">15-25 mins</span>
+                  </>
+                ) : (
+                  <>
+                    Estimated Delivery: <span className="font-bold text-gray-800">35-40 mins</span>
+                  </>
+                )}
               </p>
+              {orderType === "takeaway" && (
+                <p className="text-xs text-gray-500 mt-1.5">
+                  Pickup at Azzipizza · Via Frassinago 16b, Bologna
+                </p>
+              )}
             </div>
 
             <div className="space-y-3">

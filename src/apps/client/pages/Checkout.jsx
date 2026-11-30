@@ -22,6 +22,8 @@ import {
   FileText,
   Flame,
   Pizza,
+  Truck,
+  Store,
 } from "lucide-react";
 
 import Context from "@shared/context/dataContext";
@@ -88,6 +90,7 @@ export default function Checkout() {
     customizations: "",
   });
 
+  const [orderType, setOrderType] = useState("delivery"); // "delivery" or "takeaway"
   const [paymentMethod, setPaymentMethod] = useState("cash"); // "cash", "scan", "bancomat", "paypal"
   const [showSatispayQR, setShowSatispayQR] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -137,13 +140,15 @@ export default function Checkout() {
       errors.phoneNumber = "Enter a valid phone number";
     }
 
-    if (!formData.street.trim()) errors.street = "Street & house number are required";
-    if (!formData.city.trim()) errors.city = "City is required";
-    if (!formData.zipCode.trim() || !zipRegex.test(formData.zipCode)) {
-      errors.zipCode = "5-digit postcode required";
-    }
-    if (!formData.doorbellName.trim()) {
-      errors.doorbellName = "Name on doorbell is required";
+    if (orderType === "delivery") {
+      if (!formData.street.trim()) errors.street = "Street & house number are required";
+      if (!formData.city.trim()) errors.city = "City is required";
+      if (!formData.zipCode.trim() || !zipRegex.test(formData.zipCode)) {
+        errors.zipCode = "5-digit postcode required";
+      }
+      if (!formData.doorbellName.trim()) {
+        errors.doorbellName = "Name on doorbell is required";
+      }
     }
 
     if (formData.deliveryTimeType === "scheduled" && !validateDeliveryTime(formData.deliveryTime)) {
@@ -210,12 +215,20 @@ export default function Checkout() {
       items: formattedItems,
       name: formData.name,
       phoneNumber: formData.phoneNumber,
-      deliveryAddress: {
-        street: formData.street,
-        city: formData.city,
-        zipCode: formData.zipCode,
-      },
-      doorbellName: formData.doorbellName,
+      orderType,
+      deliveryAddress:
+        orderType === "takeaway"
+          ? {
+              street: "Takeaway (Via Frassinago 16b)",
+              city: "Bologna",
+              zipCode: "40123",
+            }
+          : {
+              street: formData.street,
+              city: formData.city,
+              zipCode: formData.zipCode,
+            },
+      doorbellName: orderType === "takeaway" ? "Takeaway" : formData.doorbellName,
       deliveryTime: finalDeliveryTime,
       paymentMethod,
       total: Number(pricing.total.toFixed(2)),
@@ -259,7 +272,8 @@ export default function Checkout() {
     {
       id: "cash",
       label: "Cash",
-      description: "Pay when your order arrives",
+      description:
+        orderType === "takeaway" ? "Pay when you pick up" : "Pay when your order arrives",
       icon: Banknote,
     },
     {
@@ -271,7 +285,7 @@ export default function Checkout() {
     },
     {
       id: "bancomat",
-      label: "Card on delivery",
+      label: orderType === "takeaway" ? "Card at pickup" : "Card on delivery",
       description: "Pay by card",
       icon: CreditCard,
     },
@@ -341,32 +355,40 @@ export default function Checkout() {
                   Secure Checkout
                 </p>
                 <h1 className="!m-0 font-serif text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight">
-                  Delivery details
+                  {orderType === "takeaway" ? "Takeaway details" : "Delivery details"}
                 </h1>
                 <p className="text-xs text-slate-500 mt-1">
-                  Add your details and choose how you’d like to pay.
+                  {orderType === "takeaway"
+                    ? "Place your order now and pick it up fresh at our pizzeria."
+                    : "Add your details and choose how you’d like to pay."}
                 </p>
 
-                {/* Compact Steps */}
-                <div className="mt-3.5 flex items-center gap-2">
-                  <span className="flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-[var(--color-accent-dark)]">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-bold shadow-xs">
-                      1
-                    </span>
-                    Contact
-                  </span>
-                  <span className="flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-[var(--color-accent-dark)]">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-bold shadow-xs">
-                      2
-                    </span>
-                    Delivery
-                  </span>
-                  <span className="flex items-center gap-1.5 rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-[var(--color-accent-dark)]">
-                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] font-bold shadow-xs">
-                      3
-                    </span>
-                    Payment
-                  </span>
+                {/* Order Type Toggle: Delivery vs Takeaway */}
+                <div className="mt-4 flex rounded-xl bg-slate-100/80 p-1 border border-slate-200/80 max-w-sm">
+                  <button
+                    type="button"
+                    onClick={() => setOrderType("delivery")}
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-1.5 px-3 text-xs font-bold transition-all cursor-pointer ${
+                      orderType === "delivery"
+                        ? "bg-[var(--color-primary)] text-white shadow-xs"
+                        : "text-slate-600 hover:text-black"
+                    }`}
+                  >
+                    <Truck size={14} />
+                    <span>Delivery</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOrderType("takeaway")}
+                    className={`flex-1 flex items-center justify-center gap-1.5 rounded-lg py-1.5 px-3 text-xs font-bold transition-all cursor-pointer ${
+                      orderType === "takeaway"
+                        ? "bg-[var(--color-primary)] text-white shadow-xs"
+                        : "text-slate-600 hover:text-black"
+                    }`}
+                  >
+                    <Store size={14} />
+                    <span>Takeaway</span>
+                  </button>
                 </div>
               </div>
 
@@ -400,62 +422,81 @@ export default function Checkout() {
                 </div>
               </div>
 
-              {/* SECTION 2: Delivery Address */}
-              <div className="mb-5 rounded-2xl bg-slate-50/60 p-4 border border-slate-100">
-                <div className="mb-3 flex items-center gap-2">
-                  <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-amber-700">
-                    <MapPin size={13} />
-                  </span>
-                  <h3 className="font-serif text-sm font-bold text-slate-800">
-                    Delivery address
-                  </h3>
+              {/* SECTION 2: Delivery Address OR Pickup Location */}
+              {orderType === "takeaway" ? (
+                <div className="mb-5 rounded-2xl bg-amber-50/60 p-4 border border-amber-200/70">
+                  <div className="mb-2 flex items-center gap-2">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                      <Store size={13} />
+                    </span>
+                    <h3 className="font-serif text-sm font-bold text-slate-800">
+                      Pickup location
+                    </h3>
+                  </div>
+                  <p className="text-xs sm:text-sm font-semibold text-slate-900">
+                    Azzipizza · Via Frassinago 16b, 40123 Bologna
+                  </p>
+                  <p className="text-xs text-slate-600 mt-1">
+                    No delivery address needed. Come directly to our counter when your order is ready.
+                  </p>
                 </div>
-                <div className="space-y-3">
-                  <InputRow
-                    icon={MapPin}
-                    name="street"
-                    placeholder="Street and house number"
-                    value={formData.street}
-                    onChange={handleChange}
-                    error={formErrors.street}
-                  />
-                  <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                    <InputRow
-                      icon={Building}
-                      name="city"
-                      placeholder="City"
-                      value={formData.city}
-                      onChange={handleChange}
-                      error={formErrors.city}
-                    />
+              ) : (
+                <div className="mb-5 rounded-2xl bg-slate-50/60 p-4 border border-slate-100">
+                  <div className="mb-3 flex items-center gap-2">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+                      <MapPin size={13} />
+                    </span>
+                    <h3 className="font-serif text-sm font-bold text-slate-800">
+                      Delivery address
+                    </h3>
+                  </div>
+                  <div className="space-y-3">
                     <InputRow
                       icon={MapPin}
-                      name="zipCode"
-                      placeholder="Postcode"
-                      value={formData.zipCode}
+                      name="street"
+                      placeholder="Street and house number"
+                      value={formData.street}
                       onChange={handleChange}
-                      error={formErrors.zipCode}
+                      error={formErrors.street}
+                    />
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      <InputRow
+                        icon={Building}
+                        name="city"
+                        placeholder="City"
+                        value={formData.city}
+                        onChange={handleChange}
+                        error={formErrors.city}
+                      />
+                      <InputRow
+                        icon={MapPin}
+                        name="zipCode"
+                        placeholder="Postcode"
+                        value={formData.zipCode}
+                        onChange={handleChange}
+                        error={formErrors.zipCode}
+                      />
+                    </div>
+                    <InputRow
+                      icon={Bell}
+                      name="doorbellName"
+                      placeholder="Name shown on the bell"
+                      value={formData.doorbellName}
+                      onChange={handleChange}
+                      error={formErrors.doorbellName}
                     />
                   </div>
-                  <InputRow
-                    icon={Bell}
-                    name="doorbellName"
-                    placeholder="Name shown on the bell"
-                    value={formData.doorbellName}
-                    onChange={handleChange}
-                    error={formErrors.doorbellName}
-                  />
                 </div>
-              </div>
+              )}
 
-              {/* SECTION 3: Delivery time & notes */}
+              {/* SECTION 3: Delivery/Pickup time & notes */}
               <div className="rounded-2xl bg-slate-50/60 p-4 border border-slate-100">
                 <div className="mb-3 flex items-center gap-2">
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-blue-100 text-blue-700">
                     <Clock size={13} />
                   </span>
                   <h3 className="font-serif text-sm font-bold text-slate-800">
-                    Delivery time & notes
+                    {orderType === "takeaway" ? "Pickup time & notes" : "Delivery time & notes"}
                   </h3>
                 </div>
 
@@ -472,7 +513,7 @@ export default function Checkout() {
                         : "text-slate-600 hover:text-black"
                         }`}
                     >
-                      ASAP (~35-45m)
+                      {orderType === "takeaway" ? "ASAP (~15-25m)" : "ASAP (~35-45m)"}
                     </button>
                     <button
                       type="button"
@@ -488,27 +529,30 @@ export default function Checkout() {
                     </button>
                   </div>
 
-                  {formData.deliveryTimeType === "scheduled" ? (
-                    <div>
-                      <input
-                        type="time"
-                        name="deliveryTime"
-                        value={formData.deliveryTime}
-                        onChange={handleChange}
-                        className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 text-xs font-bold text-slate-800 shadow-xs focus:border-[var(--color-primary)] focus:outline-none"
-                      />
-                      {formErrors.deliveryTime && (
-                        <p className="mt-1 text-[11px] font-medium text-red-600">
-                          {formErrors.deliveryTime}
-                        </p>
-                      )}
-                    </div>
-                  ) : (
-                    <div className="flex items-center text-xs text-slate-500 font-medium px-2">
-                      <Flame size={14} className="text-amber-500 mr-1.5 shrink-0" />
-                      Baked fresh straight from wood oven
-                    </div>
-                  )}
+                  <div className={formData.deliveryTimeType === "scheduled" ? "block" : "hidden"}>
+                    <input
+                      type="time"
+                      name="deliveryTime"
+                      value={formData.deliveryTime}
+                      onChange={handleChange}
+                      className="w-full rounded-xl border border-slate-200 bg-white py-2 px-3 text-xs font-bold text-slate-800 shadow-xs focus:border-[var(--color-primary)] focus:outline-none"
+                    />
+                    {formErrors.deliveryTime && (
+                      <p className="mt-1 text-[11px] font-medium text-red-600">
+                        {formErrors.deliveryTime}
+                      </p>
+                    )}
+                  </div>
+                  <div
+                    className={
+                      formData.deliveryTimeType === "scheduled"
+                        ? "hidden"
+                        : "flex items-center text-xs text-slate-500 font-medium px-2"
+                    }
+                  >
+                    <Flame size={14} className="text-amber-500 mr-1.5 shrink-0" />
+                    <span>Baked fresh straight from wood oven</span>
+                  </div>
                 </div>
 
                 <InputRow

@@ -7,6 +7,8 @@ import {
   FaWhatsapp,
   FaClock,
 } from "react-icons/fa";
+import { ArrowUpRight } from "lucide-react";
+import socialPhoneImg from "../assets/social-phone.jpg";
 
 const Contact = () => {
   const [formData, setFormData] = useState({
@@ -200,46 +202,81 @@ const Contact = () => {
         </div>
 
         {/* Social Media Section */}
-        <div className="card-premium p-10 mb-12 text-center bg-gradient-to-br from-pink-50 to-orange-50">
-          <div className="flex items-center justify-center gap-4 mb-6">
-            <div className="decorative-line flex-grow max-w-[100px]"></div>
-            <h2 className="text-4xl font-bold text-gray-800">
-              Seguici sui Social
-            </h2>
-            <div className="decorative-line flex-grow max-w-[100px]"></div>
-          </div>
-          <p className="text-gray-700 text-lg mb-8 max-w-2xl mx-auto">
-            Resta aggiornato sulle nostre nuove pizze da asporto, offerte speciali e novità!
-          </p>
-          <div className="flex justify-center gap-6">
-            <a
-              href="https://www.instagram.com/azzipizzamicapizzaefichi?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group"
-            >
-              <div className="bg-gradient-to-br from-purple-500 to-pink-500 p-6 rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300">
-                <FaInstagram className="text-white text-5xl" />
+        <section className="rounded-3xl border border-amber-200/80 bg-[#FFFBF5] p-6 sm:p-10 mb-12 shadow-sm overflow-hidden">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            {/* Left: Copy & Action Cards */}
+            <div className="lg:col-span-7 space-y-6">
+              <div>
+                <span className="inline-flex items-center gap-1.5 rounded-full bg-red-50 border border-red-100 px-3 py-1 text-[11px] font-bold uppercase tracking-widest text-[var(--color-primary)]">
+                  Community · Bologna
+                </span>
+                <h2 className="!text-3xl sm:!text-4xl font-['Playfair_Display'] font-bold text-slate-900 mt-3">
+                  Seguici sui Social
+                </h2>
+                <p className="text-slate-600 text-sm sm:text-base mt-2 max-w-xl leading-relaxed">
+                  Resta aggiornato sulle nostre nuove pizze da asporto, offerte speciali e novità dal forno!
+                </p>
               </div>
-              <p className="mt-3 font-semibold text-gray-700 group-hover:text-pink-600 transition-colors">
-                @azzipizzamicapizzaefichi
-              </p>
-            </a>
-            <a
-              href="https://wa.me/393713985810"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group"
-            >
-              <div className="bg-gradient-to-br from-green-500 to-green-600 p-6 rounded-2xl shadow-lg hover:shadow-xl transform hover:scale-110 transition-all duration-300">
-                <FaWhatsapp className="text-white text-5xl" />
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <a
+                  href="https://www.instagram.com/azzipizzamicapizzaefichi?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 transition-colors hover:border-rose-300"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="h-11 w-11 shrink-0 rounded-xl bg-gradient-to-br from-amber-400 via-rose-500 to-purple-600 flex items-center justify-center text-white shadow-xs">
+                      <FaInstagram size={22} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-slate-900 truncate">
+                        Instagram
+                      </p>
+                      <p className="text-xs text-slate-500 truncate">
+                        @azzipizzamicapizzaefichi
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-rose-600 transition-colors" />
+                </a>
+
+                <a
+                  href="https://wa.me/393713985810"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 transition-colors hover:border-emerald-300"
+                >
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <div className="h-11 w-11 shrink-0 rounded-xl bg-emerald-500 flex items-center justify-center text-white shadow-xs">
+                      <FaWhatsapp size={22} />
+                    </div>
+                    <div className="min-w-0">
+                      <p className="text-sm font-bold text-slate-900 truncate">
+                        WhatsApp
+                      </p>
+                      <p className="text-xs text-slate-500 truncate">
+                        Contattaci subito
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-slate-400 group-hover:text-emerald-600 transition-colors" />
+                </a>
               </div>
-              <p className="mt-3 font-semibold text-gray-700 group-hover:text-green-600 transition-colors">
-                Contattaci su WhatsApp
-              </p>
-            </a>
+            </div>
+
+            {/* Right: Realistic Social Phone Photo */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="relative w-full max-w-[380px] aspect-[4/3] rounded-2xl overflow-hidden border border-amber-200/80 shadow-md bg-stone-100">
+                <img
+                  src={socialPhoneImg}
+                  alt="Azzipizza on Instagram beside a fresh wood-fired pizza"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
           </div>
-        </div>
+        </section>
 
         {/* Map Section */}
         <div className="card-premium overflow-hidden">

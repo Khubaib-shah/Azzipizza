@@ -229,24 +229,30 @@ const ActiveOrderTable = ({
 
                   {/* Delivery Address & Doorbell */}
                   <TableCell className="py-3 align-top">
-                    <div className="flex items-start gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
-                      <div className="text-xs">
-                        <div className="font-bold text-slate-800 leading-snug">
-                          {order.deliveryAddress?.street || "Ritiro / Indirizzo n/d"}
-                        </div>
-                        <div className="text-[10px] text-slate-400 font-medium">
-                          {order.deliveryAddress?.city}{" "}
-                          {order.deliveryAddress?.zipCode ? `(${order.deliveryAddress.zipCode})` : ""}
-                        </div>
-                        {order.doorbellName && (
-                          <div className="flex items-center gap-1 mt-1 text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200/60 w-fit">
-                            <Bell className="h-2.5 w-2.5" />
-                            <span>Campanello: {order.doorbellName}</span>
+                    {order.orderType === "takeaway" ? (
+                      <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 text-amber-800 border border-amber-200">
+                        Takeaway (Pickup)
+                      </span>
+                    ) : (
+                      <div className="flex items-start gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
+                        <div className="text-xs">
+                          <div className="font-bold text-slate-800 leading-snug">
+                            {order.deliveryAddress?.street || "Ritiro / Indirizzo n/d"}
                           </div>
-                        )}
+                          <div className="text-[10px] text-slate-400 font-medium">
+                            {order.deliveryAddress?.city}{" "}
+                            {order.deliveryAddress?.zipCode ? `(${order.deliveryAddress.zipCode})` : ""}
+                          </div>
+                          {order.doorbellName && (
+                            <div className="flex items-center gap-1 mt-1 text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200/60 w-fit">
+                              <Bell className="h-2.5 w-2.5" />
+                              <span>Campanello: {order.doorbellName}</span>
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </TableCell>
 
                   {/* Items Summary */}

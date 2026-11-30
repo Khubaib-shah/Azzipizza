@@ -155,23 +155,29 @@ const CompletedOrderTable = ({
                   </TableCell>
 
                   <TableCell className="py-3 align-top">
-                    <div className="flex items-start gap-1.5">
-                      <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0 mt-0.5" />
-                      <div className="text-xs">
-                        <div className="font-medium text-slate-700 leading-snug">
-                          {order.deliveryAddress?.street || "Pickup"}
-                        </div>
-                        <div className="text-[11px] text-slate-400">
-                          {order.deliveryAddress?.city}{" "}
-                          {order.deliveryAddress?.zipCode ? `(${order.deliveryAddress.zipCode})` : ""}
-                        </div>
-                        {order.doorbellName && (
-                          <div className="text-[11px] text-slate-500 mt-0.5">
-                            Bell: {order.doorbellName}
+                    {order.orderType === "takeaway" ? (
+                      <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 text-amber-800 border border-amber-200">
+                        Takeaway (Pickup)
+                      </span>
+                    ) : (
+                      <div className="flex items-start gap-1.5">
+                        <MapPin className="h-3.5 w-3.5 text-slate-400 shrink-0 mt-0.5" />
+                        <div className="text-xs">
+                          <div className="font-medium text-slate-700 leading-snug">
+                            {order.deliveryAddress?.street || "Pickup"}
                           </div>
-                        )}
+                          <div className="text-[11px] text-slate-400">
+                            {order.deliveryAddress?.city}{" "}
+                            {order.deliveryAddress?.zipCode ? `(${order.deliveryAddress.zipCode})` : ""}
+                          </div>
+                          {order.doorbellName && (
+                            <div className="text-[11px] text-slate-500 mt-0.5">
+                              Bell: {order.doorbellName}
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </TableCell>
 
                   <TableCell className="py-3 align-top">
