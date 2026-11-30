@@ -1,0 +1,2280 @@
+[
+  {
+    "_id": "67f5237083483d6aa34c3453",
+    "name": "bufala",
+    "description": "Pomodoro mozzarella bufala  grana basilico olio extravergine",
+    "price": 8.5,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071227/whlkkuoheggtcn9isfc7.jpg",
+    "ingredients": [
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6800126677be87f3be646d7c"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "68003fa0219a9fa5165506a4"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506a5"
+      },
+      {
+        "name": "Salame piccante",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506a6"
+      },
+      {
+        "name": "Patate al forno",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506a7"
+      },
+      {
+        "name": "Melanzane fritte",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506a8"
+      },
+      {
+        "name": "Patatine fritte",
+        "price": 2,
+        "_id": "68003fa0219a9fa5165506a9"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "68003fa0219a9fa5165506aa"
+      },
+      {
+        "name": "Friarielli",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506ab"
+      },
+      {
+        "name": "Bufala",
+        "price": 2,
+        "_id": "68003fa0219a9fa5165506ac"
+      },
+      {
+        "name": "Capri",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506ad"
+      },
+      {
+        "name": "Grana",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506ae"
+      },
+      {
+        "name": "Tonno",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506af"
+      },
+      {
+        "name": "Pomdorini",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506b0"
+      },
+      {
+        "name": "Cipolla rossa",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506b1"
+      },
+      {
+        "name": "Zucchine",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506b2"
+      },
+      {
+        "name": "Mozzarella fiordi latte",
+        "price": 1.5,
+        "_id": "68003fa0219a9fa5165506b3"
+      },
+      {
+        "name": "olive",
+        "price": 1.5,
+        "_id": "6929d761942ef61bd3396eb9"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-08T13:24:00.817Z",
+    "updatedAt": "2026-11-07T16:13:15.413Z",
+    "__v": 0,
+    "discount": 17,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": true,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "67f528e583483d6aa34c346b",
+    "name": "patate e salsiccia",
+    "description": "Mozzarella fior di latte patate al forno salsiccia olio extravergine",
+    "price": 8.5,
+    "category": "pizze bianche",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071401/p8ew6vu4hn1xhtxejqdt.jpg",
+    "ingredients": [
+      {
+        "name": "salame piccante",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d669"
+      },
+      {
+        "name": "crudo",
+        "price": 2,
+        "_id": "6829e672b55fd75a46d2d66a"
+      },
+      {
+        "name": "cotto",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d66b"
+      },
+      {
+        "name": "würstel",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d66c"
+      },
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d66d"
+      },
+      {
+        "name": "acciughe",
+        "price": 2,
+        "_id": "6829e672b55fd75a46d2d66e"
+      },
+      {
+        "name": "bufala",
+        "price": 2,
+        "_id": "6829e672b55fd75a46d2d66f"
+      },
+      {
+        "name": "mozzarella",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d670"
+      },
+      {
+        "name": "gorgonzola",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d671"
+      },
+      {
+        "name": "scamorza affumicata",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d672"
+      },
+      {
+        "name": "ricotta",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d673"
+      },
+      {
+        "name": "patate al forno",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d674"
+      },
+      {
+        "name": "cipolla",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d675"
+      },
+      {
+        "name": "zucchine",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d676"
+      },
+      {
+        "name": "rucola",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d677"
+      },
+      {
+        "name": "pomodorini",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d678"
+      },
+      {
+        "name": "pomodoro",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d679"
+      },
+      {
+        "name": "carciofi",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d67a"
+      },
+      {
+        "name": "olive",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d67b"
+      },
+      {
+        "name": "friarielli",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d67c"
+      },
+      {
+        "name": "funghi porcini",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d67d"
+      },
+      {
+        "name": "funghi freschi",
+        "price": 1.5,
+        "_id": "6829e672b55fd75a46d2d67e"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-08T13:47:17.595Z",
+    "updatedAt": "2026-11-07T16:13:06.866Z",
+    "__v": 0,
+    "discount": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "67f57f9a8d14a4e0d22cf45a",
+    "name": "salsiccia e friarielli",
+    "description": "Mozzarella fiordilatte , salsiccia,friarielli alla napoletana , grana",
+    "price": 9.5,
+    "category": "pizze bianche",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071464/yvo2c8vmirzoehfuhhmz.jpg",
+    "ingredients": [
+      {
+        "name": "salame piccante",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d697"
+      },
+      {
+        "name": "cotto",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d698"
+      },
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d699"
+      },
+      {
+        "name": "crudo",
+        "price": 2,
+        "_id": "6829e768b55fd75a46d2d69a"
+      },
+      {
+        "name": "acciughe",
+        "price": 2,
+        "_id": "6829e768b55fd75a46d2d69b"
+      },
+      {
+        "name": "bufala",
+        "price": 2,
+        "_id": "6829e768b55fd75a46d2d69c"
+      },
+      {
+        "name": "würstel",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d69d"
+      },
+      {
+        "name": "grana",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d69e"
+      },
+      {
+        "name": "funghi porcini",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d69f"
+      },
+      {
+        "name": "olive",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d6a0"
+      },
+      {
+        "name": "funghi freschi",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d6a1"
+      },
+      {
+        "name": "cipolla",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d6a2"
+      },
+      {
+        "name": "patate al forno",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d6a3"
+      },
+      {
+        "name": "patatine fritte",
+        "price": 1.5,
+        "_id": "6829e768b55fd75a46d2d6a4"
+      },
+      {
+        "name": "Pomodoro",
+        "price": 1.5,
+        "_id": "6939db7f4e17ad952f2cabbf"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-08T19:57:14.085Z",
+    "updatedAt": "2026-11-07T16:12:59.328Z",
+    "__v": 0,
+    "discount": 10,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": true,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "67f59a468d14a4e0d22cf4c4",
+    "name": "patatine fritte",
+    "description": "porzione di patatine fritte Con il ketchup e maionese",
+    "price": 4,
+    "category": "fritti",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791111900/bgutmym4u2firmsazft7.jpg",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-04-08T21:51:02.521Z",
+    "updatedAt": "2026-10-04T11:05:01.488Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "discount": 0
+  },
+  {
+    "_id": "67f59b038d14a4e0d22cf4c6",
+    "name": "gnocco fritto",
+    "description": "La pasta di pizza fritta tagliata a pezzi",
+    "price": 4,
+    "category": "fritti",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791112118/amkjajanfly4d7hfnxq7.jpg",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-04-08T21:54:11.709Z",
+    "updatedAt": "2026-10-04T11:08:39.299Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "discount": 0
+  },
+  {
+    "_id": "67f59bd78d14a4e0d22cf4c8",
+    "name": "come napoli",
+    "description": "Pomodoro,grana,basilico",
+    "price": 4,
+    "category": "fritti",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1744149462/ui0l3fkrwchss5ocju6j.jpg",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-04-08T21:57:43.520Z",
+    "updatedAt": "2026-05-20T10:29:21.316Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": true,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "discount": 0
+  },
+  {
+    "_id": "67f6f0364f86da38078becd1",
+    "name": "margherita",
+    "description": "Mozzarella fior di latte pomodoro basilico olio di oliva extravergine",
+    "price": 6.5,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071543/lrz52c8avdeht4pgi6is.jpg",
+    "ingredients": [
+      {
+        "name": "Patate al forno",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cac"
+      },
+      {
+        "name": "Cipolla",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cad"
+      },
+      {
+        "name": "Funghi freschi",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cae"
+      },
+      {
+        "name": "Funghi porcini",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550caf"
+      },
+      {
+        "name": "Carciofi",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cb0"
+      },
+      {
+        "name": "Caperri",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cb1"
+      },
+      {
+        "name": "Olive",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cb2"
+      },
+      {
+        "name": "Rucola",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cb3"
+      },
+      {
+        "name": "Friarielli",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cb4"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cb5"
+      },
+      {
+        "name": "Salsiccia",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cb6"
+      },
+      {
+        "name": "Salame piccante",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cb7"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "6800e76e219a9fa516550cb8"
+      },
+      {
+        "name": "Bufala",
+        "price": 2,
+        "_id": "6800e76e219a9fa516550cb9"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "6800e76e219a9fa516550cba"
+      },
+      {
+        "name": "Gorgonzola",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cbb"
+      },
+      {
+        "name": "Grana",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cbc"
+      },
+      {
+        "name": "Bri",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cbd"
+      },
+      {
+        "name": "Mozzarella fiordi latte",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cbe"
+      },
+      {
+        "name": "Pomodoro",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cbf"
+      },
+      {
+        "name": "Pomodorini",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cc0"
+      },
+      {
+        "name": "Würstel",
+        "price": 1.5,
+        "_id": "6800e76e219a9fa516550cc1"
+      },
+      {
+        "name": "Patatine fritte",
+        "price": 2,
+        "_id": "6800e76e219a9fa516550cc2"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-09T22:09:58.733Z",
+    "updatedAt": "2026-11-07T16:12:36.895Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "discount": 0
+  },
+  {
+    "_id": "67f6f1fc4f86da38078bed83",
+    "name": "4 stagioni",
+    "description": "Pomodoro, mozzarella fior di latte, prosciutto cotto, funghi, salsiccia, carciofi, basilico",
+    "price": 9.5,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071609/l3ol55b6l8lnixl7eus7.jpg",
+    "ingredients": [
+      {
+        "name": "crudo",
+        "price": 2,
+        "_id": "6829e828b55fd75a46d2d6b5"
+      },
+      {
+        "name": "bufala",
+        "price": 2,
+        "_id": "6829e828b55fd75a46d2d6b6"
+      },
+      {
+        "name": "acciughe",
+        "price": 2,
+        "_id": "6829e828b55fd75a46d2d6b7"
+      },
+      {
+        "name": "cipolla",
+        "price": 1.5,
+        "_id": "6829e828b55fd75a46d2d6b8"
+      },
+      {
+        "name": "patate al forno",
+        "price": 1.5,
+        "_id": "6829e828b55fd75a46d2d6b9"
+      },
+      {
+        "name": "salame piccante",
+        "price": 1.5,
+        "_id": "6829e828b55fd75a46d2d6ba"
+      },
+      {
+        "name": "olive",
+        "price": 1.5,
+        "_id": "6829e828b55fd75a46d2d6bb"
+      },
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6829e828b55fd75a46d2d6bc"
+      },
+      {
+        "name": "würstel",
+        "price": 1.5,
+        "_id": "6829e828b55fd75a46d2d6bd"
+      },
+      {
+        "name": "zucchine",
+        "price": 1.5,
+        "_id": "6829e828b55fd75a46d2d6be"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-09T22:17:32.080Z",
+    "updatedAt": "2026-11-07T16:12:21.420Z",
+    "__v": 0,
+    "discount": 10,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": true,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "67f7a8dc4f86da38078beeba",
+    "name": "diavola",
+    "description": "Pomodoro, mozzarella fior di latte, salame piccante, olio extravergine d’oliva",
+    "price": 7.5,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071723/lhhjhnzfo6fw2fihogjg.jpg",
+    "ingredients": [
+      {
+        "name": "Patate al forno",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cf3"
+      },
+      {
+        "name": "Cipolla",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cf4"
+      },
+      {
+        "name": "Funghi freschi",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cf5"
+      },
+      {
+        "name": "Funghi porcini",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cf6"
+      },
+      {
+        "name": "Pomodorini",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cf7"
+      },
+      {
+        "name": "Rucola",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cf8"
+      },
+      {
+        "name": "Würstel",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cf9"
+      },
+      {
+        "name": "Salsiccia",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cfa"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cfb"
+      },
+      {
+        "name": "Salame piccante",
+        "price": 1.5,
+        "_id": "6800e879219a9fa516550cfc"
+      },
+      {
+        "name": "Carciofi",
+        "price": 1.5,
+        "_id": "6800e9c0219a9fa516550d87"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "6800e9c0219a9fa516550d88"
+      },
+      {
+        "name": "Bufala",
+        "price": 2,
+        "_id": "6800e9c0219a9fa516550d89"
+      },
+      {
+        "name": "Patatine fritte",
+        "price": 2,
+        "_id": "6800e9c0219a9fa516550d8a"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "6800e9c0219a9fa516550d8b"
+      },
+      {
+        "name": "ricotta",
+        "price": 1.5,
+        "_id": "6829e874b55fd75a46d2d6e9"
+      },
+      {
+        "name": "olive",
+        "price": 1.5,
+        "_id": "6829e874b55fd75a46d2d6ea"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-10T11:17:48.904Z",
+    "updatedAt": "2026-11-07T16:12:14.645Z",
+    "__v": 0,
+    "discount": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "67f7a9a64f86da38078beebc",
+    "name": "marinara",
+    "description": "Pomodoro, olio aglio, origano, basilico",
+    "price": 5.5,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071880/zjemauhhuljtpj076sfj.jpg",
+    "ingredients": [
+      {
+        "name": "mozzarella",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d6fe"
+      },
+      {
+        "name": "bufala",
+        "price": 2,
+        "_id": "6829e95cb55fd75a46d2d6ff"
+      },
+      {
+        "name": "cipolla",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d700"
+      },
+      {
+        "name": "gorgonzola",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d701"
+      },
+      {
+        "name": "scamorza affumicata",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d702"
+      },
+      {
+        "name": "patatine fritte",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d703"
+      },
+      {
+        "name": "cotto",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d704"
+      },
+      {
+        "name": "crudo",
+        "price": 2,
+        "_id": "6829e95cb55fd75a46d2d705"
+      },
+      {
+        "name": "salame piccante",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d706"
+      },
+      {
+        "name": "friarielli",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d707"
+      },
+      {
+        "name": "würstel",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d708"
+      },
+      {
+        "name": "basilico",
+        "price": 1,
+        "_id": "6829e95cb55fd75a46d2d709"
+      },
+      {
+        "name": "ricotta",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d70a"
+      },
+      {
+        "name": "carciofi",
+        "price": 1.5,
+        "_id": "6829e95cb55fd75a46d2d70b"
+      },
+      {
+        "name": "Olive",
+        "price": 1.5,
+        "_id": "6929d710942ef61bd3396cf9"
+      },
+      {
+        "name": "rucola",
+        "price": 1.5,
+        "_id": "6929e08c942ef61bd3397b7e"
+      },
+      {
+        "name": "granello di pistacchio",
+        "price": 2,
+        "_id": "6929e08c942ef61bd3397b7f"
+      },
+      {
+        "name": "Funghi freschi",
+        "price": 1.5,
+        "_id": "6929e08c942ef61bd3397b80"
+      },
+      {
+        "name": "porcini",
+        "price": 1.5,
+        "_id": "6929e08c942ef61bd3397b81"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-10T11:21:10.899Z",
+    "updatedAt": "2026-11-07T16:12:08.903Z",
+    "__v": 0,
+    "discount": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "67f7b24f4f86da38078bef9b",
+    "name": "La Mortadella",
+    "description": "Mozzarella fior di latte , mortadella, ricotta granella di pistacchio, basilico",
+    "price": 10.5,
+    "category": "pizze bianche",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071332/mi7ei9bdhqhaxfdfdood.jpg",
+    "ingredients": [
+      {
+        "name": "Olive",
+        "price": 1.5,
+        "_id": "6929d888942ef61bd3396f12"
+      },
+      {
+        "name": "salame piccante",
+        "price": 1.5,
+        "_id": "6929d888942ef61bd3396f13"
+      },
+      {
+        "name": "bufala",
+        "price": 2,
+        "_id": "6929d888942ef61bd3396f14"
+      },
+      {
+        "name": "acciughe",
+        "price": 2,
+        "_id": "6929d888942ef61bd3396f15"
+      },
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6929d888942ef61bd3396f16"
+      },
+      {
+        "name": "patate al forno",
+        "price": 1.5,
+        "_id": "6929d888942ef61bd3396f17"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-10T11:58:07.990Z",
+    "updatedAt": "2026-11-07T16:12:00.675Z",
+    "__v": 0,
+    "discount": 19,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": true,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "67f9758f4f86da38078bf209",
+    "name": "margherita con salsiccia",
+    "description": "Pomodoro,mozzarella fior di latte, salsiccia, basilico, olio extravergine d’oliva",
+    "price": 7.5,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071774/ltbkp0hdgtevf0mcr1ei.jpg",
+    "ingredients": [
+      {
+        "name": "Patate al forno",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507b5"
+      },
+      {
+        "name": "Patatine fritte",
+        "price": 2,
+        "_id": "6800c445219a9fa5165507b6"
+      },
+      {
+        "name": "Pomodorini",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507b7"
+      },
+      {
+        "name": "Zucchine al forno",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507b8"
+      },
+      {
+        "name": "Carciofi",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507b9"
+      },
+      {
+        "name": "Friarielli",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507ba"
+      },
+      {
+        "name": "Olive",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507bb"
+      },
+      {
+        "name": "Gorgonzola",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507bc"
+      },
+      {
+        "name": "Grana",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507bd"
+      },
+      {
+        "name": "Bri",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507be"
+      },
+      {
+        "name": "Mozzarella fiordilatte",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507bf"
+      },
+      {
+        "name": "Salsiccia",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507c0"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "6800c445219a9fa5165507c1"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "6800c49f219a9fa5165507eb"
+      },
+      {
+        "name": "Bufala",
+        "price": 2,
+        "_id": "6800c49f219a9fa5165507ec"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "6800c49f219a9fa5165507ed"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-11T20:03:27.408Z",
+    "updatedAt": "2026-11-07T16:11:52.780Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "discount": 0
+  },
+  {
+    "_id": "6800e3da219a9fa5165509e6",
+    "name": "monello (stagionale)",
+    "description": "Mozzarella fiordilatte, zucchine marinate, ricotta, mix di pomodorini, basilico, olio extravergine d’oliva",
+    "price": 10,
+    "category": "pizze bianche",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1744888793/pxslzjesm5mrgutmkpdn.jpg",
+    "ingredients": [
+      {
+        "name": "Salsiccia",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509e7"
+      },
+      {
+        "name": "Patate",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509e8"
+      },
+      {
+        "name": "Carciofi",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509e9"
+      },
+      {
+        "name": "Cipolla",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509ea"
+      },
+      {
+        "name": "Pomodoro",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509eb"
+      },
+      {
+        "name": "Funghi",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509ec"
+      },
+      {
+        "name": "Olive",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509ed"
+      },
+      {
+        "name": "Rucola",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509ee"
+      },
+      {
+        "name": "Friarelli",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509ef"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "6800e3da219a9fa5165509f0"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "6800e3da219a9fa5165509f1"
+      },
+      {
+        "name": "Salame",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509f2"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509f3"
+      },
+      {
+        "name": "Grana padano",
+        "price": 1.5,
+        "_id": "6800e3da219a9fa5165509f4"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-17T11:19:54.258Z",
+    "updatedAt": "2026-11-07T16:11:44.480Z",
+    "__v": 0,
+    "discount": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": true,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "68026994219a9fa516553858",
+    "name": "parmigiana",
+    "description": "Pomodoro mozzarella fior di latte melanzane fritte grana basilico olio extravergine d’oliva",
+    "price": 10,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791071943/oo5wywefyn172k6fhova.jpg",
+    "ingredients": [
+      {
+        "name": "salame piccante",
+        "price": 1.5,
+        "_id": "6829ea08b55fd75a46d2d71e"
+      },
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6829ea08b55fd75a46d2d71f"
+      },
+      {
+        "name": "bufala",
+        "price": 2,
+        "_id": "6829ea08b55fd75a46d2d720"
+      },
+      {
+        "name": "olive",
+        "price": 1.5,
+        "_id": "6829ea08b55fd75a46d2d721"
+      },
+      {
+        "name": "cipolla",
+        "price": 1.5,
+        "_id": "6829ea08b55fd75a46d2d722"
+      },
+      {
+        "name": "tonno",
+        "price": 1.5,
+        "_id": "6829ea08b55fd75a46d2d723"
+      },
+      {
+        "name": "carciofi",
+        "price": 1.5,
+        "_id": "6829ea08b55fd75a46d2d724"
+      },
+      {
+        "name": "cotto",
+        "price": 1.5,
+        "_id": "6829ea08b55fd75a46d2d725"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "6829ea08b55fd75a46d2d726"
+      },
+      {
+        "name": "patatine fritte",
+        "price": 1.5,
+        "_id": "6829ea08b55fd75a46d2d727"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-04-18T15:02:44.273Z",
+    "updatedAt": "2026-11-07T16:11:36.357Z",
+    "__v": 0,
+    "discount": 15,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": true,
+    "showInSpecialOffers": true,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6805e73a219a9fa516554153",
+    "name": "coca cola originale taste",
+    "description": "Coca cola 1L",
+    "price": 3.5,
+    "category": "bibite",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1745217338/xtorqqf4tbs4t6p5xjyt.jpg",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-04-21T06:35:38.809Z",
+    "updatedAt": "2025-04-21T06:35:38.809Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6805e7be219a9fa516554155",
+    "name": "coca-cola zero original taste",
+    "description": "Coca-Cola zero original taste 1L",
+    "price": 3.5,
+    "category": "bibite",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1745217470/wv0n0zj4r5m87rey55oy.png",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-04-21T06:37:50.626Z",
+    "updatedAt": "2025-04-21T06:37:50.626Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6805e816219a9fa516554157",
+    "name": "coca-cola originale taste",
+    "description": "Coca-Cola originale taste 33cl",
+    "price": 2.5,
+    "category": "bibite",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1745217557/okgfc6tz5jed7ssnzzu3.png",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-04-21T06:39:18.351Z",
+    "updatedAt": "2025-04-21T06:39:18.351Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6805e8b8219a9fa516554159",
+    "name": "coca-cola  zero originale taste",
+    "description": "Coca-Cola zero originale taste 33cl",
+    "price": 2.5,
+    "category": "bibite",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1745217720/bs7kuqp8amfb3cjsgyql.jpg",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-04-21T06:42:00.920Z",
+    "updatedAt": "2025-04-21T06:42:00.920Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6805e93f219a9fa51655415b",
+    "name": "fanta original",
+    "description": "Fanta original 33cl",
+    "price": 2.5,
+    "category": "bibite",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1745217855/n2d483fpwvkibhosoqpb.png",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-04-21T06:44:15.900Z",
+    "updatedAt": "2025-04-21T06:44:15.900Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6814f7bd219a9fa516554f27",
+    "name": "acqua minerale san benedetto",
+    "description": "Acqua minerale 500 ml San Benedetto",
+    "price": 1,
+    "category": "bibite",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1746204604/yu51r8pntjao4hlxujjk.png",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-05-02T16:50:05.358Z",
+    "updatedAt": "2025-05-02T16:50:05.358Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6814f8c4219a9fa516554f29",
+    "name": "acqua frizzante sanbenedetto",
+    "description": "Acqua minerale sanbenedetto 500 ml",
+    "price": 1,
+    "category": "bibite",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1746204867/hhpkllrtlsvbswz7toyg.png",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-05-02T16:54:28.228Z",
+    "updatedAt": "2025-05-02T16:54:28.228Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6815efc0219a9fa516555339",
+    "name": "azzipizza",
+    "description": "Pomodoro,bufala campana dop,prosciutto crudo,basilico,olio extravergine d’oliva",
+    "price": 10,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1746268096/mc47keaqigds0ba8t7h1.jpg",
+    "ingredients": [
+      {
+        "name": "Mozzarella  fior di latte",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa51655533a"
+      },
+      {
+        "name": "Gorgonzola",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa51655533b"
+      },
+      {
+        "name": "Bri",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa51655533c"
+      },
+      {
+        "name": "Provola affumicata",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa51655533d"
+      },
+      {
+        "name": "Grana grattugiato",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa51655533e"
+      },
+      {
+        "name": "Salsiccia",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa51655533f"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa516555340"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "6815efc0219a9fa516555341"
+      },
+      {
+        "name": "Salame piccante",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa516555342"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "6815efc0219a9fa516555343"
+      },
+      {
+        "name": "Patate al forno",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa516555344"
+      },
+      {
+        "name": "Melanzane fritte",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa516555345"
+      },
+      {
+        "name": "Bufala",
+        "price": 2,
+        "_id": "6815efc0219a9fa516555346"
+      },
+      {
+        "name": "Pomodorini",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa516555347"
+      },
+      {
+        "name": "Funghi freschi",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa516555348"
+      },
+      {
+        "name": "Funghi porcini",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa516555349"
+      },
+      {
+        "name": "Zucchine",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa51655534a"
+      },
+      {
+        "name": "Friarielli",
+        "price": 1.5,
+        "_id": "6815efc0219a9fa51655534b"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-05-03T10:28:16.695Z",
+    "updatedAt": "2026-11-07T16:11:21.385Z",
+    "__v": 0,
+    "discount": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": true,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6815f197219a9fa51655534d",
+    "name": "saracena",
+    "description": "Mozzarella di latte,pomodorini mix rossi e gialli, grana grattugiato,bufala dop,basilico olio evo",
+    "price": 10.5,
+    "category": "pizze bianche",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1794067583/pjlk9vzw42jnavnlbzrq.png",
+    "ingredients": [
+      {
+        "name": "Pomodoro",
+        "price": 1.5,
+        "_id": "6815f197219a9fa51655534e"
+      },
+      {
+        "name": "Mozzarella fiordi latte",
+        "price": 1.5,
+        "_id": "6815f197219a9fa51655534f"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "6815f197219a9fa516555350"
+      },
+      {
+        "name": "Cipolla",
+        "price": 1.5,
+        "_id": "6815f197219a9fa516555351"
+      },
+      {
+        "name": "Patate al forno",
+        "price": 1.5,
+        "_id": "6815f197219a9fa516555352"
+      },
+      {
+        "name": "Salame piccante",
+        "price": 1.5,
+        "_id": "6815f197219a9fa516555353"
+      },
+      {
+        "name": "Salsiccia",
+        "price": 1.5,
+        "_id": "6815f197219a9fa516555354"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "6815f197219a9fa516555355"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "6815f197219a9fa516555356"
+      },
+      {
+        "name": "Bufala",
+        "price": 2,
+        "_id": "6815f197219a9fa516555357"
+      },
+      {
+        "name": "Friarelli",
+        "price": 1.5,
+        "_id": "6815f197219a9fa516555358"
+      },
+      {
+        "name": "Gorgonzola",
+        "price": 1.5,
+        "_id": "6815f197219a9fa516555359"
+      },
+      {
+        "name": "Provola affumicata",
+        "price": 1.5,
+        "_id": "6815f197219a9fa51655535b"
+      },
+      {
+        "name": "Grana grattugiato",
+        "price": 1.5,
+        "_id": "6815f197219a9fa51655535c"
+      },
+      {
+        "name": "Würstel",
+        "price": 1.5,
+        "_id": "6815f197219a9fa51655535d"
+      },
+      {
+        "name": "Caperri",
+        "price": 1.5,
+        "_id": "6815f197219a9fa51655535e"
+      },
+      {
+        "name": "Funghi freschi",
+        "price": 1.5,
+        "_id": "6815f197219a9fa51655535f"
+      },
+      {
+        "name": "Funghi porcini",
+        "price": 1.5,
+        "_id": "6815f197219a9fa516555360"
+      },
+      {
+        "name": "Olive",
+        "price": 1.5,
+        "_id": "6815f197219a9fa516555361"
+      },
+      {
+        "name": "rucola",
+        "price": 1.5,
+        "_id": "6929e025942ef61bd3397b45"
+      },
+      {
+        "name": "granello di pistacchio",
+        "price": 2,
+        "_id": "6929e025942ef61bd3397b46"
+      },
+      {
+        "name": "melanzane fritte",
+        "price": 2,
+        "_id": "6929e025942ef61bd3397b47"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-05-03T10:36:07.489Z",
+    "updatedAt": "2026-11-07T16:11:15.582Z",
+    "__v": 0,
+    "discount": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6815f32c219a9fa516555363",
+    "name": "4 formaggi",
+    "description": "Mozzarella fior di latte, gorgonzola,Bri, grana grattugiato,olio extravergine d’oliva",
+    "price": 9.5,
+    "category": "pizze bianche",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1794067645/zmthtbxgf8ifluvjzehv.png",
+    "ingredients": [
+      {
+        "name": "Salsiccia",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa516555364"
+      },
+      {
+        "name": "Salame",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa516555365"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa516555366"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "6815f32c219a9fa516555367"
+      },
+      {
+        "name": "Würstel",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa516555368"
+      },
+      {
+        "name": "Patate al forno",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa516555369"
+      },
+      {
+        "name": "Cipolla",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa51655536a"
+      },
+      {
+        "name": "Pomodorini",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa51655536b"
+      },
+      {
+        "name": "Friarelli",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa51655536c"
+      },
+      {
+        "name": "Funghi porcini",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa51655536d"
+      },
+      {
+        "name": "Funghi freschi",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa51655536e"
+      },
+      {
+        "name": "Zucchine",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa51655536f"
+      },
+      {
+        "name": "Olive",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa516555370"
+      },
+      {
+        "name": "Acciughe",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa516555371"
+      },
+      {
+        "name": "Carciofi",
+        "price": 1.5,
+        "_id": "6815f32c219a9fa516555372"
+      },
+      {
+        "name": "Patate fritte",
+        "price": 2,
+        "_id": "6815f32c219a9fa516555373"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-05-03T10:42:52.617Z",
+    "updatedAt": "2026-11-07T16:11:03.980Z",
+    "__v": 0,
+    "discount": 9.9,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": true,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6815f469219a9fa516555375",
+    "name": "jammo a funghi",
+    "description": "Mozzarella fior di latte, funghi freschi, funghi porcini, origano ,olio evo",
+    "price": 9.5,
+    "category": "pizze bianche",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1794067849/uxcibki4h4stviaeke79.png",
+    "ingredients": [
+      {
+        "name": "Pomodoro",
+        "price": 1.5,
+        "_id": "6815f469219a9fa516555376"
+      },
+      {
+        "name": "Salsiccia",
+        "price": 1.5,
+        "_id": "6815f469219a9fa516555377"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "6815f469219a9fa516555378"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "6815f469219a9fa516555379"
+      },
+      {
+        "name": "Salame piccante",
+        "price": 1.5,
+        "_id": "6815f469219a9fa51655537a"
+      },
+      {
+        "name": "Cipolla",
+        "price": 1.5,
+        "_id": "6815f469219a9fa51655537b"
+      },
+      {
+        "name": "Patate",
+        "price": 1.5,
+        "_id": "6815f469219a9fa51655537c"
+      },
+      {
+        "name": "Friarelli",
+        "price": 1.5,
+        "_id": "6815f469219a9fa51655537d"
+      },
+      {
+        "name": "Würstel",
+        "price": 1.5,
+        "_id": "6815f469219a9fa51655537e"
+      },
+      {
+        "name": "Zucchine",
+        "price": 1.5,
+        "_id": "6815f469219a9fa51655537f"
+      },
+      {
+        "name": "Caperri",
+        "price": 1.5,
+        "_id": "6815f469219a9fa516555380"
+      },
+      {
+        "name": "Grana grattugiato",
+        "price": 1.5,
+        "_id": "6815f469219a9fa516555381"
+      },
+      {
+        "name": "Pomodorini",
+        "price": 1.5,
+        "_id": "6815f469219a9fa516555382"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "6815f469219a9fa516555383"
+      },
+      {
+        "name": "Carciofi",
+        "price": 1.5,
+        "_id": "6815f469219a9fa516555384"
+      },
+      {
+        "name": "Gorgonzola",
+        "price": 1.5,
+        "_id": "6815f469219a9fa516555385"
+      },
+      {
+        "name": "Bri",
+        "price": 1.5,
+        "_id": "6815f469219a9fa516555386"
+      },
+      {
+        "name": "Bufala",
+        "price": 2,
+        "_id": "6815f469219a9fa516555387"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-05-03T10:48:09.424Z",
+    "updatedAt": "2026-11-07T16:10:50.623Z",
+    "__v": 0,
+    "discount": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": true,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6815f57f219a9fa516555389",
+    "name": "la scugnizza",
+    "description": "Crema di peperoni, salame piccante, scamorza affumicata, basilico, olio evo",
+    "price": 10.5,
+    "category": "pizze bianche",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1794067424/t06xa7aqttjd1q7wrz0l.png",
+    "ingredients": [
+      {
+        "name": "Gorgonzola",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa51655538a"
+      },
+      {
+        "name": "Grana grattugiato",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa51655538b"
+      },
+      {
+        "name": "Bri",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa51655538c"
+      },
+      {
+        "name": "Bufala",
+        "price": 2,
+        "_id": "6815f57f219a9fa51655538d"
+      },
+      {
+        "name": "Mozzarella fior di latte",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa51655538e"
+      },
+      {
+        "name": "Pomodoro",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa51655538f"
+      },
+      {
+        "name": "Salsiccia",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa516555390"
+      },
+      {
+        "name": "Cotto",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa516555391"
+      },
+      {
+        "name": "Crudo",
+        "price": 2,
+        "_id": "6815f57f219a9fa516555392"
+      },
+      {
+        "name": "Würstel",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa516555393"
+      },
+      {
+        "name": "Cipolla",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa516555394"
+      },
+      {
+        "name": "Carciofi",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa516555395"
+      },
+      {
+        "name": "Funghi",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa516555396"
+      },
+      {
+        "name": "Funghi porcini",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa516555397"
+      },
+      {
+        "name": "Zucchine",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa516555398"
+      },
+      {
+        "name": "Friarelli",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa516555399"
+      },
+      {
+        "name": "Pomodorini",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa51655539a"
+      },
+      {
+        "name": "Acciughe",
+        "price": 2,
+        "_id": "6815f57f219a9fa51655539b"
+      },
+      {
+        "name": "Patate al forno",
+        "price": 1.5,
+        "_id": "6815f57f219a9fa51655539c"
+      },
+      {
+        "name": "Patate fritte",
+        "price": 2,
+        "_id": "6815f57f219a9fa51655539d"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-05-03T10:52:47.844Z",
+    "updatedAt": "2026-11-07T16:09:30.053Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": true,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "discount": 0
+  },
+  {
+    "_id": "691776cb92f3a2f99173c33b",
+    "name": "il nostro chinotto",
+    "description": "33 cl \r\nbevanda analcolica",
+    "price": 2.5,
+    "category": "bibite",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1763145419/waiyb6uk0acezvctdkas.jpg",
+    "ingredients": [],
+    "available": true,
+    "createdAt": "2025-11-14T18:36:59.957Z",
+    "updatedAt": "2025-11-14T18:38:09.066Z",
+    "__v": 0,
+    "discount": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0
+  },
+  {
+    "_id": "6929db4f942ef61bd3396fa9",
+    "name": "ortolana",
+    "description": "pomodoro, mozzarella fiordilatte e verdure al forno, basilico, olio evo",
+    "price": 9.5,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1791111262/cyowsttlyuqwsrct16ky.jpg",
+    "ingredients": [
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396faa"
+      },
+      {
+        "name": "salame piccante",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fab"
+      },
+      {
+        "name": "cotto",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fac"
+      },
+      {
+        "name": "crudo",
+        "price": 2,
+        "_id": "6929db4f942ef61bd3396fad"
+      },
+      {
+        "name": "patate al forno",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fae"
+      },
+      {
+        "name": "patatine fritte",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396faf"
+      },
+      {
+        "name": "Olive",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fb0"
+      },
+      {
+        "name": "cime di rapa",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fb1"
+      },
+      {
+        "name": "acciughe",
+        "price": 2,
+        "_id": "6929db4f942ef61bd3396fb2"
+      },
+      {
+        "name": "bufala",
+        "price": 2,
+        "_id": "6929db4f942ef61bd3396fb3"
+      },
+      {
+        "name": "mozzarella fiordilatte",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fb4"
+      },
+      {
+        "name": "gorgonzola",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fb5"
+      },
+      {
+        "name": "scamorza affumicata",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fb6"
+      },
+      {
+        "name": "grana grattugiato",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fb7"
+      },
+      {
+        "name": "ricotta salata",
+        "price": 1.5,
+        "_id": "6929db4f942ef61bd3396fb8"
+      },
+      {
+        "name": "tonno",
+        "price": 2,
+        "_id": "6929db4f942ef61bd3396fb9"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-11-28T17:26:39.071Z",
+    "updatedAt": "2026-11-07T16:09:23.180Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": false,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "discount": 0
+  },
+  {
+    "_id": "6929dcf7942ef61bd3397406",
+    "name": "tris",
+    "description": "pomodoro ,pesto di pomodori secchi, pomodori freschi mix ,basilico",
+    "price": 9.5,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1764351223/oi1pnbiqxmpn3mbitykr.jpg",
+    "ingredients": [
+      {
+        "name": "salame piccante",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd3397407"
+      },
+      {
+        "name": "cotto",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd3397408"
+      },
+      {
+        "name": "crudo",
+        "price": 2,
+        "_id": "6929dcf7942ef61bd3397409"
+      },
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd339740a"
+      },
+      {
+        "name": "mozzarella fiordilatte",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd339740b"
+      },
+      {
+        "name": "granata grattugia",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd339740c"
+      },
+      {
+        "name": "olive",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd339740d"
+      },
+      {
+        "name": "patate",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd339740e"
+      },
+      {
+        "name": "zucchine",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd339740f"
+      },
+      {
+        "name": "friarielli",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd3397410"
+      },
+      {
+        "name": "capperi",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd3397411"
+      },
+      {
+        "name": "acciughe",
+        "price": 2,
+        "_id": "6929dcf7942ef61bd3397412"
+      },
+      {
+        "name": "tonno",
+        "price": 2,
+        "_id": "6929dcf7942ef61bd3397413"
+      },
+      {
+        "name": "bufala",
+        "price": 2,
+        "_id": "6929dcf7942ef61bd3397414"
+      },
+      {
+        "name": "ricotta salata",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd3397415"
+      },
+      {
+        "name": "scamorza affumicata",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd3397416"
+      },
+      {
+        "name": "gorgonzola",
+        "price": 1.5,
+        "_id": "6929dcf7942ef61bd3397417"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-11-28T17:33:43.856Z",
+    "updatedAt": "2026-11-07T16:09:07.740Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": true,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "discount": 0
+  },
+  {
+    "_id": "6929dfb7942ef61bd33979cb",
+    "name": "colli bolognesi",
+    "description": "pomodoro porcini, salsiccia grana grattugiato, basilico",
+    "price": 9.5,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1794067727/ritzgegkeeffw5j2tgtj.png",
+    "ingredients": [
+      {
+        "name": "salame piccante",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979cc"
+      },
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979cd"
+      },
+      {
+        "name": "cotto",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979ce"
+      },
+      {
+        "name": "crudo",
+        "price": 2,
+        "_id": "6929dfb7942ef61bd33979cf"
+      },
+      {
+        "name": "melanzane fritte",
+        "price": 2,
+        "_id": "6929dfb7942ef61bd33979d0"
+      },
+      {
+        "name": "tonno",
+        "price": 2,
+        "_id": "6929dfb7942ef61bd33979d1"
+      },
+      {
+        "name": "crema di peperoni",
+        "price": 2,
+        "_id": "6929dfb7942ef61bd33979d2"
+      },
+      {
+        "name": "ricotta",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979d3"
+      },
+      {
+        "name": "granello di pistacchio",
+        "price": 2,
+        "_id": "6929dfb7942ef61bd33979d4"
+      },
+      {
+        "name": "patate al forno",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979d5"
+      },
+      {
+        "name": "zucchine",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979d6"
+      },
+      {
+        "name": "cipolla",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979d7"
+      },
+      {
+        "name": "funghi freschi",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979d8"
+      },
+      {
+        "name": "carciofi",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979d9"
+      },
+      {
+        "name": "Olive",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979da"
+      },
+      {
+        "name": "capperi",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979db"
+      },
+      {
+        "name": "acciughe",
+        "price": 2,
+        "_id": "6929dfb7942ef61bd33979dc"
+      },
+      {
+        "name": "rucola",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979dd"
+      },
+      {
+        "name": "friarielli",
+        "price": 1.5,
+        "_id": "6929dfb7942ef61bd33979de"
+      }
+    ],
+    "available": true,
+    "createdAt": "2025-11-28T17:45:27.149Z",
+    "updatedAt": "2026-11-07T16:09:01.089Z",
+    "__v": 0,
+    "chefsSpecialsOrder": 0,
+    "showInChefsSpecials": true,
+    "showInSpecialOffers": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "discount": 0
+  },
+  {
+    "_id": "6aef4af3de40fe19d7f9671a",
+    "name": "tonno e cipolla",
+    "description": "pomodoro, mozzarella fior di latte, tonno , cipolla",
+    "price": 9,
+    "discount": 0,
+    "category": "pizze rosse",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1794067187/dqrrfdnazb7yjej67vjg.png",
+    "ingredients": [
+      {
+        "name": "salsiccia",
+        "price": 1.5,
+        "_id": "6aef4af3de40fe19d7f9671b"
+      },
+      {
+        "name": "salme",
+        "price": 1.5,
+        "_id": "6aef4af3de40fe19d7f9671c"
+      },
+      {
+        "name": "Acciughe",
+        "price": 1.5,
+        "_id": "6aef4af3de40fe19d7f9671d"
+      },
+      {
+        "name": "olive",
+        "price": 1.5,
+        "_id": "6aef4af3de40fe19d7f9671e"
+      },
+      {
+        "name": "patate al forno",
+        "price": 1.5,
+        "_id": "6aef4af3de40fe19d7f9671f"
+      }
+    ],
+    "available": true,
+    "showInSpecialOffers": false,
+    "showInChefsSpecials": false,
+    "showInWeeklySpecials": true,
+    "specialOffersOrder": 0,
+    "chefsSpecialsOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "createdAt": "2026-11-07T15:59:47.560Z",
+    "updatedAt": "2026-11-07T15:59:47.560Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af48c8f7fa56a933978b45b",
+    "name": "pizza dolcino",
+    "description": "crema alla nocciola, granella di pistacchio, cocco",
+    "price": 8.5,
+    "discount": 0,
+    "category": "dolci",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1794411662/xgu6ls9zqhfyazhgokzf.png",
+    "ingredients": [],
+    "available": true,
+    "showInSpecialOffers": false,
+    "showInChefsSpecials": true,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "chefsSpecialsOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "createdAt": "2026-11-11T15:41:03.254Z",
+    "updatedAt": "2026-11-11T15:41:03.254Z",
+    "__v": 0
+  },
+  {
+    "_id": "6af48d437fa56a933978b45d",
+    "name": "angioletti fritti",
+    "description": "la pasta fritta tagliata a pezzi condita con crema alla nocciola ,granelli di pistacchio , cacao",
+    "price": 6.5,
+    "discount": 0,
+    "category": "dolci",
+    "image": "https://res.cloudinary.com/dvyhnxnpq/image/upload/v1794411842/mf7tvxmsfqa1vxyf0eed.png",
+    "ingredients": [],
+    "available": true,
+    "showInSpecialOffers": false,
+    "showInChefsSpecials": false,
+    "showInWeeklySpecials": false,
+    "specialOffersOrder": 0,
+    "chefsSpecialsOrder": 0,
+    "weeklySpecialsOrder": 0,
+    "createdAt": "2026-11-11T15:44:03.484Z",
+    "updatedAt": "2026-11-11T15:44:03.484Z",
+    "__v": 0
+  }
+]

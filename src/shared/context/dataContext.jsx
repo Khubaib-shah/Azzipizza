@@ -1,5 +1,6 @@
 import { createContext, useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { baseUri } from "@shared/config/api";
+import menuSnapshot from "@shared/data/menuSnapshot.json";
 import {
   calculateCartPricing,
   calculateDiscountedPrice,
@@ -9,12 +10,27 @@ import {
 
 const Context = createContext();
 
+const MENU_CACHE_KEY = "cachedMenuItems";
+
+const getInitialMenuItems = () => {
+  try {
+    const cached = JSON.parse(localStorage.getItem(MENU_CACHE_KEY));
+    if (Array.isArray(cached) && cached.length > 0) {
+      return cached;
+    }
+  } catch {
+    // Ignore invalid localStorage payload and fall back to bundled snapshot
+  }
+  return Array.isArray(menuSnapshot) ? menuSnapshot : [];
+};
+
 const getIngredientsKey = (ingredients = []) =>
   JSON.stringify([...ingredients].sort((a, b) => a.name.localeCompare(b.name)));
 
 export const ContextProvider = ({ children }) => {
-  const [items, setItems] = useState([]);
-  const itemsRef = useRef([]);
+  const initialItems = useMemo(() => getInitialMenuItems(), []);
+  const [items, setItems] = useState(initialItems);
+  const itemsRef = useRef(initialItems);
 
   // Sync ref to avoid stale closures in stable callbacks
   useEffect(() => {
@@ -24,7 +40,7 @@ export const ContextProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(
     JSON.parse(localStorage.getItem("cartItems")) || []
   );
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(initialItems.length === 0);
   const [error, setError] = useState(null);
 
   const fetchMenu = useCallback(async () => {
@@ -35,7 +51,14 @@ export const ContextProvider = ({ children }) => {
     setError(null);
     try {
       const { data } = await baseUri.get("/api/menu");
-      setItems(data);
+      if (Array.isArray(data)) {
+        setItems(data);
+        try {
+          localStorage.setItem(MENU_CACHE_KEY, JSON.stringify(data));
+        } catch {
+          // Ignore storage quota errors
+        }
+      }
       setCartItems((prevCart) =>
         prevCart.map((cartItem) => {
           const product = data.find(
@@ -74,7 +97,9 @@ export const ContextProvider = ({ children }) => {
       );
     } catch (error) {
       console.error("Error fetching menu:", error);
-      setError(error.message || "Failed to load menu");
+      if (itemsRef.current.length === 0) {
+        setError(error.message || "Failed to load menu");
+      }
     } finally {
       setIsLoading(false);
     }

@@ -8,7 +8,6 @@ import {
 } from "react-icons/ai";
 import { MdOutlineMenu } from "react-icons/md";
 import { PiListBulletsBold } from "react-icons/pi";
-import { Button } from "@mui/material";
 import Context from "@shared/context/dataContext";
 import HeaderModal from "../Modal/headerModal";
 import logo from "../../assets/logo-pizza.png";
@@ -218,20 +217,17 @@ function Header() {
 
             {/* Mobile Menu Button */}
             <div className="lg:hidden">
-              <Button
+              <button
+                type="button"
+                aria-label="Open menu"
                 onClick={() => setOpen(!open)}
-                variant="text"
-                className="min-w-[40px]! h-[40px]! p-0! rounded-full!"
+                className={`w-[40px] h-[40px] rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer ${scrolled
+                  ? "text-red-600 hover:bg-red-50"
+                  : "text-white hover:bg-white/10"
+                  }`}
               >
-                <div
-                  className={`w-[40px] h-[40px] rounded-full flex items-center justify-center transition-all duration-300 ${scrolled
-                    ? "text-red-600 hover:bg-red-50"
-                    : "text-white hover:bg-white/10"
-                    }`}
-                >
-                  <MdOutlineMenu className="text-[22px] md:text-[28px]" />
-                </div>
-              </Button>
+                <MdOutlineMenu className="text-[22px] md:text-[28px]" />
+              </button>
             </div>
           </div>
         </div>
