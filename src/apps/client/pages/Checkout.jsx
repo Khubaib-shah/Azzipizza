@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useContext } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+import { requestCustomerNotificationPermission } from "../utils/customerNotifications";
 import {
   User,
   Phone,
@@ -196,6 +197,9 @@ export default function Checkout() {
       navigate("/cart");
       return;
     }
+
+    // Ask customer for notification permission on order placement
+    requestCustomerNotificationPermission().catch(() => {});
 
     setIsSubmitting(true);
 
