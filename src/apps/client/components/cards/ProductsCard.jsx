@@ -1,6 +1,6 @@
 import { FaPlus, FaStar } from "react-icons/fa";
 import { Minus, Plus } from "lucide-react";
-import { lazy, Suspense, useContext, useMemo, useState, memo } from "react";
+import { useContext, useMemo, useState, memo } from "react";
 import Context from "@shared/context/dataContext";
 import { toast } from "react-toastify";
 import { getOptimizedImageUrl } from "@shared/utils/cloudinary";
@@ -10,7 +10,7 @@ import {
   calculateUnitPrice,
   normalizeDiscountPercent,
 } from "@shared/utils/pricing";
-const Modal = lazy(() => import("@shared/components/ui/Modal"));
+import Modal from "@shared/components/ui/Modal";
 
 const ProductCard = memo(({ product }) => {
   const { addToCart } = useContext(Context);
@@ -172,14 +172,12 @@ const ProductCard = memo(({ product }) => {
         </div>
       </article>
 
-      {/* Detail Modal (Lazy Loaded) */}
-      {isModalOpen && (
-        <Suspense fallback={null}>
-          <Modal
-            isOpen={isModalOpen}
-            onClose={closeProductModal}
-            className="!max-w-4xl !overflow-hidden"
-          >
+      {/* Detail Modal */}
+      <Modal
+        isOpen={isModalOpen}
+        onClose={closeProductModal}
+        className="!max-w-4xl !overflow-hidden"
+      >
             <div className="max-w-4xl w-full bg-white rounded-t-3xl sm:rounded-3xl overflow-hidden flex flex-col md:flex-row max-h-[92vh] shadow-2xl">
               {/* Image Side */}
               <div className="w-full md:w-1/2 h-56 sm:h-64 md:h-auto md:min-h-[540px] relative bg-amber-950/20 shrink-0 overflow-hidden">
@@ -350,8 +348,6 @@ const ProductCard = memo(({ product }) => {
               </div>
             </div>
           </Modal>
-        </Suspense>
-      )}
     </>
   );
 });

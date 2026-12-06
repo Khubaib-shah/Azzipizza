@@ -3,6 +3,7 @@ import { io } from "socket.io-client";
 import { URL } from "@shared/config/api";
 import { getStatusColor } from "@shared/utils/getStatusColor";
 import getTimeLeft from "@shared/utils/getTimeLeft";
+import { showCustomerOrderNotification } from "../utils/customerNotifications";
 import {
   ChevronUp,
   ChevronDown,
@@ -75,7 +76,12 @@ const TrackOrder = () => {
       const parsed = JSON.parse(stored);
 
       // Only process if this order belongs to the current user
-      if (!parsed.some((o) => o._id === updatedOrder._id)) return;
+      const prevOrder = parsed.find((o) => o._id === updatedOrder._id);
+      if (!prevOrder) return;
+
+      if (prevOrder.orderStatus !== updatedOrder.orderStatus) {
+        showCustomerOrderNotification(updatedOrder);
+      }
 
       setOrders((prev) => {
         if (!isOrderActive(updatedOrder)) {
