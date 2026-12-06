@@ -5,23 +5,37 @@ import NotificationSound from "/notification-sound.wav";
 const AudioManager = () => {
   useEffect(() => {
     const audio = initNotificationAudio(NotificationSound);
+    let primed = false;
+
+    const cleanup = () => {
+      window.removeEventListener("click", primeAudio);
+      window.removeEventListener("touchstart", primeAudio);
+      window.removeEventListener("keydown", primeAudio);
+    };
 
     const primeAudio = () => {
-      audio.play().then(() => {
-        audio.pause();
-        audio.currentTime = 0;
-        console.log("[Audio]: Primed successfully");
-      }).catch(() => {
-        console.log("[Audio]: Waiting for interaction to prime");
-      });
-      window.removeEventListener("click", primeAudio);
+      if (primed) return;
+      audio
+        .play()
+        .then(() => {
+          primed = true;
+          audio.pause();
+          audio.currentTime = 0;
+          cleanup();
+        })
+        .catch(() => {
+          // Keep listeners active until a valid user gesture unlocks audio
+        });
     };
-    window.addEventListener("click", primeAudio);
 
-    return () => window.removeEventListener("click", primeAudio);
+    window.addEventListener("click", primeAudio);
+    window.addEventListener("touchstart", primeAudio, { passive: true });
+    window.addEventListener("keydown", primeAudio);
+
+    return cleanup;
   }, []);
 
-  return null; // This component doesn't render anything
+  return null;
 };
 
 export default AudioManager;
