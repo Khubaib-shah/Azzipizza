@@ -31,13 +31,13 @@ function App() {
         <div className="min-h-screen flex flex-col">
           {!shouldHideHeaderFooter && <Header />}
           <main className="bg-gray-100 flex-grow relative">
-            <AnimatePresence mode="wait">
-              <Suspense fallback={<LoadingSpinner fullScreen />}>
+            <Suspense fallback={<LoadingSpinner fullScreen />}>
+              <AnimatePresence mode="wait">
                 <PageTransition key={location.pathname}>
                   <Outlet />
                 </PageTransition>
-              </Suspense>
-            </AnimatePresence>
+              </AnimatePresence>
+            </Suspense>
           </main>
           <ToastContainer
             position="top-right"
