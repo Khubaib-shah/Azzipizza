@@ -10,7 +10,7 @@ const OrderSummaryCard = ({ cartItems, onCheckout }) => {
     <aside className="rounded-2xl border border-amber-100 bg-white p-5 shadow-md sm:p-7 xl:sticky xl:top-24">
       <div className="mb-6 flex items-center justify-between gap-3">
         <div>
-          <h2 className="font-['Playfair_Display'] text-xl font-bold text-[var(--color-text)] sm:text-2xl">
+          <h2 className="text-xl font-bold text-[var(--color-text)] sm:text-2xl">
             Order summary
           </h2>
           <p className="mt-1 text-sm text-[var(--color-text-light)]">
@@ -22,7 +22,7 @@ const OrderSummaryCard = ({ cartItems, onCheckout }) => {
         </div>
       </div>
 
-      <div className="space-y-4 border-t border-dashed border-amber-200 py-5 font-['Poppins']">
+      <div className="space-y-4 border-t border-dashed border-amber-200 py-5">
         <div className="flex justify-between gap-4 text-sm text-[var(--color-text-light)]">
           <span>Products</span>
           <span className="font-medium text-[var(--color-text)]">€{pricing.productSubtotal.toFixed(2)}</span>
@@ -45,7 +45,7 @@ const OrderSummaryCard = ({ cartItems, onCheckout }) => {
         </div>
         <div className="flex items-end justify-between gap-4 border-t border-gray-100 pt-4">
           <span className="font-semibold text-[var(--color-text)]">Total</span>
-          <span className="font-['Playfair_Display'] text-3xl font-bold text-[var(--color-primary)]">
+          <span className="text-2xl sm:text-3xl font-bold tabular-nums text-[var(--color-primary)]">
             €{pricing.total.toFixed(2)}
           </span>
         </div>

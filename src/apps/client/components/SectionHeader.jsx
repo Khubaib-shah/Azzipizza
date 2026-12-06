@@ -10,19 +10,15 @@ import { FaStar } from "react-icons/fa";
  */
 function SectionHeader({ title, subtitle }) {
   return (
-    <div className="flex items-center justify-center gap-2 md:gap-4 mb-4 md:mb-12">
-      <div className="decorative-line flex-grow max-w-[100px]"></div>
-      <div className="text-center">
-        <div className="flex items-center justify-center gap-3 mb-2">
-          <FaStar className="text-amber-500 text-3xl" />
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 capitalize">
-            {title}
-          </h2>
-          <FaStar className="text-amber-500 text-3xl" />
-        </div>
-        <p className="text-sm md:text-xl text-gray-600">{subtitle}</p>
-      </div>
-      <div className="decorative-line flex-grow max-w-[100px]"></div>
+    <div className="text-center mb-6 md:mb-10">
+      <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 capitalize tracking-tight">
+        {title}
+      </h2>
+      {subtitle && (
+        <p className="mt-1.5 text-sm md:text-base text-slate-600 max-w-2xl mx-auto">
+          {subtitle}
+        </p>
+      )}
     </div>
   );
 }

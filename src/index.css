@@ -1,13 +1,15 @@
-@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 @plugin "tailwindcss-animate";
 
 /* -------------------------------------------------------------------------- */
-/* CLIENT THEME SCOPE                                                       */
+/* UNIFIED DESIGN SYSTEM TOKENS (CLIENT + ADMIN)                              */
 /* -------------------------------------------------------------------------- */
 :root {
-  /* Global Client CSS Variables */
-  --toastify-font-family: "Poppins", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --ease-out-quart: cubic-bezier(0.23, 1, 0.32, 1);
+  --toastify-font-family: var(--font-sans);
   --color-primary: #dc2626;
   --color-primary-light: #ef4444;
   --color-primary-dark: #991b1b;
@@ -25,7 +27,7 @@
 }
 
 .client-theme {
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   background: var(--color-background);
   color: var(--color-text);
   min-height: 100vh;
@@ -37,7 +39,8 @@
 .client-theme h4,
 .client-theme h5,
 .client-theme h6 {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -45,29 +48,29 @@
 /* -------------------------------------------------------------------------- */
 .admin-theme {
 
-  /* Premium Admin Design Tokens */
-  --background: #fffbeb;
-  --foreground: #1f2937;
+  /* Unified Admin Design Tokens */
+  --background: #f8fafc;
+  --foreground: #0f172a;
   --card: #ffffff;
-  --card-foreground: #111827;
+  --card-foreground: #0f172a;
   --popover: #ffffff;
-  --popover-foreground: #1f2937;
+  --popover-foreground: #0f172a;
   --primary: #dc2626;
   --primary-foreground: #ffffff;
   --secondary: #fef3c7;
   --secondary-foreground: #92400e;
-  --muted: #f3f4f6;
-  --muted-foreground: #6b7280;
+  --muted: #f1f5f9;
+  --muted-foreground: #64748b;
   --accent: #f59e0b;
   --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: #e5e7eb;
-  --input: #e5e7eb;
+  --border: #e2e8f0;
+  --input: #e2e8f0;
   --ring: #dc2626;
   --radius: 0.75rem;
 
-  font-family: "Poppins", sans-serif;
+  font-family: var(--font-sans);
   background: var(--background);
   color: var(--foreground);
   min-height: 100vh;
@@ -79,7 +82,16 @@
 .admin-theme h4,
 .admin-theme h5,
 .admin-theme h6 {
-  font-family: "Playfair Display", serif;
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Base resets that apply to both but are safe */

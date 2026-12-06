@@ -286,13 +286,14 @@ function Landing() {
       <HeroSection />
 
       {/* Search The Menu (non-sticky, scrolls normally) */}
-      <div className="md:container mx-auto px-2 pt-2 pb-1 sm:px-6 md:pt-3 md:pb-2">
+      <div id="menu-search-section" className="md:container mx-auto px-2 pt-2 pb-1 sm:px-6 md:pt-3 md:pb-2">
         <div className="relative group">
           <FaSearch
             size={18}
             className="absolute left-2 sm:left-4 top-1/2 transform -translate-y-1/2 text-red-500 group-focus-within:text-red-600 transition-colors z-10"
           />
           <input
+            id="menu-search-input"
             type="text"
             placeholder="Cerca pizze, fritti o categorie..."
             className="pl-8 sm:pl-12 sm:pr-4 py-1.5 sm:py-3.5 w-full border-2 border-gray-100 rounded-2xl focus:outline-none focus:border-red-500 focus:ring-4 focus:ring-red-500/10 transition-all bg-gray-50/50 hover:bg-white hover:border-red-200 text-gray-700 shadow-sm text-sm"
@@ -304,7 +305,7 @@ function Landing() {
 
       {/* Sticky Category Pills Bar */}
       <div ref={stickySentinelRef} className="h-0 w-full" />
-      <section className="sticky top-12 md:top-20 z-40 bg-transparent pointer-events-none">
+      <section className={`sticky top-0 z-40 transition-colors duration-200 ${isFilterSticky ? "bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs" : "bg-transparent"}`}>
         <div className="md:container mx-auto">
           <div>
             <div
@@ -534,7 +535,7 @@ function Landing() {
                     <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-300">
                       Mica Pizza e Fichi
                     </p>
-                    <h3 className="!text-2xl sm:!text-3xl font-['Playfair_Display'] font-bold !text-white leading-snug mt-1">
+                    <h3 className="!text-2xl sm:!text-3xl font-bold !text-white leading-snug mt-1">
                       Authentic dough, baked to order.
                     </h3>
                   </div>
@@ -586,7 +587,7 @@ function Landing() {
                     </div>
 
                     <div>
-                      <h3 className="!text-lg sm:!text-xl font-['Playfair_Display'] font-bold text-slate-900 mb-1.5">
+                      <h3 className="!text-lg sm:!text-xl font-bold text-slate-900 mb-1.5">
                         {pillar.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
@@ -675,19 +676,19 @@ function Landing() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-8 md:py-20 bg-gradient-to-br from-amber-50 to-orange-50">
-        <div className="sm:container mx-auto px-2 md:px-4 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold text-gray-800 mb-2 md:mb-6">
+      <section className="py-10 md:py-16 bg-gradient-to-br from-amber-50 to-orange-50">
+        <div className="sm:container mx-auto px-4 text-center">
+          <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 mb-2 md:mb-3">
             Ready to Order?
           </h2>
-          <p className="text-lg md:text-xl text-gray-600 mb-4 md:mb-8 max-w-2xl mx-auto">
+          <p className="text-sm md:text-base text-slate-600 mb-5 md:mb-7 max-w-xl mx-auto">
             Experience authentic Italian pizza delivered hot and fresh to your
             door
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
               to="/#full-menu"
-              className="btn-primary text-sm !font-medium md:text-lg !px-6 md:!px-10 !py-3 md:py-5"
+              className="btn-primary text-sm !font-semibold md:text-base !px-6 md:!px-8 !py-3 active:scale-[0.97]"
             >
               <span>Order Now</span>
             </Link>

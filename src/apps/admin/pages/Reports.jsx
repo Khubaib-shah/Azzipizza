@@ -290,7 +290,7 @@ const Reports = () => {
         <Card className="border border-slate-200/80 shadow-xs rounded-xl bg-white overflow-hidden">
           <CardHeader className="border-b border-slate-100 py-4 px-5 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="!font-sans text-sm font-semibold text-slate-900">
+              <CardTitle className="text-sm font-semibold text-slate-900">
                 Sales Trend
               </CardTitle>
               <p className="text-xs text-slate-500 mt-0.5">
@@ -314,7 +314,7 @@ const Reports = () => {
         <Card className="border border-slate-200/80 shadow-xs rounded-xl bg-white overflow-hidden">
           <CardHeader className="border-b border-slate-100 py-4 px-5 flex flex-row items-center justify-between">
             <div>
-              <CardTitle className="!font-sans text-sm font-semibold text-slate-900">
+              <CardTitle className="text-sm font-semibold text-slate-900">
                 Order History
               </CardTitle>
               <p className="text-xs text-slate-500 mt-0.5">

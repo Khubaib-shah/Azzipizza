@@ -11,7 +11,9 @@ export const initNotificationAudio = (soundUrl) => {
 };
 
 export const playNotificationSound = async () => {
-  if (!notificationAudio) return;
+  if (!notificationAudio) {
+    initNotificationAudio("/notification-sound.wav");
+  }
 
   // Coordination Logic: Use a simple lock mechanism with timestamps in localStorage
   // Or just use the BroadcastChannel to see if another tab is already handling it.
@@ -30,6 +32,7 @@ export const playNotificationSound = async () => {
     await notificationAudio.play();
   } catch (err) {
     console.error("[Notification]: Audio playback failed", err);
+    throw err;
   }
 };
 

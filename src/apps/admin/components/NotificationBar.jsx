@@ -36,26 +36,26 @@ const NotificationBar = () => {
               return (
                 <DropdownMenuItem
                   key={notify.id}
-                  className="text-sm p-2 hover:bg-gray-100 cursor-pointer"
-                  onClick={() => navigate(`/`)}
+                  className="text-sm p-2 hover:bg-gray-100 cursor-pointer flex-col items-start gap-1"
+                  onClick={() => navigate("/admin/orders")}
                 >
-                  <p className="font-semibold">{notify.message}</p>
+                  <p className="font-semibold text-slate-900">{notify.message}</p>
 
                   {Array.isArray(notify.items?.items) ? (
                     notify.items.items.map((item, index) =>
                       item.menuItem ? (
-                        <div key={index} className="text-xs text-gray-600 ml-2">
+                        <div key={index} className="text-xs text-slate-600 ml-1">
                           {item.menuItem.name} - {item.quantity}x
                         </div>
                       ) : (
-                        <div key={index} className="text-xs text-red-500 ml-2">
-                          ⚠️ Item data missing!
+                        <div key={index} className="text-xs text-red-500 ml-1">
+                          Item data missing
                         </div>
                       )
                     )
                   ) : (
-                    <p className="text-xs text-red-500 ml-2">
-                      ⚠️ No items found in this order.
+                    <p className="text-xs text-red-500 ml-1">
+                      No items found in this order.
                     </p>
                   )}
                 </DropdownMenuItem>
