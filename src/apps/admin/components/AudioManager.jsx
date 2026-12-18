@@ -15,15 +15,18 @@ const AudioManager = () => {
 
     const primeAudio = () => {
       if (primed) return;
+      audio.muted = true;
       audio
         .play()
         .then(() => {
           primed = true;
           audio.pause();
           audio.currentTime = 0;
+          audio.muted = false;
           cleanup();
         })
         .catch(() => {
+          audio.muted = false;
           // Keep listeners active until a valid user gesture unlocks audio
         });
     };
