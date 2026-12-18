@@ -40,68 +40,61 @@ const OrderSuccess = () => {
   }, [orderId, clearCart, cleared]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-12 font-['Poppins']">
-      <div className="bg-white rounded-[2rem] shadow-xl p-8 md:p-12 max-w-md w-full text-center relative overflow-hidden animate-scale-in">
-        {/* Background Decoration */}
-        <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[var(--color-primary)] to-amber-500"></div>
-        <div className="absolute -top-10 -right-10 w-32 h-32 bg-amber-100 rounded-full opacity-50 blur-2xl"></div>
-        <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-red-100 rounded-full opacity-50 blur-2xl"></div>
-
+    <div className="min-h-screen flex items-center justify-center bg-[#FFFBF5] px-4 py-10">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8 max-w-md w-full text-center">
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-10">
-            <div className="w-12 h-12 border-4 border-[var(--color-primary)] border-t-transparent rounded-full animate-spin mb-4"></div>
-            <p className="text-gray-500 font-medium">Finalizing your order...</p>
+          <div className="flex flex-col items-center justify-center py-8">
+            <div className="w-10 h-10 border-3 border-red-600 border-t-transparent rounded-full animate-spin mb-3"></div>
+            <p className="text-sm text-slate-500 font-medium">Finalizing your order...</p>
           </div>
         ) : (
-          <div className="relative z-10">
-            <div className="mx-auto w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center mb-6 shadow-sm animate-bounce">
-              <Check size={40} strokeWidth={3} />
+          <div>
+            <div className="mx-auto w-12 h-12 bg-emerald-50 border border-emerald-200 text-emerald-600 rounded-full flex items-center justify-center mb-4">
+              <Check size={24} strokeWidth={2.5} />
             </div>
 
-            <h1 className="text-3xl font-bold text-slate-900 mb-2">
+            <h1 className="text-2xl font-bold text-slate-900 mb-1">
               Order Confirmed!
             </h1>
-            <p className="text-xl font-semibold text-[var(--color-primary)] mb-2 capitalize">
-              Thank you, {customerName || "Customer"}!
-            </p>
-            <p className="text-gray-500 mb-8">
-              Your delicius order is now being prepared.
+            <p className="text-sm font-medium text-slate-600 mb-5 capitalize">
+              Thank you, {customerName || "Customer"}. Your order is being prepared.
             </p>
 
-            <div className="bg-gray-50 rounded-xl p-4 mb-8 border border-gray-100">
-              <p className="text-xs text-gray-400 uppercase tracking-wider font-bold mb-1">Order ID</p>
-              <p className="text-sm font-mono text-gray-800 break-all select-all">{orderId}</p>
-              <div className="my-3 border-t border-dashed border-gray-200"></div>
-              <p className="text-sm text-gray-600 flex items-center justify-center gap-2">
-                <ShoppingBag size={14} className="text-[var(--color-primary)]" />
-                {orderType === "takeaway" ? (
-                  <>
-                    Ready for Pickup: <span className="font-bold text-gray-800">15-25 mins</span>
-                  </>
-                ) : (
-                  <>
-                    Estimated Delivery: <span className="font-bold text-gray-800">35-40 mins</span>
-                  </>
-                )}
-              </p>
+            <div className="bg-slate-50 rounded-xl p-4 mb-6 border border-slate-200/80 text-left space-y-2.5">
+              <div className="flex items-center justify-between gap-2 text-xs">
+                <span className="text-slate-500 font-medium uppercase tracking-wider">Order ID</span>
+                <span className="font-mono text-slate-800 select-all truncate">{orderId}</span>
+              </div>
+
+              <div className="border-t border-slate-200/70 pt-2.5 flex items-center justify-between gap-2 text-xs">
+                <span className="text-slate-500 font-medium flex items-center gap-1.5">
+                  <ShoppingBag size={13} className="text-red-600" />
+                  {orderType === "takeaway" ? "Ready for Pickup" : "Estimated Delivery"}
+                </span>
+                <span className="font-bold text-slate-900 tabular-nums">
+                  {orderType === "takeaway" ? "15-25 mins" : "35-40 mins"}
+                </span>
+              </div>
+
               {orderType === "takeaway" && (
-                <p className="text-xs text-gray-500 mt-1.5">
-                  Pickup at Azzipizza · Via Frassinago 16b, Bologna
-                </p>
+                <div className="border-t border-slate-200/70 pt-2.5 flex items-center justify-between gap-2 text-xs">
+                  <span className="text-slate-500 font-medium">Location</span>
+                  <span className="font-medium text-slate-800">Via Frassinago 16b, Bologna</span>
+                </div>
               )}
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2.5">
               <button
                 onClick={() => navigate("/")}
-                className="w-full py-4 bg-[var(--color-primary)] text-white rounded-xl font-bold shadow-lg hover:shadow-red-200 hover:-translate-y-1 transition-all flex items-center justify-center gap-2"
+                className="btn-primary w-full py-3 rounded-xl text-sm font-semibold active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer"
               >
-                Continue Shopping <ArrowRight size={18} />
+                Continue Shopping <ArrowRight size={16} />
               </button>
 
               <button
                 onClick={() => navigate("/contact")}
-                className="w-full py-3 text-gray-400 hover:text-gray-600 font-medium text-sm transition-colors"
+                className="w-full py-2 text-slate-500 hover:text-slate-700 font-medium text-xs transition-colors cursor-pointer"
               >
                 Need help? Contact Support
               </button>

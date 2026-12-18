@@ -1,72 +1,58 @@
 import { useState, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "react-router-dom";
+import { Bell, X } from "lucide-react";
+import { toast } from "react-toastify";
+import { requestCustomerNotificationPermission } from "../utils/customerNotifications";
 
-const DISMISS_KEY = "azzipizza-install-dismissed";
+const DISMISS_KEY = "azzipizza-notify-dismissed";
+const TRIGGER_KEY = "showInstallPromptAfterOrder";
 const DISMISS_DURATION_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
 
 export default function InstallPrompt() {
-  const [deferredPrompt, setDeferredPrompt] = useState(null);
   const [showPrompt, setShowPrompt] = useState(false);
-  const [installing, setInstalling] = useState(false);
-
-  useEffect(() => {
-    // Don't show if already installed (standalone mode)
-    if (window.matchMedia("(display-mode: standalone)").matches) return;
-    if (navigator.standalone) return; // iOS
-
-    const isRecentlyDismissed = () => {
-      const dismissed = localStorage.getItem(DISMISS_KEY);
-      return dismissed && Date.now() - parseInt(dismissed, 10) < DISMISS_DURATION_MS;
-    };
-
-    const handler = (e) => {
-      if (isRecentlyDismissed()) return;
-      e.preventDefault();
-      setDeferredPrompt(e);
-      
-      if (localStorage.getItem("showInstallPromptAfterOrder") === "true") {
-        setTimeout(() => {
-          setShowPrompt(true);
-          localStorage.removeItem("showInstallPromptAfterOrder");
-        }, 1500);
-      }
-    };
-
-    window.addEventListener("beforeinstallprompt", handler);
-    return () => window.removeEventListener("beforeinstallprompt", handler);
-  }, []);
-
+  const [requesting, setRequesting] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    if (!deferredPrompt) return;
-
-    if (localStorage.getItem("showInstallPromptAfterOrder") === "true") {
-      setTimeout(() => {
-        setShowPrompt(true);
-        localStorage.removeItem("showInstallPromptAfterOrder");
-      }, 1500);
+    if (typeof window === "undefined" || !("Notification" in window)) return;
+    if (Notification.permission !== "default") {
+      localStorage.removeItem(TRIGGER_KEY);
       return;
     }
-  }, [location.pathname, deferredPrompt]);
 
-  const handleInstall = useCallback(async () => {
-    if (!deferredPrompt) return;
-    setInstalling(true);
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
-    if (outcome === "accepted") {
-      setShowPrompt(false);
+    const dismissed = localStorage.getItem(DISMISS_KEY);
+    if (dismissed && Date.now() - parseInt(dismissed, 10) < DISMISS_DURATION_MS) {
+      localStorage.removeItem(TRIGGER_KEY);
+      return;
     }
-    setInstalling(false);
-    setDeferredPrompt(null);
-  }, [deferredPrompt]);
+
+    if (localStorage.getItem(TRIGGER_KEY) === "true") {
+      const timer = setTimeout(() => {
+        setShowPrompt(true);
+        localStorage.removeItem(TRIGGER_KEY);
+      }, 800);
+      return () => clearTimeout(timer);
+    }
+  }, [location.pathname]);
+
+  const handleAllow = useCallback(async () => {
+    setRequesting(true);
+    const permission = await requestCustomerNotificationPermission();
+    setRequesting(false);
+    setShowPrompt(false);
+
+    if (permission === "granted") {
+      toast.success("Order notifications enabled!");
+    } else if (permission === "denied") {
+      toast.info("Notifications are blocked in your browser settings.");
+    }
+  }, []);
 
   const handleDismiss = useCallback(() => {
     localStorage.setItem(DISMISS_KEY, Date.now().toString());
+    localStorage.removeItem(TRIGGER_KEY);
     setShowPrompt(false);
-    setDeferredPrompt(null);
   }, []);
 
   return (
@@ -75,117 +61,65 @@ export default function InstallPrompt() {
         <>
           {/* Backdrop */}
           <motion.div
-            className="install-prompt-backdrop"
+            className="fixed inset-0 z-[80] bg-black/35 backdrop-blur-xs"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
+            transition={{ duration: 0.2 }}
             onClick={handleDismiss}
           />
 
-          {/* Prompt Card */}
-          <motion.div
-            className="install-prompt-card"
-            initial={{ opacity: 0, y: 80, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 80, scale: 0.95 }}
-            transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          >
-            {/* Close button */}
-            <button
-              className="install-prompt-close"
-              onClick={handleDismiss}
-              aria-label="Dismiss install prompt"
+          {/* Compact Notification Permission Card */}
+          <div className="fixed inset-x-0 bottom-4 z-[85] px-4 flex justify-center pointer-events-none">
+            <motion.div
+              className="pointer-events-auto w-full max-w-sm rounded-2xl border border-slate-200 bg-white p-4 shadow-xl"
+              initial={{ opacity: 0, y: 20, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 20, scale: 0.97 }}
+              transition={{ duration: 0.2, ease: [0.23, 1, 0.32, 1] }}
             >
-              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
-                <path
-                  d="M15 5L5 15M5 5l10 10"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </button>
-
-            {/* Icon */}
-            <div className="install-prompt-icon-wrap">
-              <div className="install-prompt-icon-glow" />
-              <img
-                src="/favicon/android-chrome-192x192.png"
-                alt="Azzie Pizza"
-                className="install-prompt-icon"
-              />
-            </div>
-
-            {/* Text */}
-            <h3 className="install-prompt-title">Get Azzie Pizza App</h3>
-            <p className="install-prompt-desc">
-              Install our app for lightning-fast ordering, offline access &amp;
-              a home-screen shortcut. No app store needed!
-            </p>
-
-            {/* Features */}
-            <div className="install-prompt-features">
-              <div className="install-prompt-feature">
-                <svg className="install-prompt-feature-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
-                </svg>
-                <span>Faster ordering</span>
+              <div className="flex items-start gap-3">
+                <div className="h-10 w-10 rounded-xl border border-red-100 bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                  <Bell className="size-5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h3 className="text-sm font-bold text-slate-900">
+                    Get Order Updates
+                  </h3>
+                  <p className="text-xs text-slate-500 mt-0.5 leading-snug">
+                    Allow notifications to get alerted when your pizza is out for delivery.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleDismiss}
+                  aria-label="Dismiss notification prompt"
+                  className="h-7 w-7 rounded-full flex items-center justify-center text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors cursor-pointer shrink-0"
+                >
+                  <X className="size-4" />
+                </button>
               </div>
-              <div className="install-prompt-feature">
-                <svg className="install-prompt-feature-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect x="5" y="2" width="14" height="20" rx="2" ry="2"/>
-                  <line x1="12" y1="18" x2="12.01" y2="18"/>
-                </svg>
-                <span>Home screen</span>
-              </div>
-              <div className="install-prompt-feature">
-                <svg className="install-prompt-feature-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
-                  <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
-                </svg>
-                <span>Notifications</span>
-              </div>
-            </div>
 
-            {/* Actions */}
-            <div className="install-prompt-actions">
-              <button
-                className="install-prompt-btn-install"
-                onClick={handleInstall}
-                disabled={installing}
-              >
-                {installing ? (
-                  <span className="install-prompt-spinner" />
-                ) : (
-                  <>
-                    <svg
-                      width="20"
-                      height="20"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      className="install-prompt-btn-icon"
-                    >
-                      <path
-                        d="M12 4v12m0 0l-4-4m4 4l4-4M4 18h16"
-                        stroke="currentColor"
-                        strokeWidth="2.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                    Install App
-                  </>
-                )}
-              </button>
-              <button
-                className="install-prompt-btn-dismiss"
-                onClick={handleDismiss}
-              >
-                Not now
-              </button>
-            </div>
-          </motion.div>
+              <div className="mt-4 flex items-center gap-2.5">
+                <button
+                  type="button"
+                  onClick={handleDismiss}
+                  className="flex-1 rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 active:scale-[0.97] transition-[background-color,transform] duration-150 cursor-pointer"
+                >
+                  Not now
+                </button>
+                <button
+                  type="button"
+                  onClick={handleAllow}
+                  disabled={requesting}
+                  className="flex-1 rounded-xl bg-red-600 hover:bg-red-700 text-white py-2.5 text-xs font-semibold flex items-center justify-center gap-1.5 active:scale-[0.97] transition-[background-color,transform] duration-150 cursor-pointer disabled:opacity-60"
+                >
+                  <Bell className="size-3.5" />
+                  {requesting ? "Enabling..." : "Allow"}
+                </button>
+              </div>
+            </motion.div>
+          </div>
         </>
       )}
     </AnimatePresence>

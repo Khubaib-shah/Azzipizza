@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { io } from "socket.io-client";
-import { URL } from "@shared/config/api";
+import { supabase, REALTIME_TOPIC } from "@shared/config/supabase";
 import { getStatusColor } from "@shared/utils/getStatusColor";
 import getTimeLeft from "@shared/utils/getTimeLeft";
 import { showCustomerOrderNotification } from "../utils/customerNotifications";
@@ -12,8 +11,6 @@ import {
   Truck,
   CheckCircle
 } from "lucide-react";
-
-const SOCKET_URL = URL;
 
 const isOrderActive = (order) => {
   const status = order?.orderStatus?.toLowerCase();
@@ -64,56 +61,53 @@ const TrackOrder = () => {
     syncOrders();
     window.addEventListener("orderHistoryUpdated", syncOrders);
 
-    const socketInstance = io(SOCKET_URL, {
-      transports: ["websocket", "polling"],
-      reconnection: true,
-      reconnectionAttempts: 5,
-      reconnectionDelay: 1000,
-    });
+    const channel = supabase
+      .channel(`${REALTIME_TOPIC}-client`)
+      .on("broadcast", { event: "order:update" }, ({ payload }) => {
+        const updatedOrder = payload;
+        const stored = localStorage.getItem("orderHistory") || "[]";
+        const parsed = JSON.parse(stored);
 
-    socketInstance.on("order:update", (updatedOrder) => {
-      const stored = localStorage.getItem("orderHistory") || "[]";
-      const parsed = JSON.parse(stored);
+        // Only process if this order belongs to the current user
+        const prevOrder = parsed.find((o) => o._id === updatedOrder?._id);
+        if (!prevOrder) return;
 
-      // Only process if this order belongs to the current user
-      const prevOrder = parsed.find((o) => o._id === updatedOrder._id);
-      if (!prevOrder) return;
-
-      if (prevOrder.orderStatus !== updatedOrder.orderStatus) {
-        showCustomerOrderNotification(updatedOrder);
-      }
-
-      setOrders((prev) => {
-        if (!isOrderActive(updatedOrder)) {
-          return prev.filter((o) => o._id !== updatedOrder._id);
+        if (prevOrder.orderStatus !== updatedOrder.orderStatus) {
+          showCustomerOrderNotification(updatedOrder);
         }
-        return prev.map((order) =>
+
+        setOrders((prev) => {
+          if (!isOrderActive(updatedOrder)) {
+            return prev.filter((o) => o._id !== updatedOrder._id);
+          }
+          return prev.map((order) =>
+            order._id === updatedOrder._id ? updatedOrder : order
+          );
+        });
+
+        const updatedHistory = parsed.map((order) =>
           order._id === updatedOrder._id ? updatedOrder : order
         );
-      });
+        localStorage.setItem("orderHistory", JSON.stringify(updatedHistory));
+      })
+      .on("broadcast", { event: "order:delete" }, ({ payload }) => {
+        const deletedOrderId = payload;
+        const stored = localStorage.getItem("orderHistory") || "[]";
+        const parsed = JSON.parse(stored);
 
-      const updatedHistory = parsed.map((order) =>
-        order._id === updatedOrder._id ? updatedOrder : order
-      );
-      localStorage.setItem("orderHistory", JSON.stringify(updatedHistory));
-    });
+        // Only process if this order belongs to the current user
+        if (!parsed.some((o) => o._id === deletedOrderId)) return;
 
-    socketInstance.on("order:delete", (deletedOrderId) => {
-      const stored = localStorage.getItem("orderHistory") || "[]";
-      const parsed = JSON.parse(stored);
-
-      // Only process if this order belongs to the current user
-      if (!parsed.some((o) => o._id === deletedOrderId)) return;
-
-      setOrders((prev) => prev.filter((o) => o._id !== deletedOrderId));
-      localStorage.setItem(
-        "orderHistory",
-        JSON.stringify(parsed.filter((o) => o._id !== deletedOrderId))
-      );
-    });
+        setOrders((prev) => prev.filter((o) => o._id !== deletedOrderId));
+        localStorage.setItem(
+          "orderHistory",
+          JSON.stringify(parsed.filter((o) => o._id !== deletedOrderId))
+        );
+      })
+      .subscribe();
 
     return () => {
-      socketInstance.disconnect();
+      supabase.removeChannel(channel);
       window.removeEventListener("orderHistoryUpdated", syncOrders);
     };
   }, []);

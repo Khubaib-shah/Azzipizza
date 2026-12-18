@@ -1,18 +1,15 @@
 import React, { createContext, useContext, useState, useEffect, useRef } from "react";
-import io from "socket.io-client";
-import { URL as BASE_URL } from "@shared/config/api";
 import { toast } from "react-toastify";
 import { useNotifications } from "../hooks/useNotifications";
 import { playNotificationSound, showCoordinatedToast, subscribeToNotifications } from "@shared/utils/notification-utils";
+import { supabase, REALTIME_TOPIC } from "@shared/config/supabase";
 
 const AdminSocketContext = createContext(null);
-
-const ENABLE_SOCKET = import.meta.env.VITE_ENABLE_SOCKET === "true";
 
 export const AdminSocketProvider = ({ children }) => {
   const [isConnected, setIsConnected] = useState(false);
   const [isAudioBlocked, setIsAudioBlocked] = useState(false);
-  const socketRef = useRef(null);
+  const channelRef = useRef(null);
   const { setNotifications } = useNotifications();
 
   // Keep references of registered sub-listeners from individual pages
@@ -44,78 +41,57 @@ export const AdminSocketProvider = ({ children }) => {
   };
 
   useEffect(() => {
-    if (!ENABLE_SOCKET) return;
-
-    if (!socketRef.current) {
-      console.log("[Global Socket]: Connecting to", BASE_URL);
-      socketRef.current = io(BASE_URL, {
-        transports: ["websocket", "polling"],
-      });
-
-      const socket = socketRef.current;
-
-      socket.on("connect", () => {
-        console.log("[Global Socket Connected]:", socket.id);
-        setIsConnected(true);
-      });
-
-      socket.on("disconnect", () => {
-        console.log("[Global Socket Disconnected]");
-        setIsConnected(false);
-      });
-
-      socket.on("connect_error", (err) => {
-        console.error("[Global Socket Connection Error]:", err.message);
-        setIsConnected(false);
-      });
-
-      // Handle order:new globally (sound + toast + notifications state)
-      socket.on("order:new", (newOrder) => {
-        console.log("[Global Socket]: New order received", newOrder);
-        
+    const channel = supabase
+      .channel(REALTIME_TOPIC)
+      .on("broadcast", { event: "order:new" }, ({ payload }) => {
+        const newOrder = payload;
         if (newOrder?._id) {
           setNotifications((n) => {
-            if (n.some(item => item.id === newOrder._id)) return n;
+            if (n.some((item) => item.id === newOrder._id)) return n;
             return [...n, { id: newOrder._id, message: "New Order!", items: newOrder }];
           });
         }
-        
+
         playAlert();
         showCoordinatedToast("New order received!", toast.success);
-
-        // Disseminate to active sub-listeners
         listenersRef.current["order:new"].forEach((cb) => cb(newOrder));
+      })
+      .on("broadcast", { event: "order:update" }, ({ payload }) => {
+        listenersRef.current["order:update"].forEach((cb) => cb(payload));
+      })
+      .on("broadcast", { event: "order:delete" }, ({ payload }) => {
+        listenersRef.current["order:delete"].forEach((cb) => cb(payload));
+      })
+      .subscribe((status) => {
+        setIsConnected(status === "SUBSCRIBED");
       });
 
-      socket.on("order:update", (updatedOrder) => {
-        listenersRef.current["order:update"].forEach((cb) => cb(updatedOrder));
-      });
+    channelRef.current = channel;
 
-      socket.on("order:delete", (deletedOrderId) => {
-        listenersRef.current["order:delete"].forEach((cb) => cb(deletedOrderId));
-      });
+    const unsubscribeBroadcast = subscribeToNotifications((payload) => {
+      console.log("[Realtime]: Foreground sync", payload);
+    });
 
-      // Broadcast subscription
-      const unsubscribeBroadcast = subscribeToNotifications((payload) => {
-        console.log("[Global Socket]: FCM foreground sync", payload);
-      });
-
-      return () => {
-        socket.disconnect();
-        socketRef.current = null;
-        unsubscribeBroadcast();
-      };
-    }
+    return () => {
+      supabase.removeChannel(channel);
+      channelRef.current = null;
+      unsubscribeBroadcast();
+    };
   }, [setNotifications]);
 
   const value = {
-    socket: socketRef.current,
+    socket: channelRef.current,
     isConnected,
     isAudioBlocked,
     setIsAudioBlocked,
     playAlert,
     registerListener,
-    emit: (event, data) => socketRef.current?.emit(event, data),
+    emit: (event, payload) =>
+      channelRef.current?.send({
+        type: "broadcast",
+        event,
+        payload,
+      }),
   };
 
   return (
