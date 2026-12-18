@@ -252,11 +252,12 @@ const OrderSideBar = React.memo(
                         </div>
                       </div>
 
-                      {selectedOrder.deliveryTime && (
+                      {selectedOrder.deliveryTime &&
+                        String(selectedOrder.deliveryTime).trim().toLowerCase() !== "asap" && (
                         <div className="flex items-center gap-4 bg-white/60 p-3 rounded-2xl border border-slate-100">
                           <Clock className="size-4 text-red-500" />
                           <span className="text-[11px] font-black uppercase tracking-widest text-slate-700">
-                            Requested:{" "}
+                            Scheduled:{" "}
                             {typeof selectedOrder.deliveryTime === "string" &&
                             !selectedOrder.deliveryTime.includes("T")
                               ? selectedOrder.deliveryTime

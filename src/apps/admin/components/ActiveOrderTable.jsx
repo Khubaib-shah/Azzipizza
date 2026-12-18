@@ -7,23 +7,20 @@ import {
   TableHeader,
   TableRow,
 } from "@shared/components/ui/table";
-import {
-  Clock,
-  MapPin,
-  Phone,
-  MessageCircle,
-  Bell,
-  CheckCircle2,
-  ChefHat,
-  Truck,
-  CreditCard,
-  Banknote,
-  AlertCircle,
-  ChevronRight,
-  Pizza,
-} from "lucide-react";
-import { Button } from "@shared/components/ui/button";
+import { Clock, MapPin, CreditCard, Banknote } from "lucide-react";
 import TablePagination from "./TablePagination";
+
+const formatScheduledTime = (deliveryTime) => {
+  if (!deliveryTime) return null;
+  if (typeof deliveryTime === "string") {
+    const trimmed = deliveryTime.trim();
+    if (!trimmed || trimmed.toLowerCase() === "asap") return null;
+    if (!trimmed.includes("T")) return trimmed;
+  }
+  const date = new Date(deliveryTime);
+  if (Number.isNaN(date.getTime())) return null;
+  return date.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+};
 
 const ActiveOrderTable = ({
   filteredOrders,
@@ -35,334 +32,213 @@ const ActiveOrderTable = ({
   onPageChange,
   onPageSizeChange,
 }) => {
-  const getStatusColor = (status) => {
+  const getStatusSelectClass = (status) => {
     switch (status) {
       case "Pending":
-        return "bg-amber-100 text-amber-800 border-amber-300";
+        return "bg-amber-50 text-amber-800 border-amber-200";
       case "Preparing":
-        return "bg-blue-100 text-blue-800 border-blue-300";
+        return "bg-blue-50 text-blue-800 border-blue-200";
       case "Out for Delivery":
-        return "bg-purple-100 text-purple-800 border-purple-300";
+      case "Ready for Pickup":
+        return "bg-purple-50 text-purple-800 border-purple-200";
       case "Delivered":
-        return "bg-emerald-100 text-emerald-800 border-emerald-300";
+        return "bg-emerald-50 text-emerald-800 border-emerald-200";
       case "Cancelled":
-        return "bg-red-100 text-red-800 border-red-300";
+        return "bg-red-50 text-red-800 border-red-200";
       default:
-        return "bg-gray-100 text-gray-700 border-gray-200";
+        return "bg-slate-50 text-slate-700 border-slate-200";
     }
   };
 
-  const getPaymentBadge = (method, status) => {
-    const isPaid = status === "Completed";
-    const methodUpper = (method || "cash").toUpperCase();
-    const isCash = method === "cash";
-
-    return (
-      <div className="flex flex-col gap-0.5">
-        <div className="flex items-center gap-1 text-[11px] font-bold text-slate-800">
-          {isCash ? (
-            <Banknote className="h-3 w-3 text-emerald-600" />
-          ) : (
-            <CreditCard className="h-3 w-3 text-blue-600" />
-          )}
-          <span>{methodUpper}</span>
-        </div>
-        <span
-          className={`px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-md w-fit border ${
-            isPaid
-              ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-              : "bg-amber-50 text-amber-800 border-amber-300 animate-pulse"
-          }`}
-        >
-          {isPaid ? "Pagato" : "Da Incassare"}
-        </span>
-      </div>
-    );
-  };
-
-  const getNextStatusAction = (currentStatus) => {
-    switch (currentStatus) {
-      case "Pending":
-        return {
-          next: "Preparing",
-          label: "Inizia Prep.",
-          icon: ChefHat,
-          className:
-            "bg-blue-600 hover:bg-blue-700 text-white shadow-sm shadow-blue-200",
-        };
-      case "Preparing":
-        return {
-          next: "Out for Delivery",
-          label: "In Consegna",
-          icon: Truck,
-          className:
-            "bg-purple-600 hover:bg-purple-700 text-white shadow-sm shadow-purple-200",
-        };
-      case "Out for Delivery":
-        return {
-          next: "Delivered",
-          label: "Consegnato",
-          icon: CheckCircle2,
-          className:
-            "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm shadow-emerald-200",
-        };
+  const formatPaymentLabel = (method) => {
+    switch ((method || "cash").toLowerCase()) {
+      case "cash":
+        return "Cash";
+      case "scan":
+      case "satispay":
+        return "Satispay";
+      case "bancomat":
+      case "card":
+        return "Card";
+      case "paypal":
+        return "PayPal";
       default:
-        return null;
+        return method || "Cash";
     }
-  };
-
-  const cleanPhoneForWhatsApp = (phone) => {
-    if (!phone) return "";
-    let cleaned = phone.replace(/[^0-9]/g, "");
-    if (!cleaned.startsWith("39") && cleaned.length >= 9) {
-      cleaned = "39" + cleaned;
-    }
-    return cleaned;
   };
 
   return (
     <div>
       <div className="overflow-x-auto">
         <Table>
-        <TableHeader className="bg-slate-50/80 border-b border-slate-200">
-          <TableRow className="hover:bg-transparent">
-            <TableHead className="h-10 text-xs font-medium text-slate-500 pl-4 w-28">
-              Order
-            </TableHead>
-            <TableHead className="h-10 text-xs font-medium text-slate-500 min-w-[170px]">
-              Customer
-            </TableHead>
-            <TableHead className="h-10 text-xs font-medium text-slate-500 min-w-[200px]">
-              Address
-            </TableHead>
-            <TableHead className="h-10 text-xs font-medium text-slate-500 min-w-[220px]">
-              Items
-            </TableHead>
-            <TableHead className="h-10 text-xs font-medium text-slate-500 min-w-[120px]">
-              Time / ETA
-            </TableHead>
-            <TableHead className="h-10 text-xs font-medium text-slate-500 min-w-[110px]">
-              Payment
-            </TableHead>
-            <TableHead className="h-10 text-xs font-medium text-slate-500 text-right">
-              Total
-            </TableHead>
-            <TableHead className="h-10 text-xs font-medium text-slate-500 text-center pr-4 min-w-[150px]">
-              Quick Action
-            </TableHead>
-          </TableRow>
-        </TableHeader>
-        <TableBody>
-          {filteredOrders
-            .filter(
-              (order) =>
-                order.orderStatus !== "Delivered" &&
-                order.orderStatus !== "Cancelled"
-            )
-            .map((order, index) => {
-              const nextAction = getNextStatusAction(order.orderStatus);
-              const waPhone = cleanPhoneForWhatsApp(order.phoneNumber);
-              const placedTime = order.createdAt
-                ? new Date(order.createdAt).toLocaleTimeString([], {
-                    hour: "2-digit",
-                    minute: "2-digit",
-                  })
-                : null;
+          <TableHeader className="bg-slate-50/80 border-b border-slate-200">
+            <TableRow className="hover:bg-transparent">
+              <TableHead className="h-10 text-xs font-medium text-slate-500 pl-4 w-24">
+                Order
+              </TableHead>
+              <TableHead className="h-10 text-xs font-medium text-slate-500 min-w-[160px]">
+                Type / Address
+              </TableHead>
+              <TableHead className="h-10 text-xs font-medium text-slate-500 min-w-[220px]">
+                Items
+              </TableHead>
+              <TableHead className="h-10 text-xs font-medium text-slate-500 min-w-[100px]">
+                Scheduled
+              </TableHead>
+              <TableHead className="h-10 text-xs font-medium text-slate-500 min-w-[95px]">
+                Payment
+              </TableHead>
+              <TableHead className="h-10 text-xs font-medium text-slate-500 text-right">
+                Total
+              </TableHead>
+              <TableHead className="h-10 text-xs font-medium text-slate-500 text-right pr-4 min-w-[155px]">
+                Status
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {filteredOrders
+              .filter(
+                (order) =>
+                  order.orderStatus !== "Delivered" &&
+                  order.orderStatus !== "Cancelled"
+              )
+              .map((order, index) => {
+                const placedTime = order.createdAt
+                  ? new Date(order.createdAt).toLocaleTimeString([], {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    })
+                  : null;
+                const scheduledTime = formatScheduledTime(order.deliveryTime);
+                const isCash = (order.paymentMethod || "cash").toLowerCase() === "cash";
+                const dispatchStatus =
+                  order.orderType === "takeaway" ? "Ready for Pickup" : "Out for Delivery";
 
-              return (
-                <TableRow
-                  key={order._id || `order-${index}`}
-                  className="cursor-pointer hover:bg-red-50/40 transition-colors border-b border-slate-100 group"
-                  onClick={() => handleSelectOrder(order)}
-                >
-                  {/* Order ID & Placed time */}
-                  <TableCell className="pl-4 py-3 align-top">
-                    <div className="font-mono text-xs text-red-600 font-black">
-                      #{order._id.slice(-6).toUpperCase()}
-                    </div>
-                    {placedTime && (
-                      <div className="text-[10px] font-bold text-slate-400 mt-0.5">
-                        Ore {placedTime}
+                return (
+                  <TableRow
+                    key={order._id || `order-${index}`}
+                    className="cursor-pointer hover:bg-red-50/40 transition-colors border-b border-slate-100"
+                    onClick={() => handleSelectOrder(order)}
+                  >
+                    {/* Order ID & Placed Time */}
+                    <TableCell className="pl-4 py-3 align-middle">
+                      <div className="font-mono text-xs text-red-600 font-bold">
+                        #{order._id.slice(-6).toUpperCase()}
                       </div>
-                    )}
-                    <span
-                      className={`inline-block mt-1.5 px-2 py-0.5 text-[9px] font-black uppercase tracking-wider rounded-md border ${getStatusColor(
-                        order.orderStatus
-                      )}`}
-                    >
-                      {order.orderStatus}
-                    </span>
-                  </TableCell>
-
-                  {/* Customer info & Quick Contact */}
-                  <TableCell className="py-3 align-top">
-                    <div className="font-bold text-slate-900 text-xs">
-                      {order.name || "Cliente"}
-                    </div>
-                    {order.phoneNumber && (
-                      <div
-                        className="flex items-center gap-2 mt-1 text-[11px] text-slate-500 font-medium"
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        <a
-                          href={`tel:${order.phoneNumber}`}
-                          className="hover:text-red-600 flex items-center gap-1 font-bold transition-colors"
-                          title="Chiama cliente"
-                        >
-                          <Phone className="h-3 w-3 text-slate-400" />
-                          <span>{order.phoneNumber}</span>
-                        </a>
-                        {waPhone && (
-                          <a
-                            href={`https://wa.me/${waPhone}`}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-emerald-600 hover:text-emerald-700 bg-emerald-50 hover:bg-emerald-100 p-1 rounded-md transition-colors"
-                            title="Messaggio WhatsApp"
-                          >
-                            <MessageCircle className="h-3 w-3" />
-                          </a>
-                        )}
-                      </div>
-                    )}
-                  </TableCell>
-
-                  {/* Delivery Address & Doorbell */}
-                  <TableCell className="py-3 align-top">
-                    {order.orderType === "takeaway" ? (
-                      <span className="inline-flex items-center px-2 py-0.5 text-[11px] font-semibold rounded-md bg-amber-50 text-amber-800 border border-amber-200">
-                        Takeaway (Pickup)
-                      </span>
-                    ) : (
-                      <div className="flex items-start gap-1.5">
-                        <MapPin className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
-                        <div className="text-xs">
-                          <div className="font-bold text-slate-800 leading-snug">
-                            {order.deliveryAddress?.street || "Ritiro / Indirizzo n/d"}
-                          </div>
-                          <div className="text-[10px] text-slate-400 font-medium">
-                            {order.deliveryAddress?.city}{" "}
-                            {order.deliveryAddress?.zipCode ? `(${order.deliveryAddress.zipCode})` : ""}
-                          </div>
-                          {order.doorbellName && (
-                            <div className="flex items-center gap-1 mt-1 text-[10px] font-bold text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200/60 w-fit">
-                              <Bell className="h-2.5 w-2.5" />
-                              <span>Campanello: {order.doorbellName}</span>
-                            </div>
-                          )}
-                        </div>
-                      </div>
-                    )}
-                  </TableCell>
-
-                  {/* Items Summary */}
-                  <TableCell className="py-3 align-top">
-                    <div className="space-y-1 max-w-xs">
-                      {order.items?.map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="text-xs text-slate-700 font-medium flex items-start gap-1.5"
-                        >
-                          <span className="font-bold text-slate-900 bg-slate-100 px-1.5 py-0.2 rounded text-[10px]">
-                            {item.quantity}x
-                          </span>
-                          <span className="font-bold text-slate-800">
-                            {item.name || item.menuItem?.name || "Pizza"}
-                          </span>
-                          {item.selectedIngredients?.length > 0 && (
-                            <span className="text-[10px] text-slate-400 italic">
-                              (+{item.selectedIngredients.map((i) => i.name).join(", ")})
-                            </span>
-                          )}
-                        </div>
-                      ))}
-                      {order.description && (
-                        <div className="text-[10px] text-amber-800 bg-amber-50/80 px-2 py-0.5 rounded border border-amber-100 italic mt-1">
-                          Nota: {order.description}
+                      {placedTime && (
+                        <div className="text-[11px] text-slate-400 tabular-nums mt-0.5">
+                          {placedTime}
                         </div>
                       )}
-                    </div>
-                  </TableCell>
+                    </TableCell>
 
-                  {/* Delivery Time & Live ETA */}
-                  <TableCell className="py-3 align-top">
-                    {order.deliveryTime ? (
-                      <div className="text-xs font-bold text-slate-800 flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-lg w-fit">
-                        <Clock className="h-3 w-3 text-red-500" />
-                        <span>
-                          {typeof order.deliveryTime === "string" && !order.deliveryTime.includes("T")
-                            ? order.deliveryTime
-                            : new Date(order.deliveryTime).toLocaleTimeString([], {
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              })}
+                    {/* Type / Address */}
+                    <TableCell className="py-3 align-middle">
+                      {order.orderType === "takeaway" ? (
+                        <span className="inline-flex items-center px-2.5 py-0.5 text-xs font-semibold rounded-md bg-amber-50 text-amber-800 border border-amber-200">
+                          Takeaway
                         </span>
+                      ) : (
+                        <div className="flex items-start gap-1.5 text-xs">
+                          <MapPin className="h-3.5 w-3.5 text-red-500 shrink-0 mt-0.5" />
+                          <div>
+                            <div className="font-semibold text-slate-800 leading-snug">
+                              {order.deliveryAddress?.street || "Address N/A"}
+                            </div>
+                            {order.deliveryAddress?.city && (
+                              <div className="text-[11px] text-slate-400">
+                                {order.deliveryAddress.city}
+                              </div>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </TableCell>
+
+                    {/* Items Summary */}
+                    <TableCell className="py-3 align-middle">
+                      <div className="space-y-1 max-w-xs">
+                        {order.items?.map((item, idx) => (
+                          <div
+                            key={idx}
+                            className="text-xs text-slate-800 flex items-baseline gap-1.5"
+                          >
+                            <span className="font-bold text-slate-700 bg-slate-100 px-1.5 py-0.5 rounded text-[11px] tabular-nums shrink-0">
+                              {item.quantity}x
+                            </span>
+                            <span className="font-semibold capitalize">
+                              {item.name || item.menuItem?.name || "Pizza"}
+                            </span>
+                            {item.selectedIngredients?.length > 0 && (
+                              <span className="text-[11px] text-slate-400 truncate">
+                                +{item.selectedIngredients.map((i) => i.name).join(", ")}
+                              </span>
+                            )}
+                          </div>
+                        ))}
                       </div>
-                    ) : (
-                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">
-                        ASAP (Subito)
-                      </span>
-                    )}
+                    </TableCell>
 
-                    {order.eta && (
-                      <div className="flex items-center text-amber-700 font-bold text-[11px] bg-amber-50 px-2 py-0.5 rounded-lg border border-amber-200 w-fit mt-1.5">
-                        <Clock className="h-2.5 w-2.5 mr-1 animate-pulse" />
-                        <span>
-                          {Math.max(
-                            0,
-                            Math.floor((new Date(order.eta) - Date.now()) / 60000)
-                          )}{" "}
-                          min
-                        </span>
+                    {/* Scheduled Time (Only when scheduled) */}
+                    <TableCell className="py-3 align-middle">
+                      {scheduledTime ? (
+                        <div className="inline-flex items-center gap-1 text-xs font-semibold text-slate-800 bg-slate-100 px-2 py-1 rounded-md tabular-nums">
+                          <Clock className="h-3 w-3 text-red-500" />
+                          <span>{scheduledTime}</span>
+                        </div>
+                      ) : (
+                        <span className="text-xs text-slate-300">—</span>
+                      )}
+                    </TableCell>
+
+                    {/* Payment Method Only */}
+                    <TableCell className="py-3 align-middle">
+                      <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700">
+                        {isCash ? (
+                          <Banknote className="h-3.5 w-3.5 text-emerald-600" />
+                        ) : (
+                          <CreditCard className="h-3.5 w-3.5 text-blue-600" />
+                        )}
+                        <span>{formatPaymentLabel(order.paymentMethod)}</span>
                       </div>
-                    )}
-                  </TableCell>
+                    </TableCell>
 
-                  {/* Payment Info */}
-                  <TableCell className="py-3 align-top">
-                    {getPaymentBadge(order.paymentMethod, order.paymentStatus)}
-                  </TableCell>
+                    {/* Total */}
+                    <TableCell className="py-3 align-middle text-right font-bold text-slate-900 text-sm tabular-nums">
+                      €{parseFloat(order.totalPrice || order.totalAmount || order.total || 0).toFixed(2)}
+                    </TableCell>
 
-                  {/* Total */}
-                  <TableCell className="py-3 align-top text-right font-serif font-black text-slate-900 text-sm">
-                    €{parseFloat(order.totalPrice || order.totalAmount || order.total || 0).toFixed(2)}
-                  </TableCell>
-
-                  {/* Quick Action Button */}
-                  <TableCell className="py-3 align-top text-center pr-4">
-                    <div
-                      className="flex flex-col gap-1 items-center justify-center"
+                    {/* Status Select Dropdown */}
+                    <TableCell
+                      className="py-3 align-middle text-right pr-4"
                       onClick={(e) => e.stopPropagation()}
                     >
-                      {nextAction && onStatusChange ? (
-                        <Button
-                          size="sm"
-                          className={`h-7 px-2.5 text-[10px] font-black uppercase tracking-wider rounded-lg transition-all flex items-center gap-1 cursor-pointer ${nextAction.className}`}
-                          onClick={() => onStatusChange(order._id, nextAction.next)}
-                        >
-                          <nextAction.icon className="h-3 w-3" />
-                          <span>{nextAction.label}</span>
-                        </Button>
-                      ) : (
-                        <span className="text-[10px] text-slate-400 font-bold">
-                          {order.orderStatus}
-                        </span>
-                      )}
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="h-6 text-[9px] font-bold text-slate-400 hover:text-red-600 hover:bg-slate-50 px-2 flex items-center gap-1"
-                        onClick={() => handleSelectOrder(order)}
+                      <select
+                        value={order.orderStatus}
+                        onChange={(e) => onStatusChange?.(order._id, e.target.value)}
+                        aria-label={`Order status for ${order._id}`}
+                        className={`text-xs font-semibold rounded-lg border px-2.5 py-1.5 cursor-pointer focus:outline-none focus:ring-2 focus:ring-red-500/20 ${getStatusSelectClass(
+                          order.orderStatus
+                        )}`}
                       >
-                        Dettagli <ChevronRight className="h-2.5 w-2.5" />
-                      </Button>
-                    </div>
-                  </TableCell>
-                </TableRow>
-              );
-            })}
-        </TableBody>
-      </Table>
+                        <option value="Pending">Pending</option>
+                        <option value="Preparing">Preparing</option>
+                        <option value={dispatchStatus}>{dispatchStatus}</option>
+                        {order.orderStatus !== dispatchStatus &&
+                          (order.orderStatus === "Out for Delivery" ||
+                            order.orderStatus === "Ready for Pickup") && (
+                            <option value={order.orderStatus}>{order.orderStatus}</option>
+                          )}
+                        <option value="Delivered">Delivered</option>
+                        <option value="Cancelled">Cancelled</option>
+                      </select>
+                    </TableCell>
+                  </TableRow>
+                );
+              })}
+          </TableBody>
+        </Table>
       </div>
       {onPageChange && (
         <TablePagination
