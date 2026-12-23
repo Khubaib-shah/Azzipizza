@@ -1,24 +1,68 @@
+import { baseUri } from "@shared/config/api";
+import {
+  getCachedCustomerFcmToken,
+  getCustomerFcmToken,
+} from "@shared/config/firebase";
+
+export { getCachedCustomerFcmToken };
+
 /**
- * Requests browser notification permission for customer order updates.
+ * Registers the customer's FCM token against any active orders in localStorage
+ * so the backend can send background push notifications even when the browser is closed.
+ */
+export const registerCustomerFcmForActiveOrders = async () => {
+  try {
+    const token = await getCustomerFcmToken();
+    if (!token) return "";
+
+    const raw = localStorage.getItem("orderHistory");
+    const orders = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(orders) || orders.length === 0) return token;
+
+    const activeOrders = orders.filter((o) => {
+      const s = String(o?.orderStatus || "").toLowerCase();
+      return o?._id && s !== "delivered" && s !== "completed" && s !== "cancelled";
+    });
+
+    await Promise.allSettled(
+      activeOrders.map((order) =>
+        baseUri.post(`/api/orders/${order._id}/fcm-token`, { token })
+      )
+    );
+
+    return token;
+  } catch (error) {
+    console.error("[FCM]: Failed to register token for active orders:", error);
+    return "";
+  }
+};
+
+/**
+ * Requests browser notification permission and registers FCM background push token if granted.
  */
 export const requestCustomerNotificationPermission = async () => {
   if (typeof window === "undefined" || !("Notification" in window)) {
     return "unsupported";
   }
 
-  if (Notification.permission !== "default") {
-    return Notification.permission;
+  let permission = Notification.permission;
+  if (permission === "default") {
+    try {
+      permission = await Notification.requestPermission();
+    } catch {
+      return Notification.permission;
+    }
   }
 
-  try {
-    return await Notification.requestPermission();
-  } catch {
-    return Notification.permission;
+  if (permission === "granted") {
+    await registerCustomerFcmForActiveOrders();
   }
+
+  return permission;
 };
 
 /**
- * Displays a browser/service-worker notification when an order status changes
+ * Displays a foreground/open-tab notification when an order status changes
  * to "Out for Delivery" or "Ready for Pickup".
  */
 export const showCustomerOrderNotification = async (order) => {
@@ -62,7 +106,6 @@ export const showCustomerOrderNotification = async (order) => {
     }
     new Notification(title, options);
   } catch {
-    // Fallback if service worker showNotification fails
     try {
       new Notification(title, options);
     } catch {

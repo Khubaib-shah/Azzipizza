@@ -15,25 +15,30 @@ export default function InstallPrompt() {
   const location = useLocation();
 
   useEffect(() => {
-    if (typeof window === "undefined" || !("Notification" in window)) return;
-    if (Notification.permission !== "default") {
-      localStorage.removeItem(TRIGGER_KEY);
-      return;
-    }
-
-    const dismissed = localStorage.getItem(DISMISS_KEY);
-    if (dismissed && Date.now() - parseInt(dismissed, 10) < DISMISS_DURATION_MS) {
-      localStorage.removeItem(TRIGGER_KEY);
-      return;
-    }
-
-    if (localStorage.getItem(TRIGGER_KEY) === "true") {
-      const timer = setTimeout(() => {
-        setShowPrompt(true);
+    const checkTrigger = () => {
+      if (typeof window === "undefined" || !("Notification" in window)) return;
+      if (Notification.permission !== "default") {
         localStorage.removeItem(TRIGGER_KEY);
-      }, 800);
-      return () => clearTimeout(timer);
-    }
+        return;
+      }
+
+      const dismissed = localStorage.getItem(DISMISS_KEY);
+      if (dismissed && Date.now() - parseInt(dismissed, 10) < DISMISS_DURATION_MS) {
+        localStorage.removeItem(TRIGGER_KEY);
+        return;
+      }
+
+      if (localStorage.getItem(TRIGGER_KEY) === "true") {
+        setTimeout(() => {
+          setShowPrompt(true);
+          localStorage.removeItem(TRIGGER_KEY);
+        }, 600);
+      }
+    };
+
+    checkTrigger();
+    window.addEventListener("focus", checkTrigger);
+    return () => window.removeEventListener("focus", checkTrigger);
   }, [location.pathname]);
 
   const handleAllow = useCallback(async () => {
