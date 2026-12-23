@@ -76,7 +76,7 @@ const InputRow = ({
 
 export default function Checkout() {
   const { cartItems, clearCart } = useContext(Context);
-  const { isOpen: restaurantOpen } = useRestaurantStatus();
+  const { isOpen: restaurantOpen, isLoading: statusLoading } = useRestaurantStatus();
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
@@ -186,6 +186,13 @@ export default function Checkout() {
 
   const handleOrderSubmit = async (e) => {
     if (e) e.preventDefault();
+
+    if (!statusLoading && !restaurantOpen) {
+      toast.error("Restaurant is currently closed and not accepting orders.", {
+        position: "top-center",
+      });
+      return;
+    }
 
     if (!validateForm()) {
       toast.warn("Please complete all required fields.", { position: "top-center" });
@@ -329,11 +336,11 @@ export default function Checkout() {
     <div className="min-h-screen bg-[#FFFBF5] py-4 sm:py-8 lg:py-10">
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6">
         {/* Closed kitchen alert */}
-        {!restaurantOpen && (
-          <div className="mb-5 rounded-xl border border-amber-200 bg-amber-50 p-3.5 text-xs text-amber-900 flex items-center gap-3">
-            <ChefHat size={18} className="shrink-0 text-amber-700" />
+        {!statusLoading && !restaurantOpen && (
+          <div className="mb-5 rounded-xl border border-red-200 bg-red-50 p-3.5 text-xs text-red-800 font-medium flex items-center gap-3">
+            <ChefHat size={18} className="shrink-0 text-red-600" />
             <span>
-              The oven is currently taking a break. You can still schedule your order for our next opening!
+              The restaurant is currently closed and not accepting orders right now.
             </span>
           </div>
         )}
@@ -710,8 +717,8 @@ export default function Checkout() {
           {/* Place Order CTA Button */}
           <Button
             type="submit"
-            disabled={isSubmitting}
-            className="btn-primary w-full h-11 rounded-xl text-sm font-semibold active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer mt-4"
+            disabled={isSubmitting || (!statusLoading && !restaurantOpen)}
+            className="btn-primary w-full h-11 rounded-xl text-sm font-semibold active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isSubmitting ? (
               <span className="flex items-center gap-1.5">
@@ -721,6 +728,8 @@ export default function Checkout() {
                 </svg>
                 Processing order...
               </span>
+            ) : !statusLoading && !restaurantOpen ? (
+              <span>Restaurant Closed</span>
             ) : (
               <>
                 <span>Place Order · €{pricing.total.toFixed(2)}</span>

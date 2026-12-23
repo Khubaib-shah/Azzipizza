@@ -1,8 +1,11 @@
-import { useContext, useEffect, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Context from "@shared/context/dataContext";
 import { baseUri } from "@shared/config/api";
 import { Check, ShoppingBag, ArrowRight } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+
+const PIZZERIA_WHATSAPP = "393713985810";
 
 const OrderSuccess = () => {
   const { clearCart } = useContext(Context);
@@ -10,6 +13,7 @@ const OrderSuccess = () => {
   const navigate = useNavigate();
   const [loading, setLoading] = useState(true);
   const [cleared, setCleared] = useState(false);
+  const [orderData, setOrderData] = useState(null);
   const [customerName, setCustomerName] = useState("");
   const [orderType, setOrderType] = useState("delivery");
 
@@ -18,6 +22,7 @@ const OrderSuccess = () => {
       const fetchOrder = async () => {
         try {
           const res = await baseUri.get(`/api/orders/${orderId}`);
+          setOrderData(res.data);
           setCustomerName(res.data.name);
           if (res.data.orderType) {
             setOrderType(res.data.orderType);
@@ -38,6 +43,73 @@ const OrderSuccess = () => {
       setLoading(false);
     }
   }, [orderId, clearCart, cleared]);
+
+  const whatsappUrl = useMemo(() => {
+    const shortId = orderId ? `#${orderId.slice(-6).toUpperCase()}` : "";
+    const lines = [
+      `New Order ${shortId}`,
+      `Name: ${orderData?.name || customerName || "Customer"}`,
+    ];
+
+    if (orderData?.phoneNumber) {
+      lines.push(`Phone: ${orderData.phoneNumber}`);
+    }
+
+    lines.push(
+      `Type: ${orderType === "takeaway" ? "Takeaway (Pickup)" : "Delivery"}`
+    );
+
+    if (orderType !== "takeaway" && orderData?.deliveryAddress?.street) {
+      const addr = [
+        orderData.deliveryAddress.street,
+        orderData.deliveryAddress.city,
+        orderData.deliveryAddress.zipCode,
+      ]
+        .filter(Boolean)
+        .join(", ");
+      lines.push(`Address: ${addr}`);
+      if (orderData?.doorbellName) {
+        lines.push(`Bell: ${orderData.doorbellName}`);
+      }
+    }
+
+    if (
+      orderData?.deliveryTime &&
+      String(orderData.deliveryTime).trim().toLowerCase() !== "asap"
+    ) {
+      lines.push(`Scheduled: ${orderData.deliveryTime}`);
+    }
+
+    if (Array.isArray(orderData?.items) && orderData.items.length > 0) {
+      lines.push("", "Items:");
+      orderData.items.forEach((item) => {
+        const name = item.name || item.menuItem?.name || "Item";
+        const extras = item.selectedIngredients?.length
+          ? ` (+${item.selectedIngredients.map((i) => i.name).join(", ")})`
+          : "";
+        lines.push(`- ${item.quantity}x ${name}${extras}`);
+      });
+    }
+
+    if (orderData?.paymentMethod) {
+      lines.push("", `Payment: ${String(orderData.paymentMethod).toUpperCase()}`);
+    }
+
+    const total = Number(
+      orderData?.totalPrice ?? orderData?.totalAmount ?? orderData?.total ?? 0
+    );
+    if (total > 0) {
+      lines.push(`Total: €${total.toFixed(2)}`);
+    }
+
+    if (orderData?.orderNotes || orderData?.customizations) {
+      lines.push(`Notes: ${orderData.orderNotes || orderData.customizations}`);
+    }
+
+    return `https://wa.me/${PIZZERIA_WHATSAPP}?text=${encodeURIComponent(
+      lines.join("\n")
+    )}`;
+  }, [orderData, orderId, customerName, orderType]);
 
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#FFFBF5] px-4 py-10">
@@ -85,6 +157,16 @@ const OrderSuccess = () => {
             </div>
 
             <div className="space-y-2.5">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold active:scale-[0.97] transition-[background-color,transform] duration-150 flex items-center justify-center gap-2 cursor-pointer"
+              >
+                <FaWhatsapp size={18} />
+                Send Order on WhatsApp
+              </a>
+
               <button
                 onClick={() => navigate("/")}
                 className="btn-primary w-full py-3 rounded-xl text-sm font-semibold active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer"

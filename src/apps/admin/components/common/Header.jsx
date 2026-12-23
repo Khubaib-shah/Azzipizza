@@ -3,16 +3,18 @@ import NotificationBar from "../NotificationBar";
 import { baseUri } from "@shared/config/api";
 import ToggleButton from "../ToggleButton";
 import { useAdminSocket } from "../../context/AdminSocketContext";
+import { toast } from "react-toastify";
 
 const Header = () => {
   const [restaurantOpen, setRestaurantOpen] = useState(false);
+  const [isToggling, setIsToggling] = useState(false);
   const { isConnected } = useAdminSocket();
 
   useEffect(() => {
     const fetchStatus = async () => {
       try {
         const res = await baseUri.get("/api/settings/restaurant-status");
-        setRestaurantOpen(res.data.isOpen);
+        setRestaurantOpen(Boolean(res.data?.isOpen));
       } catch (error) {
         console.error("Failed to fetch restaurant status:", error);
       }
@@ -21,15 +23,23 @@ const Header = () => {
   }, []);
 
   const toggleStatus = async () => {
+    if (isToggling) return;
+    const nextState = !restaurantOpen;
+    setIsToggling(true);
     try {
       await baseUri.post("/api/settings/restaurant-status", {
-        isOpen: !restaurantOpen,
+        isOpen: nextState,
       });
-      setRestaurantOpen(!restaurantOpen);
+      setRestaurantOpen(nextState);
+      toast.success(nextState ? "Restaurant is now OPEN" : "Restaurant is now CLOSED", {
+        autoClose: 1800,
+      });
     } catch (error) {
       console.error("Failed to update restaurant status:", error);
+      toast.error("Failed to update restaurant status.");
     } finally {
-      }
+      setIsToggling(false);
+    }
   };
 
   return (

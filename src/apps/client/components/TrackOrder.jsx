@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { supabase, REALTIME_TOPIC } from "@shared/config/supabase";
+import { baseUri } from "@shared/config/api";
 import { getStatusColor } from "@shared/utils/getStatusColor";
 import getTimeLeft from "@shared/utils/getTimeLeft";
 import { showCustomerOrderNotification } from "../utils/customerNotifications";
@@ -12,9 +13,42 @@ import {
   CheckCircle
 } from "lucide-react";
 
-const isOrderActive = (order) => {
-  const status = order?.orderStatus?.toLowerCase();
-  return status !== "delivered" && status !== "cancelled";
+const FINAL_STATUSES = new Set(["delivered", "completed", "cancelled"]);
+const FINAL_ORDER_RETENTION_MS = 10 * 60 * 1000; // 10 minutes
+
+const isFinalStatus = (status) => FINAL_STATUSES.has(String(status || "").toLowerCase());
+
+const isOrderExpired = (order) => {
+  if (!isFinalStatus(order?.orderStatus)) return false;
+  const doneTimestamp = order?.completedAt
+    ? new Date(order.completedAt).getTime()
+    : order?.updatedAt
+      ? new Date(order.updatedAt).getTime()
+      : 0;
+  if (!doneTimestamp || Number.isNaN(doneTimestamp)) return true;
+  return Date.now() - doneTimestamp >= FINAL_ORDER_RETENTION_MS;
+};
+
+const readStoredOrders = () => {
+  try {
+    const raw = localStorage.getItem("orderHistory");
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+};
+
+const pruneExpiredOrders = (list) => {
+  const now = Date.now();
+  const normalized = list.map((order) => {
+    if (isFinalStatus(order?.orderStatus) && !order.completedAt) {
+      const fallbackTs = order.updatedAt ? new Date(order.updatedAt).getTime() : now;
+      return { ...order, completedAt: Number.isNaN(fallbackTs) ? now : fallbackTs };
+    }
+    return order;
+  });
+  return normalized.filter((order) => !isOrderExpired(order));
 };
 
 // Timeline Step Component
@@ -49,24 +83,66 @@ const TrackOrder = () => {
   const wrapperRef = useRef();
 
   useEffect(() => {
-    const syncOrders = () => {
-      const stored = localStorage.getItem("orderHistory");
-      if (stored && stored !== "[]") {
-        const activeOrders = JSON.parse(stored).filter(isOrderActive);
-        setOrders(activeOrders);
-        if (activeOrders.length > 0) setExpanded(false);
+    const syncFromStorage = () => {
+      const stored = readStoredOrders();
+      const validOrders = pruneExpiredOrders(stored);
+      if (validOrders.length !== stored.length) {
+        localStorage.setItem("orderHistory", JSON.stringify(validOrders));
+      }
+      setOrders(validOrders);
+      if (validOrders.length === 0) {
+        setExpanded(false);
+      } else {
+        setActiveOrderIndex((prev) => (prev >= validOrders.length ? 0 : prev));
       }
     };
 
-    syncOrders();
-    window.addEventListener("orderHistoryUpdated", syncOrders);
+    const refreshOrdersFromServer = async () => {
+      const stored = pruneExpiredOrders(readStoredOrders());
+      if (stored.length === 0) {
+        localStorage.setItem("orderHistory", JSON.stringify([]));
+        setOrders([]);
+        return;
+      }
+
+      const refreshed = await Promise.all(
+        stored.map(async (localOrder) => {
+          if (!localOrder?._id) return localOrder;
+          try {
+            const res = await baseUri.get(`/api/orders/${localOrder._id}`);
+            const latest = res.data;
+            if (!latest) return localOrder;
+            const becameFinal =
+              isFinalStatus(latest.orderStatus) && !isFinalStatus(localOrder.orderStatus);
+            const completedAt = isFinalStatus(latest.orderStatus)
+              ? localOrder.completedAt ||
+                (becameFinal ? Date.now() : latest.updatedAt ? new Date(latest.updatedAt).getTime() : Date.now())
+              : undefined;
+            return { ...latest, ...(completedAt ? { completedAt } : {}) };
+          } catch (err) {
+            if (err?.response?.status === 404) return null;
+            return localOrder;
+          }
+        })
+      );
+
+      const validOrders = pruneExpiredOrders(refreshed.filter(Boolean));
+      localStorage.setItem("orderHistory", JSON.stringify(validOrders));
+      setOrders(validOrders);
+    };
+
+    syncFromStorage();
+    refreshOrdersFromServer();
+    window.addEventListener("orderHistoryUpdated", syncFromStorage);
+
+    // Periodically prune completed/cancelled orders after 10 minutes
+    const cleanupTimer = setInterval(syncFromStorage, 30000);
 
     const channel = supabase
-      .channel(`${REALTIME_TOPIC}-client`)
+      .channel(REALTIME_TOPIC)
       .on("broadcast", { event: "order:update" }, ({ payload }) => {
         const updatedOrder = payload;
-        const stored = localStorage.getItem("orderHistory") || "[]";
-        const parsed = JSON.parse(stored);
+        const parsed = readStoredOrders();
 
         // Only process if this order belongs to the current user
         const prevOrder = parsed.find((o) => o._id === updatedOrder?._id);
@@ -76,39 +152,35 @@ const TrackOrder = () => {
           showCustomerOrderNotification(updatedOrder);
         }
 
-        setOrders((prev) => {
-          if (!isOrderActive(updatedOrder)) {
-            return prev.filter((o) => o._id !== updatedOrder._id);
-          }
-          return prev.map((order) =>
-            order._id === updatedOrder._id ? updatedOrder : order
-          );
-        });
+        const nextOrder = isFinalStatus(updatedOrder.orderStatus)
+          ? {
+              ...updatedOrder,
+              completedAt: prevOrder.completedAt || Date.now(),
+            }
+          : updatedOrder;
 
-        const updatedHistory = parsed.map((order) =>
-          order._id === updatedOrder._id ? updatedOrder : order
+        const updatedHistory = pruneExpiredOrders(
+          parsed.map((order) => (order._id === updatedOrder._id ? nextOrder : order))
         );
         localStorage.setItem("orderHistory", JSON.stringify(updatedHistory));
+        setOrders(updatedHistory);
       })
       .on("broadcast", { event: "order:delete" }, ({ payload }) => {
         const deletedOrderId = payload;
-        const stored = localStorage.getItem("orderHistory") || "[]";
-        const parsed = JSON.parse(stored);
+        const parsed = readStoredOrders();
 
-        // Only process if this order belongs to the current user
         if (!parsed.some((o) => o._id === deletedOrderId)) return;
 
-        setOrders((prev) => prev.filter((o) => o._id !== deletedOrderId));
-        localStorage.setItem(
-          "orderHistory",
-          JSON.stringify(parsed.filter((o) => o._id !== deletedOrderId))
-        );
+        const remaining = parsed.filter((o) => o._id !== deletedOrderId);
+        localStorage.setItem("orderHistory", JSON.stringify(remaining));
+        setOrders(remaining);
       })
       .subscribe();
 
     return () => {
+      clearInterval(cleanupTimer);
       supabase.removeChannel(channel);
-      window.removeEventListener("orderHistoryUpdated", syncOrders);
+      window.removeEventListener("orderHistoryUpdated", syncFromStorage);
     };
   }, []);
 
