@@ -1,6 +1,6 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { XCircle, Phone, ArrowLeft } from "lucide-react";
+import { XCircle, Phone } from "lucide-react";
 
 const PaymentError = () => {
   const navigate = useNavigate();

@@ -1,8 +1,9 @@
 import { useContext, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { motion } from "framer-motion";
 import Context from "@shared/context/dataContext";
 import { baseUri } from "@shared/config/api";
-import { Check, ShoppingBag, ArrowRight } from "lucide-react";
+import { Check, ShoppingBag, Truck, MapPin, Clock, ArrowRight } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 
 const PIZZERIA_WHATSAPP = "393713985810";
@@ -16,6 +17,8 @@ const OrderSuccess = () => {
   const [orderData, setOrderData] = useState(null);
   const [customerName, setCustomerName] = useState("");
   const [orderType, setOrderType] = useState("delivery");
+
+  const shortOrderId = orderId ? `#${String(orderId).slice(-6).toUpperCase()}` : "";
 
   useEffect(() => {
     if (orderId) {
@@ -45,18 +48,17 @@ const OrderSuccess = () => {
   }, [orderId, clearCart, cleared]);
 
   const whatsappUrl = useMemo(() => {
-    const shortId = orderId ? `#${orderId.slice(-6).toUpperCase()}` : "";
     const lines = [
-      `New Order ${shortId}`,
-      `Name: ${orderData?.name || customerName || "Customer"}`,
+      `Nuovo Ordine ${shortOrderId}`,
+      `Nome: ${orderData?.name || customerName || "Cliente"}`,
     ];
 
     if (orderData?.phoneNumber) {
-      lines.push(`Phone: ${orderData.phoneNumber}`);
+      lines.push(`Telefono: ${orderData.phoneNumber}`);
     }
 
     lines.push(
-      `Type: ${orderType === "takeaway" ? "Takeaway (Pickup)" : "Delivery"}`
+      `Tipo: ${orderType === "takeaway" ? "Asporto (Ritiro in pizzeria)" : "Consegna a domicilio"}`
     );
 
     if (orderType !== "takeaway" && orderData?.deliveryAddress?.street) {
@@ -67,9 +69,9 @@ const OrderSuccess = () => {
       ]
         .filter(Boolean)
         .join(", ");
-      lines.push(`Address: ${addr}`);
+      lines.push(`Indirizzo: ${addr}`);
       if (orderData?.doorbellName) {
-        lines.push(`Bell: ${orderData.doorbellName}`);
+        lines.push(`Campanello: ${orderData.doorbellName}`);
       }
     }
 
@@ -77,13 +79,13 @@ const OrderSuccess = () => {
       orderData?.deliveryTime &&
       String(orderData.deliveryTime).trim().toLowerCase() !== "asap"
     ) {
-      lines.push(`Scheduled: ${orderData.deliveryTime}`);
+      lines.push(`Orario richiesto: ${orderData.deliveryTime}`);
     }
 
     if (Array.isArray(orderData?.items) && orderData.items.length > 0) {
-      lines.push("", "Items:");
+      lines.push("", "Prodotti:");
       orderData.items.forEach((item) => {
-        const name = item.name || item.menuItem?.name || "Item";
+        const name = item.name || item.menuItem?.name || "Prodotto";
         const extras = item.selectedIngredients?.length
           ? ` (+${item.selectedIngredients.map((i) => i.name).join(", ")})`
           : "";
@@ -92,96 +94,176 @@ const OrderSuccess = () => {
     }
 
     if (orderData?.paymentMethod) {
-      lines.push("", `Payment: ${String(orderData.paymentMethod).toUpperCase()}`);
+      lines.push("", `Pagamento: ${String(orderData.paymentMethod).toUpperCase()}`);
     }
 
     const total = Number(
       orderData?.totalPrice ?? orderData?.totalAmount ?? orderData?.total ?? 0
     );
     if (total > 0) {
-      lines.push(`Total: €${total.toFixed(2)}`);
+      lines.push(`Totale: €${total.toFixed(2)}`);
     }
 
     if (orderData?.orderNotes || orderData?.customizations) {
-      lines.push(`Notes: ${orderData.orderNotes || orderData.customizations}`);
+      lines.push(`Note: ${orderData.orderNotes || orderData.customizations}`);
     }
 
     return `https://wa.me/${PIZZERIA_WHATSAPP}?text=${encodeURIComponent(
       lines.join("\n")
     )}`;
-  }, [orderData, orderId, customerName, orderType]);
+  }, [orderData, shortOrderId, customerName, orderType]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#FFFBF5] px-4 py-10">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs p-6 sm:p-8 max-w-md w-full text-center">
+    <div className="min-h-screen flex items-center justify-center bg-white px-5 py-10">
+      <div className="max-w-md w-full text-center">
         {loading ? (
-          <div className="flex flex-col items-center justify-center py-8">
-            <div className="w-10 h-10 border-3 border-red-600 border-t-transparent rounded-full animate-spin mb-3"></div>
-            <p className="text-sm text-slate-500 font-medium">Finalizing your order...</p>
+          <div className="flex flex-col items-center justify-center py-12">
+            <div className="w-10 h-10 border-3 border-red-600 border-t-transparent rounded-full animate-spin mb-3" />
+            <p className="text-sm text-slate-500 font-medium">
+              Conferma dell'ordine in corso...
+            </p>
           </div>
         ) : (
-          <div>
-            <div className="mx-auto w-12 h-12 bg-emerald-50 border border-emerald-200 text-emerald-600 rounded-full flex items-center justify-center mb-4">
-              <Check size={24} strokeWidth={2.5} />
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
+          >
+            {/* Animated Delivery / Pickup Hero Visual */}
+            <div className="mx-auto mb-6 flex flex-col items-center">
+              <div className="relative h-20 w-44 flex items-center justify-center overflow-hidden">
+                {/* Road / Track line */}
+                <div className="absolute bottom-3 inset-x-4 h-[2px] bg-slate-200 rounded-full overflow-hidden">
+                  <motion.div
+                    className="h-full w-1/2 bg-red-500/60 rounded-full"
+                    animate={{ x: ["-100%", "220%"] }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 1.8,
+                      ease: "linear",
+                    }}
+                  />
+                </div>
+
+                {/* Moving Vehicle / Pickup Bag */}
+                {orderType === "takeaway" ? (
+                  <motion.div
+                    animate={{ y: [0, -5, 0] }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 2.2,
+                      ease: "easeInOut",
+                    }}
+                    className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600"
+                  >
+                    <ShoppingBag className="size-7" strokeWidth={2} />
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ delay: 0.15, type: "spring", stiffness: 400, damping: 20 }}
+                      className="absolute -top-1.5 -right-1.5 h-6 w-6 rounded-full bg-emerald-500 text-white flex items-center justify-center ring-2 ring-white"
+                    >
+                      <Check className="size-3.5" strokeWidth={3} />
+                    </motion.span>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    animate={{ x: [-14, 14, -14], y: [0, -2, 0] }}
+                    transition={{
+                      repeat: Infinity,
+                      duration: 2.8,
+                      ease: "easeInOut",
+                    }}
+                    className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600"
+                  >
+                    <Truck className="size-7" strokeWidth={2} />
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ delay: 0.15, type: "spring", stiffness: 400, damping: 20 }}
+                      className="absolute -top-1.5 -right-1.5 h-6 w-6 rounded-full bg-emerald-500 text-white flex items-center justify-center ring-2 ring-white"
+                    >
+                      <Check className="size-3.5" strokeWidth={3} />
+                    </motion.span>
+                  </motion.div>
+                )}
+              </div>
             </div>
 
-            <h1 className="text-2xl font-bold text-slate-900 mb-1">
-              Order Confirmed!
+            {/* Title & Subtitle */}
+            <h1 className="text-3xl font-bold text-slate-900 tracking-tight">
+              Ordine confermato!
             </h1>
-            <p className="text-sm font-medium text-slate-600 mb-5 capitalize">
-              Thank you, {customerName || "Customer"}. Your order is being prepared.
+            <p className="text-sm sm:text-base text-slate-600 mt-2">
+              Grazie,{" "}
+              <span className="font-semibold text-slate-900 capitalize">
+                {customerName || "Cliente"}
+              </span>
+              . Il tuo ordine è in preparazione.
             </p>
 
-            <div className="bg-slate-50 rounded-xl p-4 mb-6 border border-slate-200/80 text-left space-y-2.5">
-              <div className="flex items-center justify-between gap-2 text-xs">
-                <span className="text-slate-500 font-medium uppercase tracking-wider">Order ID</span>
-                <span className="font-mono text-slate-800 select-all truncate">{orderId}</span>
+            {/* Clean Divider Details (No heavy outer box) */}
+            <div className="my-7 border-y border-slate-100 py-4 space-y-3 text-left">
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-slate-500">Codice ordine</span>
+                <span className="font-mono font-bold text-slate-900 tracking-wide">
+                  {shortOrderId}
+                </span>
               </div>
 
-              <div className="border-t border-slate-200/70 pt-2.5 flex items-center justify-between gap-2 text-xs">
-                <span className="text-slate-500 font-medium flex items-center gap-1.5">
-                  <ShoppingBag size={13} className="text-red-600" />
-                  {orderType === "takeaway" ? "Ready for Pickup" : "Estimated Delivery"}
+              <div className="flex items-center justify-between text-sm">
+                <span className="text-slate-500 flex items-center gap-1.5">
+                  <Clock className="size-4 text-red-600" />
+                  {orderType === "takeaway" ? "Pronto per il ritiro" : "Consegna stimata"}
                 </span>
-                <span className="font-bold text-slate-900 tabular-nums">
-                  {orderType === "takeaway" ? "15-25 mins" : "35-40 mins"}
+                <span className="font-semibold text-slate-900 tabular-nums">
+                  {orderType === "takeaway" ? "15-25 min" : "35-40 min"}
                 </span>
               </div>
 
               {orderType === "takeaway" && (
-                <div className="border-t border-slate-200/70 pt-2.5 flex items-center justify-between gap-2 text-xs">
-                  <span className="text-slate-500 font-medium">Location</span>
-                  <span className="font-medium text-slate-800">Via Frassinago 16b, Bologna</span>
+                <div className="flex items-center justify-between text-sm gap-3">
+                  <span className="text-slate-500 flex items-center gap-1.5 shrink-0">
+                    <MapPin className="size-4 text-red-600" />
+                    Ritiro
+                  </span>
+                  <span className="font-medium text-slate-800 text-right">
+                    Via Frassinago 16b, Bologna
+                  </span>
                 </div>
               )}
             </div>
 
-            <div className="space-y-2.5">
+            {/* Actions */}
+            <div className="space-y-3">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold active:scale-[0.97] transition-[background-color,transform] duration-150 flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold active:scale-[0.97] transition-[background-color,transform] duration-150 flex items-center justify-center gap-2 cursor-pointer"
               >
-                <FaWhatsapp size={18} />
-                Send Order on WhatsApp
+                <FaWhatsapp size={19} />
+                Invia l'ordine su WhatsApp
               </a>
 
               <button
+                type="button"
                 onClick={() => navigate("/")}
-                className="btn-primary w-full py-3 rounded-xl text-sm font-semibold active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer"
+                className="w-full py-3.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-semibold active:scale-[0.97] transition-[background-color,transform] duration-150 flex items-center justify-center gap-2 cursor-pointer"
               >
-                Continue Shopping <ArrowRight size={16} />
+                Torna al menu
+                <ArrowRight className="size-4" />
               </button>
 
               <button
+                type="button"
                 onClick={() => navigate("/contact")}
-                className="w-full py-2 text-slate-500 hover:text-slate-700 font-medium text-xs transition-colors cursor-pointer"
+                className="w-full pt-2 text-xs font-medium text-slate-500 hover:text-slate-800 transition-colors cursor-pointer"
               >
-                Need help? Contact Support
+                Hai bisogno di aiuto? Contattaci
               </button>
             </div>
-          </div>
+          </motion.div>
         )}
       </div>
     </div>

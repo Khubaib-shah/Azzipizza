@@ -2,11 +2,9 @@
 
 import React, { useState } from "react";
 import {
-  MessageSquare,
   X,
   ChevronRight,
   Phone,
-  Mail,
   HelpCircle,
 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";

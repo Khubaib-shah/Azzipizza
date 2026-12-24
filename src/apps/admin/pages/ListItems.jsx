@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState } from "react";
 import { menuService } from "@shared/services";
 import { Filter, Loader2, Plus } from "lucide-react";
 import { toast } from "react-toastify";

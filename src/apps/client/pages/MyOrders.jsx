@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { Package, Clock, MapPin, ChefHat, Search, ArrowRight, ShoppingBag } from "lucide-react";
+import { Package, Clock, MapPin, ChefHat, ArrowRight, ShoppingBag } from "lucide-react";
 import { getStatusColor } from "@shared/utils/getStatusColor";
 
 const MyOrders = () => {

@@ -7,7 +7,6 @@ import {
   AiOutlinePhone,
 } from "react-icons/ai";
 import { MdOutlineMenu } from "react-icons/md";
-import { PiListBulletsBold } from "react-icons/pi";
 import Context from "@shared/context/dataContext";
 import HeaderModal from "../Modal/headerModal";
 import logo from "../../assets/logo-pizza.png";

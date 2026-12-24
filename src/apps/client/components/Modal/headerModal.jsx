@@ -8,9 +8,7 @@ import {
   Info,
   Phone,
   ShoppingBag,
-  Instagram,
-  Facebook,
-  Twitter
+  Instagram
 } from "lucide-react";
 import logo from "../../assets/logo-pizza.png";
 

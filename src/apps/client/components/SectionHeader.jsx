@@ -1,5 +1,3 @@
-import { FaStar } from "react-icons/fa";
-
 /**
  * Consistent section header used across all client pages.
  * Decorative lines + star icons + title + subtitle.

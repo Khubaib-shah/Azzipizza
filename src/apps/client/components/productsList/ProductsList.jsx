@@ -1,5 +1,5 @@
 import { useState, useRef, useContext, useMemo } from "react";
-import ProductCard from "../cards/ProductsCard";
+import ProductCard from "../cards/NotchedProductCard";
 import { PiListBulletsBold } from "react-icons/pi";
 import smoothscroll from "smoothscroll-polyfill";
 import Context from "@shared/context/dataContext";

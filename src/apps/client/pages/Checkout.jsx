@@ -1,58 +1,7 @@
-import { useState, useEffect, useMemo, useContext } from "react";
+import { useState, useEffect, useMemo, useContext, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
 import { getCachedCustomerFcmToken } from "../utils/customerNotifications";
-
-const PIZZERIA_WHATSAPP = "393713985810";
-
-const buildOrderWhatsAppUrl = (savedOrder, orderData) => {
-  const shortId = savedOrder?._id
-    ? `#${String(savedOrder._id).slice(-6).toUpperCase()}`
-    : "";
-  const lines = [
-    `New Order ${shortId}`,
-    `Name: ${orderData.name}`,
-    `Phone: ${orderData.phoneNumber}`,
-    `Type: ${orderData.orderType === "takeaway" ? "Takeaway (Pickup)" : "Delivery"}`,
-  ];
-
-  if (orderData.orderType !== "takeaway" && orderData.deliveryAddress?.street) {
-    const addr = [
-      orderData.deliveryAddress.street,
-      orderData.deliveryAddress.city,
-      orderData.deliveryAddress.zipCode,
-    ]
-      .filter(Boolean)
-      .join(", ");
-    lines.push(`Address: ${addr}`);
-    if (orderData.doorbellName) {
-      lines.push(`Bell: ${orderData.doorbellName}`);
-    }
-  }
-
-  if (orderData.deliveryTime) {
-    lines.push(`Scheduled: ${orderData.deliveryTime}`);
-  }
-
-  if (Array.isArray(orderData.items) && orderData.items.length > 0) {
-    lines.push("", "Items:");
-    orderData.items.forEach((item) => {
-      const extras = item.selectedIngredients?.length
-        ? ` (+${item.selectedIngredients.map((i) => i.name).join(", ")})`
-        : "";
-      lines.push(`- ${item.quantity}x ${item.name}${extras}`);
-    });
-  }
-
-  lines.push("", `Payment: ${String(orderData.paymentMethod || "cash").toUpperCase()}`);
-  lines.push(`Total: €${Number(orderData.total || 0).toFixed(2)}`);
-
-  if (orderData.customizations) {
-    lines.push(`Notes: ${orderData.customizations}`);
-  }
-
-  return `https://wa.me/${PIZZERIA_WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
-};
 import {
   User,
   Phone,
@@ -63,7 +12,6 @@ import {
   Building,
   Bell,
   ArrowLeft,
-  ArrowRight,
   ShieldCheck,
   Banknote,
   Smartphone,
@@ -81,7 +29,7 @@ import { baseUri } from "@shared/config/api";
 import { saveOrderToLocalStorage } from "@shared/utils/SavedOrderSucces";
 import { useRestaurantStatus } from "@shared/utils/useRestaurantStatus";
 import { calculateCartPricing } from "@shared/utils/pricing";
-import { Button } from "@shared/components/ui/button";
+import BuyNowTruckButton from "@shared/components/ui/BuyNowTruckButton";
 import Modal from "@shared/components/ui/Modal";
 
 const InputRow = ({
@@ -143,8 +91,8 @@ export default function Checkout() {
   const [orderType, setOrderType] = useState("delivery"); // "delivery" or "takeaway"
   const [paymentMethod, setPaymentMethod] = useState("cash"); // "cash", "scan", "bancomat", "paypal"
   const [showSatispayQR, setShowSatispayQR] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formErrors, setFormErrors] = useState({});
+  const truckBtnRef = useRef(null);
 
   const totalItemCount = cartItems.reduce((count, item) => count + item.quantity, 0);
   const pricing = useMemo(() => calculateCartPricing(cartItems), [cartItems]);
@@ -233,29 +181,29 @@ export default function Checkout() {
     }
   };
 
-  const handleOrderSubmit = async (e) => {
-    if (e) e.preventDefault();
-
+  const validateBeforeOrder = () => {
     if (!statusLoading && !restaurantOpen) {
       toast.error("Restaurant is currently closed and not accepting orders.", {
         position: "top-center",
       });
-      return;
+      return false;
     }
 
     if (!validateForm()) {
       toast.warn("Please complete all required fields.", { position: "top-center" });
-      return;
+      return false;
     }
 
     if (!cartItems?.length) {
       toast.error("Your cart is empty!", { position: "top-center" });
       navigate("/cart");
-      return;
+      return false;
     }
 
-    setIsSubmitting(true);
+    return true;
+  };
 
+  const submitOrderRequest = async () => {
     const formattedItems = cartItems.map((item) => ({
       menuItem: item._id,
       name: item.name,
@@ -297,39 +245,47 @@ export default function Checkout() {
       if (paymentMethod === "paypal") {
         const response = await baseUri.post("/api/payment/create-payment", orderData);
         if (response.data?.approvalUrl) {
-          window.location.href = response.data.approvalUrl;
-          return;
-        } else {
-          toast.error("Failed to initiate PayPal payment.", { position: "top-center" });
-          setIsSubmitting(false);
-          return;
+          return { type: "paypal", approvalUrl: response.data.approvalUrl };
         }
+        toast.error("Failed to initiate PayPal payment.", { position: "top-center" });
+        return null;
       }
 
       const response = await baseUri.post("/api/orders", orderData);
       if (response.status >= 200 && response.status < 300) {
-        saveOrderToLocalStorage(response.data);
-        localStorage.setItem("showInstallPromptAfterOrder", "true");
-        clearCart();
-        const whatsappUrl = buildOrderWhatsAppUrl(response.data, orderData);
-        toast.success("Order placed! Opening WhatsApp...", { position: "top-center" });
-        navigate("/", { replace: true });
-        const waWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
-        if (!waWindow) {
-          window.location.href = whatsappUrl;
-        }
+        return { type: "order", data: response.data };
       }
+      return null;
     } catch (error) {
       console.error("Order submit error:", error);
       toast.error(
         error?.response?.data?.message || "Failed to submit order. Please try again.",
         { position: "top-center" }
       );
-    } finally {
-      if (paymentMethod !== "paypal") {
-        setIsSubmitting(false);
-      }
+      return null;
     }
+  };
+
+  const handleOrderComplete = (result) => {
+    if (!result) return;
+
+    if (result.type === "paypal" && result.approvalUrl) {
+      window.location.href = result.approvalUrl;
+      return;
+    }
+
+    if (result.type === "order" && result.data) {
+      saveOrderToLocalStorage(result.data);
+      localStorage.setItem("showInstallPromptAfterOrder", "true");
+      clearCart();
+      toast.success("Ordine confermato!", { position: "top-center" });
+      navigate(`/order-success/${result.data._id}`, { replace: true });
+    }
+  };
+
+  const handleOrderSubmit = (e) => {
+    if (e) e.preventDefault();
+    truckBtnRef.current?.trigger();
   };
 
   const paymentOptions = [
@@ -386,7 +342,7 @@ export default function Checkout() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FFFBF5] py-4 sm:py-8 lg:py-10">
+    <div className="min-h-screen overflow-x-hidden bg-[#FFFBF5] py-4 sm:py-8 lg:py-10">
       <div className="mx-auto w-full max-w-6xl px-3 sm:px-6">
         {/* Closed kitchen alert */}
         {!statusLoading && !restaurantOpen && (
@@ -483,13 +439,13 @@ export default function Checkout() {
                     </p>
                   </div>
                   <a
-                    href="https://www.google.com/maps/place/Pizzeria+AZZIPIZZA+mica+pizza+e+fichi/"
+                    href="https://maps.app.goo.gl/L2siXGe27aVmiuaW9"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-amber-300 bg-white px-3 py-2 text-xs font-semibold text-slate-800 hover:border-red-400 hover:text-red-600 transition-colors shrink-0"
                   >
                     <MapPin size={14} className="text-red-600" />
-                    View on Map
+                    Vedi sulla mappa
                   </a>
                 </div>
               ) : (
@@ -765,29 +721,20 @@ export default function Checkout() {
                 )}
               </div>
 
-              {/* Place Order CTA Button */}
-              <Button
-                type="submit"
-                disabled={isSubmitting || (!statusLoading && !restaurantOpen)}
-                className="btn-primary w-full h-11 rounded-xl text-sm font-semibold active:scale-[0.97] flex items-center justify-center gap-2 cursor-pointer mt-4 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isSubmitting ? (
-                  <span className="flex items-center gap-1.5">
-                    <svg className="h-4 w-4 animate-spin text-white" viewBox="0 0 24 24" fill="none">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                    </svg>
-                    Processing order...
-                  </span>
-                ) : !statusLoading && !restaurantOpen ? (
-                  <span>Restaurant Closed</span>
-                ) : (
-                  <>
-                    <span>Place Order · €{pricing.total.toFixed(2)}</span>
-                    <ArrowRight size={15} />
-                  </>
-                )}
-              </Button>
+              {/* Place Order Truck Animation CTA Button */}
+              <div className="mt-4">
+                <BuyNowTruckButton
+                  ref={truckBtnRef}
+                  label={!statusLoading && !restaurantOpen ? "Restaurant Closed" : "Place Order"}
+                  price={!statusLoading && !restaurantOpen ? "" : `€${pricing.total.toFixed(2)}`}
+                  plateText="AZZIPIZZA"
+                  accent="#dc2626"
+                  disabled={!statusLoading && !restaurantOpen}
+                  beforeOrder={validateBeforeOrder}
+                  onOrder={submitOrderRequest}
+                  onComplete={handleOrderComplete}
+                />
+              </div>
 
               <Link
                 to="/#full-menu"

@@ -17,11 +17,11 @@ messaging.onBackgroundMessage((payload) => {
   const title =
     payload?.notification?.title ||
     payload?.data?.title ||
-    "Azzipizza Order Update";
+    "Aggiornamento ordine Azzipizza";
   const body =
     payload?.notification?.body ||
     payload?.data?.body ||
-    "Your order status has been updated.";
+    "Lo stato del tuo ordine è stato aggiornato.";
 
   const options = {
     body,

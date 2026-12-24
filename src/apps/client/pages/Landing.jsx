@@ -4,10 +4,11 @@ import { motion } from "framer-motion";
 import { Link, useLocation } from "react-router-dom";
 import { FaStar, FaFire, FaClock, FaShippingFast, FaSearch, FaBars, FaTimes } from "react-icons/fa";
 import Context from "@shared/context/dataContext";
-import ProductCard from "../components/cards/ProductsCard";
+import ProductCard from "../components/cards/NotchedProductCard";
 import ProductCardSkeleton from "../components/cards/ProductCardSkeleton";
 import HeroSection from "../components/heroSection/HeroSection";
 import SectionHeader from "../components/SectionHeader";
+import CategoryBanner from "../components/CategoryBanner";
 
 import { RestaurantSchema, MenuSchema } from "../components/SchemaMarkup";
 import meetOurImg from "/whychooseus.webp";
@@ -369,15 +370,16 @@ function Landing() {
         <section
           ref={(el) => el && (categoryRefs.current["special-offers"] = el)}
           data-category="special-offers"
-          className="!py-2 md:py-16 bg-gradient-to-r from-red-50 to-amber-50"
+          className="py-6 md:py-8 bg-gradient-to-r from-red-50 to-amber-50"
         >
           <div className="sm:container mx-auto !px-2 md:px-4">
-            <SectionHeader
+            <CategoryBanner
+              categoryKey="special-offers"
               title="Offerte Speciali"
               subtitle="Non perderti le nostre esclusive offerte e promozioni a tempo limitato!"
             />
 
-            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6 mb-8">
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
               {isLoading
                 ? [...Array(3)].map((_, index) => (
                   <div key={index} className="animate-scale-in">
@@ -403,15 +405,16 @@ function Landing() {
         <section
           ref={(el) => el && (categoryRefs.current["chef-specials"] = el)}
           data-category="chef-specials"
-          className="py-16"
+          className="py-6 md:py-8"
         >
           <div className="sm:container mx-auto px-2 md:px-4">
-            <SectionHeader
+            <CategoryBanner
+              categoryKey="chef-specials"
               title="Le Specialità del Pizzaiolo"
               subtitle="Le pizze più amate, consigliate dai nostri chef"
             />
 
-            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6 mb-4 md:mb-8">
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 md:gap-6">
               {isLoading
                 ? [...Array(4)].map((_, index) => (
                   <div key={index} className="animate-slide-up">
@@ -437,15 +440,16 @@ function Landing() {
         <section
           ref={(el) => el && (categoryRefs.current["weekly-specials"] = el)}
           data-category="weekly-specials"
-          className="py-16 bg-gradient-to-br from-cream to-amber-50/50"
+          className="py-6 md:py-8 bg-gradient-to-br from-cream to-amber-50/50"
         >
           <div className="sm:container mx-auto px-2 md:px-4">
-            <SectionHeader
+            <CategoryBanner
+              categoryKey="weekly-specials"
               title="Le Specialità della Settimana"
               subtitle="Prova qualcosa di nuovo con le nostre creazioni uniche a tempo limitato!"
             />
 
-            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6 mb-8">
+            <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
               {isLoading
                 ? [...Array(3)].map((_, index) => (
                   <div key={index} className="animate-scale-in">
@@ -467,18 +471,18 @@ function Landing() {
       )}
 
       {/* Browse the Full Menu Section */}
-      <section id="full-menu" className="py-10 md:py-16 bg-white/90">
+      <section id="full-menu" className="py-6 md:py-8 bg-white/90">
         <div className="sm:container mx-auto px-2 md:px-4">
           {filteredLandingItems.length > 0 ? (
-            <div className="space-y-10">
+            <div className="space-y-6 md:space-y-8">
               {visibleLandingCategories.map((category) => (
                 <div
                   key={category}
                   ref={(el) => el && (categoryRefs.current[category] = el)}
                   data-category={category}
-                  className="mt-10 mb-8"
                 >
-                  <SectionHeader
+                  <CategoryBanner
+                    categoryKey={category}
                     title={category}
                     subtitle={
                       {
@@ -491,9 +495,9 @@ function Landing() {
                       }[category.toLowerCase()] || "Preparate a mano con amore e ingredienti autentici"
                     }
                   />
-                  <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                  <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-6">
                     {landingListing[category].map((item) => (
-                      <ProductCard key={item._id} product={item} />
+                      <ProductCard key={item._id} product={item} surface="#ffffff" />
                     ))}
                   </div>
                 </div>

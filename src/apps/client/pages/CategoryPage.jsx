@@ -1,9 +1,8 @@
 import { useContext, useEffect, useMemo } from "react";
-import { useParams, Link } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import Context from "@shared/context/dataContext";
-import ProductCard from "../components/cards/ProductsCard";
+import ProductCard from "../components/cards/NotchedProductCard";
 import ProductCardSkeleton from "../components/cards/ProductCardSkeleton";
-import SectionHeader from "../components/SectionHeader";
 import { RestaurantSchema, MenuSchema } from "../components/SchemaMarkup";
 
 export default function CategoryPage({ defaultCategory, title, description, keywords }) {

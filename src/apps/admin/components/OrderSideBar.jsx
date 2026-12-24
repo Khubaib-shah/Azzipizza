@@ -10,7 +10,6 @@ import {
   ChevronDown,
   Printer,
   Send,
-  ShoppingBag,
   CreditCardIcon,
   Activity,
   Loader2,
