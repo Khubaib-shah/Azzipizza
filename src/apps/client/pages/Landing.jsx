@@ -306,61 +306,59 @@ function Landing() {
 
       {/* Sticky Category Pills Bar */}
       <div ref={stickySentinelRef} className="h-0 w-full" />
-      <section className={`sticky top-0 z-40 transition-colors duration-200 ${isFilterSticky ? "bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-xs" : "bg-transparent"}`}>
-        <div className="md:container mx-auto">
-          <div>
+      <section
+        className={`sticky top-0 z-40 w-full transition-all duration-200 ${
+          isFilterSticky
+            ? "bg-[#FFFBF5]/95 backdrop-blur-md border-b border-amber-200/50 shadow-[0_2px_8px_rgba(15,23,42,0.04)]"
+            : "bg-transparent"
+        }`}
+      >
+        <div
+          ref={filterBlockRef}
+          className="pointer-events-auto w-full px-2 sm:px-4 py-1.5 md:py-2"
+        >
+          <div className="flex items-center gap-2">
+            <style>{`
+                .no-scrollbar::-webkit-scrollbar { display: none; }
+                .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+              `}</style>
             <div
-              ref={filterBlockRef}
-              className={`backdrop-blur-md pointer-events-auto w-full max-w-full transition-all duration-300 ${isFilterSticky
-                ? "shadow-xl border-red-200"
-                : ""
-                }`}
+              ref={tabsContainerRef}
+              className="flex-1 overflow-x-auto no-scrollbar scroll-smooth"
             >
-              <div className="px-2 py-1 sm:px-6 md:py-2">
-                <div className="flex items-center gap-2">
-                  <style>{`
-                      .no-scrollbar::-webkit-scrollbar { display: none; }
-                      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-                    `}</style>
-                  <div
-                    ref={tabsContainerRef}
-                    className="flex-1 overflow-x-auto no-scrollbar scroll-smooth"
-                  >
-                    <div className="flex gap-3 whitespace-nowrap p-1">
-                      {landingTabs.map((tab) => (
-                        <button
-                          key={tab}
-                          id={`tab-${tab}`}
-                          onClick={() => handleLandingCategoryClick(tab)}
-                          className={`relative px-3 sm:px-5 py-2 text-xs sm:text-sm rounded-full uppercase whitespace-nowrap transition-colors outline-none ${activeCategory === tab
-                            ? "text-white border border-transparent"
-                            : "bg-white text-gray-700 border border-gray-200 hover:border-red-300 hover:text-red-600"
-                            }`}
-                          style={{ WebkitTapHighlightColor: "transparent" }}
-                        >
-                          {activeCategory === tab && (
-                            <motion.div
-                              layoutId="landing-active-pill"
-                              className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-700 rounded-full shadow-lg -z-10"
-                              transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                            />
-                          )}
-                          <span className="relative z-10">{landingTabLabels[tab] || tab}</span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
+              <div className="flex gap-2.5 whitespace-nowrap p-0.5">
+                {landingTabs.map((tab) => (
                   <button
-                    onClick={() => setIsCategoryModalOpen(true)}
-                    className="p-2.5 sm:p-3 bg-white border border-gray-200 rounded-full text-gray-600 shadow-sm shrink-0 hover:text-red-600 hover:border-red-300 transition-colors"
-                    aria-label="View all categories"
+                    key={tab}
+                    id={`tab-${tab}`}
+                    onClick={() => handleLandingCategoryClick(tab)}
+                    className={`relative px-3.5 sm:px-5 py-2 text-xs sm:text-sm rounded-full uppercase whitespace-nowrap transition-colors outline-none ${
+                      activeCategory === tab
+                        ? "text-white border border-transparent"
+                        : "bg-white text-gray-700 border border-gray-200/90 hover:border-red-300 hover:text-red-600"
+                    }`}
+                    style={{ WebkitTapHighlightColor: "transparent" }}
                   >
-                    <FaBars size={16} />
+                    {activeCategory === tab && (
+                      <motion.div
+                        layoutId="landing-active-pill"
+                        className="absolute inset-0 bg-gradient-to-r from-red-600 to-red-700 rounded-full shadow-xs -z-10"
+                        transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                      />
+                    )}
+                    <span className="relative z-10">{landingTabLabels[tab] || tab}</span>
                   </button>
-                </div>
+                ))}
               </div>
             </div>
+
+            <button
+              onClick={() => setIsCategoryModalOpen(true)}
+              className="p-2.5 sm:p-3 bg-white border border-gray-200/90 rounded-full text-gray-600 shrink-0 hover:text-red-600 hover:border-red-300 transition-colors"
+              aria-label="View all categories"
+            >
+              <FaBars size={16} />
+            </button>
           </div>
         </div>
       </section>
